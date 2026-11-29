@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useState, type ReactNode } from "react";
 import { ArrowRight, ChevronLeft, RotateCcw, StepForward } from "lucide-react";
 import { useLanguage } from "../i18n/Language.tsx";
 import "./InteractiveLesson.css";
@@ -329,7 +329,7 @@ function buildScene(
   }
 }
 
-export function InteractiveLesson({ chapterId }: { chapterId: string }) {
+function OriginalInteractiveLesson({ chapterId }: { chapterId: string }) {
   const { language } = useLanguage();
   const spec = specs[chapterId];
   const sliderId = useId();
@@ -407,3 +407,102 @@ export function InteractiveLesson({ chapterId }: { chapterId: string }) {
 }
 
 export const interactiveChapterIds = Object.keys(specs);
+
+function ArrayTraversal() {
+  const { language } = useLanguage();
+  const fr = language === "fr";
+  const t = (en: string, french: string) => fr ? french : en;
+  const [matrix, setMatrix] = useState(false);
+  const [rows, setRows] = useState(3);
+  const [cols, setCols] = useState(5);
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(650);
+  const rowCount = matrix ? rows : 1;
+  // Each row has an explicit entry, one write per column, and an exit.
+  const frames = Array.from({ length: rowCount }, (_, i) => [
+    { i, j: -1, phase: "row" },
+    ...Array.from({ length: cols }, (_, j) => ({ i, j, phase: "write" })),
+    { i, j: cols, phase: "exit" },
+  ]).flat();
+  const frame = step > 0 && step <= frames.length ? frames[step - 1] : undefined;
+  const done = step === frames.length + 1;
+  const written = new Set(frames.slice(0, step).filter(f => f.phase === "write").map(f => f.i * cols + f.j));
+  const limit = frames.length + 1;
+  useEffect(() => {
+    if (!playing) return;
+    if (step >= limit) { setPlaying(false); return; }
+    const timer = window.setTimeout(() => setStep(s => Math.min(s + 1, limit)), speed);
+    return () => window.clearTimeout(timer);
+  }, [playing, step, limit, speed]);
+  function restart() { setPlaying(false); setStep(0); }
+  const red = "#dc2626", blue = "#2563eb";
+  const lines = matrix ? [
+    "int a[" + rows + "][" + cols + "] = {0};",
+    "for (int i = 0; i < " + rows + "; i++) {",
+    "    for (int j = 0; j < " + cols + "; j++) {",
+    "        a[i][j] = i * " + cols + " + j + 1;",
+    "    }", "}"
+  ] : [
+    "int a[" + cols + "] = {0};",
+    "for (int j = 0; j < " + cols + "; j++) {",
+    "    a[j] = j + 1;", "}"
+  ];
+  const focus = done ? lines.length - 1 : !frame ? 0 : matrix ?
+    frame.phase === "row" ? 1 : frame.phase === "exit" ? 2 : 3 :
+    frame.phase === "write" ? 2 : 1;
+  return <section className="interactive-lesson">
+    <div className="il-heading"><div><div className="eyebrow">{t("ARRAY VISUALIZER", "VISUALISATION DES TABLEAUX")}</div>
+    <h2>{t("From indices to memory", "Des indices à la mémoire")}</h2>
+    <p>{t("Watch each assignment change exactly one cell.", "Observe chaque affectation modifier exactement une case.")}</p></div></div>
+    <div className="il-controls">
+      <div className="il-modes" role="group" aria-label={t("Dimensions", "Dimensions")}>
+        <button type="button" className={!matrix ? "on" : ""} aria-pressed={!matrix} onClick={() => { restart(); setMatrix(false); }}>1D</button>
+        <button type="button" className={matrix ? "on" : ""} aria-pressed={matrix} onClick={() => { restart(); setMatrix(true); }}>2D</button>
+      </div>
+      {matrix && <label>{t("Rows", "Lignes")}: {rows} <input type="range" min={2} max={5} value={rows} onChange={e => { restart(); setRows(Number(e.target.value)); }} /></label>}
+      <label>{t(matrix ? "Columns" : "Length", matrix ? "Colonnes" : "Taille")}: {cols} <input type="range" min={2} max={8} value={cols} onChange={e => { restart(); setCols(Number(e.target.value)); }} /></label>
+      <label>{t("Delay (ms)", "Délai (ms)")}: {speed} <input type="range" min={200} max={1500} step={50} value={speed} onChange={e => setSpeed(Number(e.target.value))} /></label>
+    </div>
+    <div className="il-stage">
+      <div className="il-visual">
+        <div className="il-panel-label">{t("LIVE ARRAY", "TABLEAU DYNAMIQUE")}</div>
+        <div style={{overflowX:"auto", padding: 4}}>
+          <div style={{display:"grid", gridTemplateColumns:"36px repeat(" + cols + ", minmax(42px, 1fr))", gap:6, minWidth:36 + cols * 48}}>
+            <span />
+            {Array.from({length:cols}, (_, j) => <strong key={j} style={{textAlign:"center", color:blue, textDecoration:frame?.j === j ? "underline" : "none"}}>j={j}</strong>)}
+            {Array.from({length:rowCount}, (_, i) => <Fragment key={i}>
+              <strong style={{alignSelf:"center", color:red}}>{matrix ? "i=" + i : "a"}</strong>
+              {Array.from({length:cols}, (_, j) => {
+                const k = i * cols + j;
+                const active = frame?.i === i && frame.j === j;
+                return <div key={j} className="il-tile" style={{minWidth:0, padding:"8px 2px", border:active ? "2px solid " + blue : matrix && frame?.i === i ? "2px solid " + red : undefined, opacity:written.has(k) ? 1 : .65}}>
+                  <small>{matrix ? "["+i+"]["+j+"]" : "["+j+"]"}</small><strong>{written.has(k) ? k+1 : 0}</strong>
+                </div>;
+              })}
+            </Fragment>)}
+          </div>
+        </div>
+        <p><strong style={{color:red}}>{matrix ? "i = " + (done ? rows : frame?.i ?? "—") : ""}</strong>{"  "}<strong style={{color:blue}}>j = {frame && frame.j >= 0 ? frame.j : "—"}</strong> · {written.size}/{rowCount*cols} {t("written", "écrites")}</p>
+        <p className="il-observation" aria-live="polite">{done ? t("All cells have been filled. The loop ends.", "Toutes les cases sont remplies. La boucle se termine.") : !frame ? t("Initialization sets every cell to zero.", "L'initialisation met toutes les cases à zéro.") : frame.phase === "row" ? matrix ? t("Select row " + frame.i + "; the inner loop starts again at j = 0.", "Sélection de la ligne " + frame.i + " ; la boucle interne repart à j = 0.") : t("Start at index 0.", "Départ à l'indice 0.") : frame.phase === "exit" ? t("j reaches the column count: the condition is false. No cell is accessed.", "j atteint le nombre de colonnes : la condition est fausse. Aucun accès au tableau.") : t("Write " + (frame.i*cols+frame.j+1) + " into " + (matrix ? "a["+frame.i+"]["+frame.j+"]" : "a["+frame.j+"]"), "Écriture de " + (frame.i*cols+frame.j+1) + " dans " + (matrix ? "a["+frame.i+"]["+frame.j+"]" : "a["+frame.j+"]"))}</p>
+      </div>
+      <div className="il-code"><div className="il-panel-label">C</div><pre><code>{lines.map((line, i) => <span key={i} className={"il-code-line" + (focus === i ? " current" : "")}><span className="il-line-number">{i+1}</span><span style={{color:matrix && i===1 ? "#f87171" : i===(matrix ? 2 : 1) ? "#60a5fa" : undefined}}>{line}</span></span>)}</code></pre></div>
+    </div>
+    <div className="il-footer"><div className="il-actions">
+      <button type="button" className="btn quiet" disabled={!step} onClick={() => {setPlaying(false); setStep(s => s-1);}}>{t("Previous", "Précédent")}</button>
+      <button type="button" className="btn dark" onClick={() => {if(done) setStep(0); setPlaying(p => !p);}}>{playing ? t("Pause", "Pause") : t("Play", "Lecture")}</button>
+      <button type="button" className="btn quiet" disabled={done} onClick={() => {setPlaying(false); setStep(s => Math.min(limit,s+1));}}>{t("Next", "Suivant")}</button>
+      <button type="button" className="btn quiet" onClick={restart}>{t("Reset", "Réinitialiser")}</button>
+    </div></div>
+    <h3>{t("Why these loops?", "Pourquoi ces boucles ?")}</h3>
+    <p>{matrix ? t("The outer loop (red) chooses a row. For each row, the inner loop (blue) starts at zero and visits every column. Only after it finishes does i increase. Two nested loops are a natural way to visit every pair of indices, not a requirement of C.", "La boucle externe (rouge) choisit une ligne. Pour chaque ligne, la boucle interne (bleue) repart de zéro et parcourt toutes les colonnes. Ce n'est qu'à sa fin que i augmente. Deux boucles imbriquées sont une manière naturelle de parcourir chaque couple d'indices, pas une obligation du C.") : t("An array groups elements of the same type. Its length is the number of cells, not the last index. One loop visits indices 0 through length − 1. Assignment changes a cell; reading it does not.", "Un tableau regroupe des éléments de même type. Sa taille est le nombre de cases, pas le dernier indice. Une boucle parcourt les indices de 0 à taille − 1. Une affectation modifie une case ; une lecture ne la modifie pas.")}</p>
+    <h3>{t("Memory layout", "Organisation en mémoire")}</h3>
+    <p>{t("C stores array elements contiguously, and a 2D array stores complete rows consecutively (row-major order). The linear position of a[i][j] is i × columns + j. Access outside the declared bounds is undefined behavior.", "En C, les éléments sont contigus et les lignes d'un tableau 2D se suivent en mémoire. La position linéaire de a[i][j] est i × colonnes + j. Un accès hors des limites déclarées entraîne un comportement indéfini.")}</p>
+    <div style={{display:"flex", flexWrap:"wrap", gap:4}}>{Array.from({length:rowCount*cols}, (_, k) => <div key={k} className="il-tile" style={{minWidth:42, padding:4, borderColor:matrix && Math.floor(k/cols)===frame?.i ? red : undefined}}><small>{k}</small><strong>{written.has(k) ? k+1 : 0}</strong></div>)}</div>
+    <p>{t("Try predicting the next cell before pressing Next. Change the dimensions: how many assignments will run?", "Prédis la prochaine case avant de cliquer sur Suivant. Change les dimensions : combien d'affectations seront exécutées ?")}</p>
+  </section>;
+}
+
+export function InteractiveLesson({ chapterId }: { chapterId: string }) {
+  return <>{chapterId === "arrays" && <ArrayTraversal />}<OriginalInteractiveLesson key={chapterId} chapterId={chapterId} /></>;
+}
