@@ -1,0 +1,146 @@
+{
+  "dynamic-sum": {
+    "en": [
+      "Read the count before deciding how many bytes to request.",
+      "Allocate n times the size of one element and check for NULL before writing.",
+      "Accumulate all n values and release the original pointer once after the last read."
+    ],
+    "fr": [
+      "Lis le nombre de valeurs avant de calculer la taille en octets.",
+      "Alloue n fois la taille d’un élément et vérifie NULL avant d’écrire.",
+      "Additionne les n valeurs puis libère une fois le pointeur d’origine après la dernière lecture."
+    ]
+  },
+  "dynamic-copy": {
+    "en": [
+      "Two independent arrays require two allocations.",
+      "Copy elements individually. Assigning one pointer to the other would share storage.",
+      "Increase only the second array’s first value. Release both blocks and handle a failed second allocation."
+    ],
+    "fr": [
+      "Deux tableaux indépendants demandent deux allocations.",
+      "Copie les éléments un à un. Une affectation entre pointeurs partagerait le bloc.",
+      "Incrémente uniquement la première case de la copie. Libère les deux blocs et traite l’échec de la seconde allocation."
+    ]
+  },
+  "dynamic-append": {
+    "en": [
+      "The enlarged buffer needs room for n+1 integers.",
+      "Keep the result of realloc in a temporary pointer. On failure release the original.",
+      "On success use the returned pointer. The new value goes at index n and participates in the sum."
+    ],
+    "fr": [
+      "Le bloc agrandi doit contenir n+1 entiers.",
+      "Garde le retour de realloc dans un pointeur temporaire. En cas d’échec, libère le bloc initial.",
+      "En cas de succès, utilise le pointeur renvoyé. Ajoute la nouvelle valeur en n et inclus-la dans la somme."
+    ]
+  },
+  "dynamic-average": {
+    "en": [
+      "Each allocated element must hold a double.",
+      "After checking the allocation, read each element with %lf and its address.",
+      "Divide the floating sum by n, display with %.2f and free the buffer."
+    ],
+    "fr": [
+      "Chaque élément alloué doit contenir un double.",
+      "Après vérification de l’allocation, lis chaque élément avec %lf et son adresse.",
+      "Divise la somme réelle par n, affiche avec %.2f puis libère le tableau."
+    ]
+  },
+  "copy-slice": {
+    "en": [
+      "The copy contains right minus left elements.",
+      "Index 0 in the copy corresponds to left in the original.",
+      "Sum the original after modifying the copy to check independence."
+    ],
+    "fr": [
+      "La copie contient right moins left éléments.",
+      "L’indice 0 de la copie correspond à left dans l’original.",
+      "Additionne l’original après modification de la copie pour vérifier leur indépendance."
+    ]
+  },
+  "weighted-readings": {
+    "en": [
+      "Store value and weight together.",
+      "Keep a weighted sum and a separate total weight.",
+      "Check the denominator before dividing."
+    ],
+    "fr": [
+      "Range chaque valeur avec son poids.",
+      "Garde la somme pondérée et le total des poids séparément.",
+      "Vérifie le dénominateur avant la division."
+    ]
+  },
+  "heap-reverse": {
+    "en": [
+      "Allocate N*sizeof(int) bytes.",
+      "Check malloc before dereferencing.",
+      "Print backwards and free at the end."
+    ],
+    "fr": [
+      "Calcule la place de N entiers dans malloc.",
+      "Vérifie le pointeur puis remplis les cases de 0 à N−1.",
+      "Affiche de N−1 à zéro avec un indice signé, puis libère le pointeur de départ."
+    ]
+  },
+  "heap-reverse-gold": {
+    "en": [
+      "Read the first N values before M.",
+      "Store realloc result in a temporary pointer; check failure.",
+      "Read M extra entries and reverse the full list."
+    ],
+    "fr": [
+      "Calcule la nouvelle taille pour N+M entiers.",
+      "Teste le retour temporaire de realloc avant de remplacer le pointeur.",
+      "Écris les ajouts à partir de N et affiche depuis N+M−1 avant de libérer le bloc."
+    ]
+  },
+  "heap-positives": {
+    "en": [
+      "Allocate using calloc(N,sizeof(int)).",
+      "Check allocation success.",
+      "Only values > 0 count."
+    ],
+    "fr": [
+      "Passe à calloc le nombre d’éléments et la taille d’un entier.",
+      "Après vérification et lecture, compte seulement les valeurs supérieures à zéro.",
+      "Teste un tableau de zéros. Le compteur reste nul et le bloc doit être libéré."
+    ]
+  },
+  "heap-positives-gold": {
+    "en": [
+      "Count first, then allocate exactly that many ints.",
+      "For count=0, a second allocation is unnecessary.",
+      "Copy in order and free both allocations."
+    ],
+    "fr": [
+      "Le premier passage donne la taille exacte du second bloc.",
+      "Si le compte est positif, alloue ce bloc et utilise un indice d’écriture indépendant.",
+      "Si aucune valeur ne convient, affiche quand même values: sans élément. Libère les blocs obtenus."
+    ]
+  },
+  "final-dynamic-memory": {
+    "en": [
+      "Allocate N integers with malloc and check for NULL.",
+      "Read each value into the allocated array.",
+      "Find sum/min/max, then free exactly once."
+    ],
+    "fr": [
+      "Réserve N entiers et vérifie le retour avant toute lecture.",
+      "Initialise les deux extrêmes à la première note, même négative.",
+      "Ajoute chaque note une fois seulement à la somme et libère le bloc après les calculs."
+    ]
+  },
+  "final-dynamic-memory-gold": {
+    "en": [
+      "Read M after the first N elements.",
+      "Store realloc's result in a temporary pointer and check it.",
+      "Fill new positions and compute statistics over all N+M elements."
+    ],
+    "fr": [
+      "Lis M après le premier groupe, puis calcule la taille totale en octets.",
+      "Conserve le pointeur initial jusqu’au succès de realloc et remplis à partir de N.",
+      "Parcours les N+M notes pour les trois statistiques puis libère le bloc final."
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "clockwork": {
+    "en": [
+      "First find the number of complete hours.",
+      "Use division for complete units, and remainder for what is left.",
+      "After removing the complete hours, split the remaining seconds into minutes and seconds."
+    ],
+    "fr": [
+      "Commence par calculer le nombre d’heures entières.",
+      "La division donne les unités entières et le modulo donne ce qui reste.",
+      "Une fois les heures retirées, sépare les secondes restantes en minutes et secondes."
+    ]
+  },
+  "weather-station": {
+    "en": [
+      "A thermometer can report fractions. Choose double.",
+      "Use %lf for reading and multiply by 1.8 before adding the offset.",
+      "At 0 Celsius expect 32.0 F. Use %.1f and a space before F."
+    ],
+    "fr": [
+      "Un thermomètre peut donner des décimales. Choisis double.",
+      "Lis avec %lf puis multiplie par 1.8 avant d’ajouter le décalage.",
+      "À 0 °C, attends 32.0 F. Utilise %.1f et une espace avant F."
+    ]
+  },
+  "clockwork-days": {
+    "en": [
+      "A day contains 24 groups of 3600 seconds.",
+      "Divide by 86400 for days. Feed only the remainder to Clockwork.",
+      "At 86400 seconds the hour field should return to zero."
+    ],
+    "fr": [
+      "Une journée contient 24 groupes de 3 600 secondes.",
+      "Divise par 86400 pour les jours. Applique la conversion précédente au reste uniquement.",
+      "À 86400 secondes, le champ des heures doit revenir à zéro."
+    ]
+  },
+  "cafe-bill": {
+    "en": [
+      "Each of the three prices may contain cents.",
+      "Group the sum in parentheses before dividing by 3.0.",
+      "Try prices 1, 1 and 2. Print the result with %.2f to get 1.33."
+    ],
+    "fr": [
+      "Chacun des trois prix peut avoir des centimes.",
+      "Mets la somme entre parenthèses avant de diviser par 3.0.",
+      "Essaie 1, 1 et 2. Affiche le résultat avec %.2f pour obtenir 1.33."
+    ]
+  },
+  "weather-change": {
+    "en": [
+      "Convert each temperature with the same formula.",
+      "Subtract the morning reading from the evening reading.",
+      "A change of zero Celsius degrees must also be zero Fahrenheit degrees."
+    ],
+    "fr": [
+      "Convertis les deux températures avec la même formule.",
+      "Soustrais la valeur du matin de celle du soir.",
+      "Une variation de zéro degré Celsius vaut également zéro degré Fahrenheit."
+    ]
+  },
+  "cafe-cents": {
+    "en": [
+      "Work entirely with integer cents.",
+      "Divide the total by 3 and keep the remainder.",
+      "A remainder of 2 gives one extra cent to the first two friends."
+    ],
+    "fr": [
+      "Travaille uniquement en centimes entiers.",
+      "Divise le total par 3 et garde le reste.",
+      "Si le reste vaut 2, les deux premiers amis reçoivent chacun un centime supplémentaire."
+    ]
+  },
+  "coin-change": {
+    "en": [
+      "One euro contains 100 cents.",
+      "Use integer division by 100 for euros.",
+      "Use remainder modulo 100 for cents."
+    ],
+    "fr": [
+      "Combien de groupes de 100 centimes peux-tu former ?",
+      "Le quotient entier donne les euros, le reste donne les centimes.",
+      "Pour 99, garde zéro euro et les 99 centimes."
+    ]
+  },
+  "coin-change-gold": {
+    "en": [
+      "Start with cents modulo 100.",
+      "At each denomination take quotient and remainder.",
+      "Work from largest to smallest coin."
+    ],
+    "fr": [
+      "Commence par isoler les centimes qui restent après les euros.",
+      "Pour chaque pièce, du plus grand au plus petit montant, trouve le quotient puis conserve le reste.",
+      "Avec 75, prends une pièce de 50 puis une de 20. Pense à afficher zéro pour la pièce de 10."
+    ]
+  },
+  "lab-mean": {
+    "en": [
+      "The mean is the sum divided by two.",
+      "Avoid truncating with integer division.",
+      "Use %.2f to print two decimal places."
+    ],
+    "fr": [
+      "Deux mesures entières peuvent avoir une moyenne décimale.",
+      "Divise leur somme par 2.0 pour conserver la moitié.",
+      "Avec 10 et 13, vérifie les deux décimales après mean=."
+    ]
+  },
+  "lab-mean-gold": {
+    "en": [
+      "Multiply each reading by its weight.",
+      "The total weight is ten.",
+      "Divide by 10.0 and use %.2f."
+    ],
+    "fr": [
+      "Associe les poids 2, 3 et 5 aux valeurs dans leur ordre de lecture.",
+      "Multiplie avant d’additionner les trois contributions.",
+      "La somme des poids vaut 10. Divise par 10.0 et affiche deux décimales."
+    ]
+  },
+  "final-variables": {
+    "en": [
+      "First calculate the total number of travel minutes.",
+      "Use /60 and %60 to split the time.",
+      "Multiply distance by fare to obtain cents."
+    ],
+    "fr": [
+      "Calcule le trajet en minutes et le prix en centimes séparément.",
+      "Multiplie la distance par 60 avant la division entière par la vitesse.",
+      "Sépare les minutes en groupes de 60 et multiplie le tarif par la distance."
+    ]
+  },
+  "final-variables-gold": {
+    "en": [
+      "Keep the original time calculation.",
+      "Calculate the service charge with integer division.",
+      "Add it to cost; print both cost and total."
+    ],
+    "fr": [
+      "Le supplément porte sur le prix du trajet, pas sur sa durée.",
+      "Multiplie les centimes par le pourcentage avant de diviser par 100.",
+      "Garde cost inchangé et additionne le supplément tronqué uniquement pour total."
+    ]
+  },
+  "itinerary-clock": {
+    "en": [
+      "Convert the departure time into total minutes.",
+      "Add the duration and take remainder modulo 1440.",
+      "Use /60, %60, and printf %02d to format HH:MM."
+    ],
+    "fr": [
+      "Convertis l’heure de départ en minutes depuis minuit.",
+      "Ajoute le trajet puis ramène le résultat entre 0 et 1439 par le reste modulo 1440.",
+      "Utilise /60 et %60 puis %02d pour chaque champ de l’heure."
+    ]
+  },
+  "itinerary-clock-gold": {
+    "en": [
+      "Keep the complete minute total before taking its remainder.",
+      "Whole days equal total / 1440.",
+      "Print days after the existing arrival time."
+    ],
+    "fr": [
+      "Compte les passages à minuit, même si le trajet dure moins de 24 heures.",
+      "Conserve le total avant le calcul du reste modulo 1440.",
+      "Le quotient par 1440 donne days. Teste 23 h 50 plus 25 minutes."
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "point-move": {
+    "en": [
+      "Store x and y together but keep the two offsets separate.",
+      "Use the dot operator to update each member with its matching offset.",
+      "A negative dy decreases y. Trace (3,4) moved by (2,−1)."
+    ],
+    "fr": [
+      "Regroupe x et y et garde les deux déplacements à part.",
+      "Modifie chaque membre avec le point et le déplacement de son axe.",
+      "Un dy négatif réduit y. Déplace (3,4) de (2,−1)."
+    ]
+  },
+  "rectangle-record": {
+    "en": [
+      "Put width and height in a single Rect.",
+      "Area uses the product. Perimeter follows all four edges.",
+      "For width 5 and height 3, compare 5×3 with 5+3+5+3. Print area first."
+    ],
+    "fr": [
+      "Regroupe largeur et hauteur dans un Rect.",
+      "L’aire utilise le produit. Le périmètre suit les quatre côtés.",
+      "Pour 5 et 3, compare 5×3 à 5+3+5+3. Affiche l’aire en premier."
+    ]
+  },
+  "point-route": {
+    "en": [
+      "Read the starting point just once, before the route length.",
+      "Each pair is a displacement relative to the current point.",
+      "Keep updating both members. Print only after the final translation."
+    ],
+    "fr": [
+      "Lis le point de départ une fois avant la longueur du parcours.",
+      "Chaque paire est un déplacement relatif au point courant.",
+      "Actualise les deux membres à chaque étape et affiche uniquement la position finale."
+    ]
+  },
+  "top-student": {
+    "en": [
+      "Keep the name and score in the same record.",
+      "Choose the first record as leader, then replace it only on a strictly higher score.",
+      "If two scores tie, keep the earlier name. Copy the full record or remember its index."
+    ],
+    "fr": [
+      "Garde le nom et la note dans la même fiche.",
+      "Prends la première fiche comme référence et remplace-la uniquement pour une note supérieure.",
+      "À égalité, garde le premier nom. Copie toute la fiche ou mémorise son indice."
+    ]
+  },
+  "rectangle-overlap": {
+    "en": [
+      "Find where the horizontal intervals intersect.",
+      "Repeat on the vertical axis.",
+      "If either overlap length is nonpositive, the area is zero."
+    ],
+    "fr": [
+      "Cherche l’intersection des deux intervalles horizontaux.",
+      "Fais de même sur l’axe vertical.",
+      "Si une longueur commune est nulle ou négative, l’aire vaut zéro."
+    ]
+  },
+  "honour-roll": {
+    "en": [
+      "Store the records until all scores have been read.",
+      "Find the highest score in a first pass.",
+      "In a second pass print every record with that score."
+    ],
+    "fr": [
+      "Conserve toutes les fiches après la lecture.",
+      "Trouve la meilleure note lors d’un premier parcours.",
+      "Parcours à nouveau les fiches et affiche chaque nom qui a cette note."
+    ]
+  },
+  "point-manhattan": {
+    "en": [
+      "Create a struct containing x and y.",
+      "Read two Point records.",
+      "Use abs() on coordinate differences."
+    ],
+    "fr": [
+      "Sépare les déplacements horizontal et vertical.",
+      "Prends la valeur absolue de chaque écart avec abs de stdlib.h.",
+      "Additionne les deux distances positives. Les directions opposées ne s’annulent pas."
+    ]
+  },
+  "point-manhattan-gold": {
+    "en": [
+      "Reuse the struct.",
+      "Find the absolute width and height.",
+      "Area is width multiplied by height."
+    ],
+    "fr": [
+      "Réutilise les deux écarts absolus.",
+      "La distance additionne les côtés, l’aire les multiplie.",
+      "Si les abscisses sont égales, vérifie que l’aire vaut zéro."
+    ]
+  },
+  "student-top": {
+    "en": [
+      "Define a struct for each student.",
+      "Track the index with greatest score.",
+      "Use >, not >=, to preserve the earliest tie."
+    ],
+    "fr": [
+      "Distingue l’indice dans le tableau et l’identifiant de l’étudiant.",
+      "Change l’indice gagnant seulement pour un score strictement supérieur.",
+      "Affiche le champ id du gagnant, pas son score."
+    ]
+  },
+  "student-top-gold": {
+    "en": [
+      "Accumulate scores while reading records.",
+      "Count scores >= 50.",
+      "Divide by double to retain the decimal mean."
+    ],
+    "fr": [
+      "Pendant la recherche du meilleur score, cumule aussi toutes les notes.",
+      "Compte les notes supérieures ou égales à 50, même en cas d’égalité.",
+      "Convertis la somme en double avant la division et affiche deux décimales."
+    ]
+  },
+  "final-structures": {
+    "en": [
+      "Represent each parcel as a struct and create an array.",
+      "Remember the index of the best parcel seen so far.",
+      "Use a second comparison to break weight ties by id."
+    ],
+    "fr": [
+      "Choisis une fiche entière comme colis candidat.",
+      "Préfère toujours le poids le plus élevé.",
+      "Seulement à poids égal, remplace le candidat si le nouvel identifiant est plus petit."
+    ]
+  },
+  "final-structures-gold": {
+    "en": [
+      "Add the priority member to the structure.",
+      "Compare priority before comparing weight.",
+      "Use id to break the final tie consistently."
+    ],
+    "fr": [
+      "Compare les priorités avant les poids.",
+      "Ne compare les poids qu’à priorité égale.",
+      "Si les deux champs sont égaux, le plus petit identifiant gagne. Conserve les trois champs ensemble."
+    ]
+  }
+}

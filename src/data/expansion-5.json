@@ -29,11 +29,6 @@
       "digits.h": "#ifndef DIGITS_H\n#define DIGITS_H\nint digitSum(int n);\n#endif\n",
       "digits.c": "#include \"digits.h\"\nint digitSum(int n){\n    // TODO\n    return 0;\n}\n"
     },
-    "hints": [
-      "Put function prototype in a guarded digits.h.",
-      "Implement the function in digits.c.",
-      "Use %10 and /10 to process digits."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -73,11 +68,6 @@
       "digits.h": "#ifndef DIGITS_H\n#define DIGITS_H\nint digitSum(int n);\nint digitCount(int n);\n#endif\n",
       "digits.c": "#include \"digits.h\"\nint digitSum(int n){int s=0;do{s+=n%10;n/=10;}while(n);return s;}\nint digitCount(int n){\n    // TODO\n    return 0;\n}\n"
     },
-    "hints": [
-      "Add the digitCount prototype to digits.h.",
-      "Implement digitCount in digits.c using a do/while loop.",
-      "Call both functions from main."
-    ],
     "minutes": 22,
     "base": "digits-module",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -115,11 +105,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Repeatable dice rolls\n    return 0;\n}\n"
     },
-    "hints": [
-      "Update state before computing each roll.",
-      "Roll values must be from one to six.",
-      "Accumulate rolls across N iterations."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://www.w3resource.com/c-programming-exercises/"
@@ -162,11 +147,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Dice frequency histogram\n    return 0;\n}\n"
     },
-    "hints": [
-      "Allocate six counters initialized to zero.",
-      "Increase faces[roll-1] for each roll.",
-      "The six frequencies must sum to N."
-    ],
     "minutes": 22,
     "base": "deterministic-dice",
     "reference": "https://www.w3resource.com/c-programming-exercises/"
@@ -199,11 +179,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Count positive values from a file\n    return 0;\n}\n"
     },
-    "hints": [
-      "Write one integer per line to values.txt.",
-      "Close and reopen for reading.",
-      "Count positive values while fscanf succeeds."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/05_Files.pdf"
@@ -241,11 +216,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Filter readings to a second file\n    return 0;\n}\n"
     },
-    "hints": [
-      "Reopen values.txt after writing it.",
-      "Write positive entries to a separate file, then close both.",
-      "Read filtered.txt back to compute its sum."
-    ],
     "minutes": 22,
     "base": "file-positive-count",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/05_Files.pdf"
@@ -288,11 +258,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Recursive integer power\n    return 0;\n}\n"
     },
-    "hints": [
-      "Return 1 when exponent is zero.",
-      "Return base times power(base,exponent-1).",
-      "Each recursive call must reduce exponent."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
@@ -340,11 +305,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Fast recursive power with call count\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use an int* to count function invocations.",
-      "Recurse just once on exponent/2.",
-      "Square the half result, then multiply by base if exponent is odd."
-    ],
     "minutes": 22,
     "base": "recursive-power",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
@@ -382,11 +342,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: A small circular queue\n    return 0;\n}\n"
     },
-    "hints": [
-      "Track head, tail and current size.",
-      "After incrementing an index, take modulo 5.",
-      "Front is at array[head] when size > 0."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
@@ -429,11 +384,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Queue overflow and underflow protection\n    return 0;\n}\n"
     },
-    "hints": [
-      "Reject D on an empty queue.",
-      "Reject E when size is already five, but still consume its integer.",
-      "Maintain wrapped head/tail indexes."
-    ],
     "minutes": 22,
     "base": "circular-queue",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"

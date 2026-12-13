@@ -53,7 +53,6 @@ test("curriculum identifiers, core path and gold dependencies are consistent", (
     assert.ok(e.tests.length >= 1);
     assert.ok(e.starter["main.c"]);
     assert.ok(fixtures[e.id]);
-    assert.equal(e.hints.length, 3);
     if (e.kind !== "gold") {
       const extensions = data.exercises.filter((part) => part.base === e.id);
       assert.equal(
@@ -103,15 +102,8 @@ test("French offers the same lessons, exercises and input/output contracts", () 
         translated.input &&
         translated.output,
     );
-    assert.equal(translated.hints.length, 3, e.id);
-    assert.notDeepEqual(translated.hints, e.hints, e.id);
-    for (const hint of [...translated.hints, ...e.hints]) assert.ok(hint.trim(), e.id);
     for (const shared of ["starter", "tests", "base", "id", "chapter", "kind"])
       assert.ok(!(shared in translated), e.id + " must share " + shared);
-  }
-  for (const catalogue of [data.exercises, data.exercises.map(e=>fr.exercises[e.id])]) {
-    const ladders = catalogue.map(e=>e.hints.join("\n"));
-    assert.equal(new Set(ladders).size, catalogue.length, "Each exercise needs its own hints");
   }
   const messages: Record<string, string> = JSON.parse(
     readFileSync("src/i18n/fr.json", "utf8"),
@@ -120,4 +112,24 @@ test("French offers the same lessons, exercises and input/output contracts", () 
     [...text.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort();
   for (const [en, translation] of Object.entries(messages))
     assert.deepEqual(slots(translation), slots(en), en);
+});
+
+test("every chapter has a unique three-step hint sequence per exercise and language", () => {
+  const sequences = new Set<string>();
+  for (const { id } of data.chapters) {
+    const pack = JSON.parse(readFileSync("src/data/hints/" + id + ".json", "utf8"));
+    const tasks = data.exercises.filter(e => e.chapter === id);
+    assert.deepEqual(Object.keys(pack).sort(),tasks.map(e=>e.id).sort());
+    for (const task of tasks) {
+      assert.ok(!("hints" in task), "Keep hints out of the initial map bundle");
+      for (const language of ["en", "fr"]) {
+        const hints = pack[task.id][language];
+        assert.equal(hints.length,3,task.id);
+        for (const hint of hints) assert.ok(hint.trim(),task.id);
+        const key = hints.join("\n");
+        assert.ok(!sequences.has(key),task.id);
+        sequences.add(key);
+      }
+    }
+  }
 });

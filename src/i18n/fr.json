@@ -184,6 +184,7 @@
   "Print intermediate values to understand what changes.": "Affiche des valeurs intermédiaires pour suivre leur évolution.",
   "Check each boundary and each return value.": "Vérifie chaque cas limite et chaque valeur de retour.",
   "All hints revealed": "Tous les indices sont affichés",
+  "Retry hints": "Recharger les indices",
   "Reveal a hint": "Afficher un indice",
   "Resize instructions": "Redimensionner la consigne",
   "Coding workspace": "Atelier de programmation",

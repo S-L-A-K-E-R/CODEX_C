@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { CodeEditor } from "../components/CodeEditor.tsx";
 import { ChallengeMetrics, TinyMedals } from "../components/ChallengeMetrics.tsx";
+import { useChapterHints } from "../data/useChapterHints.ts";
 import { analyzeSource } from "../analysis/metrics.ts";
 import { Badge, Modal, go, External, download as downloadFile, AsciiCMark } from "../components/shared.tsx";
 import { useLanguage, LanguageSwitch } from "../i18n/Language.tsx";
@@ -52,7 +53,9 @@ export function Workspace({ id }: { id: string }) {
     t,
     course: { getExercise, getChapter, projects, byChapter, goldFor },
   } = useLanguage();
-  const exercise = getExercise(id),
+  const task = getExercise(id);
+  const { hints, unavailable, retry } = useChapterHints(task);
+  const exercise = task && { ...task, hints },
     chapter = getChapter(exercise?.chapter || id.replace("example:", ""));
   const project = projects.find((p) => id === "project:" + p.id);
   const progress = useProgress(),
@@ -571,6 +574,7 @@ export function Workspace({ id }: { id: string }) {
                         "Reveal one hint at a time. Using a hint never costs progress.",
                       )}
                     </p>
+                    {exercise && unavailable && <button className="btn" onClick={retry}>{t("Retry hints")}</button>}
                     {(
                       exercise?.hints || [
                         t("Break the problem into one small step."),
@@ -589,7 +593,7 @@ export function Workspace({ id }: { id: string }) {
                       ))}
                     <button
                       className="btn"
-                      disabled={hintCount >= 3}
+                      disabled={hintCount >= (exercise?.hints.length ?? 3)}
                       onClick={() => setHintCount(hintCount + 1)}
                     >
                       <Lightbulb size={16} />

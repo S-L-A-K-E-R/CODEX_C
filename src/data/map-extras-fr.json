@@ -3,110 +3,60 @@
     "title": "L'horloge de l'itinéraire",
     "brief": "Lis une heure et une minute de départ, puis une durée en minutes. Calcule et affiche l'heure d'arrivée sur 24 h, en revenant à zéro après minuit.",
     "input": "Trois entiers : heure (0–23), minute (0–59), durée (0–3000).",
-    "output": "arrival=HH:MM, sur deux chiffres pour heure et minute.",
-    "hints": [
-      "Convertis l’heure de départ en minutes depuis minuit.",
-      "Ajoute le trajet puis ramène le résultat entre 0 et 1439 par le reste modulo 1440.",
-      "Utilise /60 et %60 puis %02d pour chaque champ de l’heure."
-    ]
+    "output": "arrival=HH:MM, sur deux chiffres pour heure et minute."
   },
   "itinerary-clock-gold": {
     "title": "L'itinéraire : jours écoulés",
     "brief": "Conserve l'heure d'arrivée et indique aussi le nombre de passages à minuit depuis le départ.",
     "input": "Les mêmes trois entiers.",
-    "output": "arrival=HH:MM days=D, avec D égal au nombre de passages à minuit.",
-    "hints": [
-      "Compte les passages à minuit, même si le trajet dure moins de 24 heures.",
-      "Conserve le total avant le calcul du reste modulo 1440.",
-      "Le quotient par 1440 donne days. Teste 23 h 50 plus 25 minutes."
-    ]
+    "output": "arrival=HH:MM days=D, avec D égal au nombre de passages à minuit."
   },
   "collatz-trail": {
     "title": "Le chemin de Collatz",
     "brief": "À partir de N, répète : s'il est pair, divise par 2 ; sinon, multiplie par 3 et ajoute 1. Compte les étapes jusqu'à 1 avec une boucle.",
     "input": "Un entier N de 1 à 1000.",
-    "output": "steps=S.",
-    "hints": [
-      "Commence sans opération effectuée.",
-      "Choisis une seule branche selon le reste par 2, puis compte une étape.",
-      "Teste la fin avant la transformation pour que 1 donne zéro étape."
-    ]
+    "output": "steps=S."
   },
   "collatz-trail-gold": {
     "title": "Le chemin de Collatz : sommet",
     "brief": "Conserve le nombre d'étapes et indique la plus grande valeur atteinte pendant toute la suite, valeur initiale incluse.",
     "input": "Le même entier N.",
-    "output": "steps=S peak=P.",
-    "hints": [
-      "Le nombre de départ est déjà un candidat au maximum.",
-      "Compare chaque nouveau terme au pic précédent après la transformation.",
-      "Avec 3, tu passes par 10 puis 5. Conserve 10 jusqu’à rencontrer plus grand."
-    ]
+    "output": "steps=S peak=P."
   },
   "text-tile": {
     "title": "Dessiner une tuile",
     "brief": "Lis une largeur W et une hauteur H. Avec deux boucles imbriquées, affiche H lignes de W caractères '#'.",
     "input": "Deux entiers W et H entre 1 et 8.",
-    "output": "Exactement H lignes de W caractères '#'.",
-    "hints": [
-      "La hauteur fixe le nombre de lignes.",
-      "Pour chaque ligne, repars à zéro et imprime W dièses.",
-      "Le retour à la ligne vient après la boucle intérieure."
-    ]
+    "output": "Exactement H lignes de W caractères '#'."
   },
   "text-tile-gold": {
     "title": "Tuile : centre creux",
     "brief": "Conserve le rectangle, mais remplis son intérieur de '.', en gardant '#' sur ses bordures.",
     "input": "Les mêmes dimensions.",
-    "output": "Exactement H lignes : '#' sur le bord, '.' à l'intérieur.",
-    "hints": [
-      "Un bord dépend de la ligne ou de la colonne.",
-      "Avec des indices partant de zéro, les derniers sont H−1 et W−1.",
-      "Affiche un point uniquement si aucune des quatre limites n’est atteinte."
-    ]
+    "output": "Exactement H lignes : '#' sur le bord, '.' à l'intérieur."
   },
   "adjacent-readings": {
     "title": "Capteurs voisins identiques",
     "brief": "Stocke N mesures dans un tableau 1D et compte les paires de voisins égaux. Pour 5 5 5, on trouve deux paires égales.",
     "input": "N (1–20), puis N entiers de -100 à 100.",
-    "output": "pairs=P.",
-    "hints": [
-      "Compare deux voisins à la fois.",
-      "Pars de l’indice 1 pour que le voisin précédent existe.",
-      "Avance d’une seule case après une égalité. Trois valeurs identiques donnent deux paires."
-    ]
+    "output": "pairs=P."
   },
   "adjacent-readings-gold": {
     "title": "Capteurs : série la plus longue",
     "brief": "Conserve ce comptage et détermine la plus longue série de mesures identiques consécutives (au moins 1).",
     "input": "Les mêmes N mesures.",
-    "output": "pairs=P streak=S.",
-    "hints": [
-      "Une mesure seule forme déjà une série de longueur 1.",
-      "Prolonge la série si les voisins sont égaux, sinon repars à 1.",
-      "Compare la longueur au record après chaque paire, sans remettre le total des paires à zéro."
-    ]
+    "output": "pairs=P streak=S."
   },
   "case-swaps": {
     "title": "Mettre un pseudo en majuscules",
     "brief": "Lis un mot alphanumérique (30 caractères maximum) et transforme toutes les lettres ASCII minuscules en majuscules sans string.h.",
     "input": "Un mot ASCII alphanumérique non vide de 1 à 30 caractères.",
-    "output": "text=TRANSFORMED (lettres en majuscules).",
-    "hints": [
-      "Prévois une case de plus que les 30 caractères possibles.",
-      "Ne transforme que les caractères entre 'a' et 'z'.",
-      "Le décalage de 'a' à 'A' fonctionne pour chaque minuscule ASCII. Vérifie que 123 reste intact."
-    ]
+    "output": "text=TRANSFORMED (lettres en majuscules)."
   },
   "case-swaps-gold": {
     "title": "Pseudo : inverser la casse",
     "brief": "Inverse la casse de toutes les lettres ASCII : minuscules vers majuscules et majuscules vers minuscules. Ne modifie pas les chiffres.",
     "input": "Le même mot.",
-    "output": "text=TRANSFORMED (casse inversée).",
-    "hints": [
-      "Décide de la transformation à partir du caractère initial.",
-      "Utilise deux branches exclusives pour éviter de convertir deux fois la même lettre.",
-      "Inverse le décalage pour les majuscules et laisse les chiffres inchangés."
-    ]
+    "output": "text=TRANSFORMED (casse inversée)."
   }
 }

@@ -38,7 +38,6 @@ export interface Exercise {
   output: string;
   tests: TestCase[];
   starter: Record<string, string>;
-  hints: string[];
   minutes: number;
   base: string | null;
   reference: string;
@@ -138,9 +137,7 @@ function catalogue(
   };
 }
 
-type ExerciseText = Pick<Exercise, "title" | "brief" | "input" | "output"> & {
-  hints: string[];
-};
+type ExerciseText = Pick<Exercise, "title" | "brief" | "input" | "output">;
 const frenchExercises: Record<string, ExerciseText> = {
   ...fr.exercises,
   ...extra1fr,

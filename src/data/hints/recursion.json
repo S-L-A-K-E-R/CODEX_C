@@ -1,0 +1,146 @@
+{
+  "recursive-factorial": {
+    "en": [
+      "Start with the smallest factorial you know directly.",
+      "Return 1 at zero before making any recursive call.",
+      "Each unfinished call multiplies by its own n as calls return. Trace 3 down to 0 and back."
+    ],
+    "fr": [
+      "Pars de la plus petite factorielle connue directement.",
+      "Renvoie 1 pour zéro avant tout appel récursif.",
+      "À la remontée, chaque appel multiplie par son propre n. Suis 3 jusqu’à 0 puis remonte."
+    ]
+  },
+  "recursive-digits": {
+    "en": [
+      "Split 4021 into a final 1 and a remaining 402.",
+      "The remainder by 10 gives one digit. Recurse on the integer quotient.",
+      "Return zero for zero, then add each saved digit while unwinding."
+    ],
+    "fr": [
+      "Décompose 4021 en un dernier chiffre 1 et un reste à traiter 402.",
+      "Le modulo 10 isole un chiffre. Rappelle la fonction sur le quotient entier.",
+      "Renvoie zéro pour zéro puis ajoute chaque chiffre à la remontée."
+    ]
+  },
+  "factorial-series": {
+    "en": [
+      "Use one loop to select the factorials and recursion to compute each one.",
+      "Start at index zero because 0! contributes 1.",
+      "For n=3, verify 1+1+2+6. Add each returned factorial once."
+    ],
+    "fr": [
+      "Une boucle choisit les factorielles, la récursion calcule chacune.",
+      "Commence à l’indice zéro car 0! apporte 1.",
+      "Pour n=3, vérifie 1+1+2+6. Ajoute une seule fois chaque factorielle renvoyée."
+    ]
+  },
+  "binary-search": {
+    "en": [
+      "Maintain an inclusive interval from 0 to N−1.",
+      "Compare the middle value with the target. Exclude the tested middle from the next interval.",
+      "If the lower bound passes the upper, return −1. Try a target between two adjacent values."
+    ],
+    "fr": [
+      "Garde un intervalle inclusif de 0 à N−1.",
+      "Compare la valeur centrale à la cible. Exclus la position testée du prochain intervalle.",
+      "Si la borne basse dépasse la borne haute, renvoie −1. Essaie une cible entre deux voisins."
+    ]
+  },
+  "digit-root": {
+    "en": [
+      "One complete digit sum is one round.",
+      "Use recursion to sum the digits in each round.",
+      "Do not start another round once the value is below 10."
+    ],
+    "fr": [
+      "Une somme complète des chiffres compte pour un tour.",
+      "Utilise la récursivité à l’intérieur de chaque somme.",
+      "Ne commence plus de tour une fois la valeur inférieure à 10."
+    ]
+  },
+  "binary-bounds": {
+    "en": [
+      "Find the first position whose value is at least the target.",
+      "Then find the first position whose value is strictly greater.",
+      "Check that the first position actually holds the target before printing."
+    ],
+    "fr": [
+      "Cherche la première position dont la valeur est supérieure ou égale à la cible.",
+      "Cherche ensuite la première position dont la valeur est strictement supérieure.",
+      "Vérifie que la première position contient bien la cible avant d’afficher."
+    ]
+  },
+  "recursive-sum": {
+    "en": [
+      "Define the n=0 base case.",
+      "Reduce n by one in each call.",
+      "Return n + sumTo(n-1)."
+    ],
+    "fr": [
+      "Que vaut la somme sans aucun terme ?",
+      "Renvoie zéro dès que n atteint zéro.",
+      "Ajoute n au résultat de l’appel sur n−1. Déroule le cas n=3."
+    ]
+  },
+  "recursive-sum-gold": {
+    "en": [
+      "Use n=0 as the new base case.",
+      "The recurrence adds n*n to squaresTo(n-1).",
+      "Keep the two recursive functions separate."
+    ],
+    "fr": [
+      "Garde deux fonctions récursives distinctes.",
+      "Le cas de base vaut zéro pour chacune.",
+      "À la remontée, squaresTo ajoute n au carré et appelle sa propre fonction sur n−1."
+    ]
+  },
+  "recursive-power": {
+    "en": [
+      "Return 1 when exponent is zero.",
+      "Return base times power(base,exponent-1).",
+      "Each recursive call must reduce exponent."
+    ],
+    "fr": [
+      "Une puissance d’exposant nul vaut 1.",
+      "Garde la base fixe et réduis l’exposant d’une unité par appel.",
+      "À la remontée, multiplie une fois par la base à chaque niveau."
+    ]
+  },
+  "recursive-power-gold": {
+    "en": [
+      "Use an int* to count function invocations.",
+      "Recurse just once on exponent/2.",
+      "Square the half result, then multiply by base if exponent is odd."
+    ],
+    "fr": [
+      "Compte chaque entrée dans fastPower, y compris le cas de base.",
+      "Calcule une seule fois la puissance d’exposant divisé par deux et élève ce résultat au carré.",
+      "Si l’exposant est impair, multiplie encore par la base. Pour 5, suis 5, 2, 1, 0."
+    ]
+  },
+  "final-recursion": {
+    "en": [
+      "digitCount has base case n < 10.",
+      "digitSum has base case n < 10.",
+      "For larger n, recurse on n/10 and use n%10 for the last digit."
+    ],
+    "fr": [
+      "Pour un nombre à un chiffre, la longueur vaut 1 et la somme vaut ce chiffre.",
+      "Dans les deux fonctions, réduis le problème par division entière par 10.",
+      "Ajoute 1 au compte et le chiffre extrait à la somme. Teste zéro séparément."
+    ]
+  },
+  "final-recursion-gold": {
+    "en": [
+      "The reverse function needs an accumulator argument.",
+      "On each step, do acc=acc*10+n%10 and recurse on n/10.",
+      "Stop when n==0; N==0 must also return zero."
+    ],
+    "fr": [
+      "Pars d’un accumulateur nul.",
+      "Décale l’accumulateur d’un rang décimal puis ajoute le dernier chiffre extrait.",
+      "Rappelle la fonction sur le quotient par 10. Quand il reste zéro à traiter, renvoie l’accumulateur."
+    ]
+  }
+}

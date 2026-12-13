@@ -1,0 +1,194 @@
+{
+  "countdown": {
+    "en": [
+      "Start your counter at the number entered.",
+      "Print before decrementing, while the counter is positive.",
+      "With 1, print just 1 and then Lift off! outside the loop."
+    ],
+    "fr": [
+      "Pars du nombre saisi.",
+      "Affiche avant de décrémenter tant que le compteur est positif.",
+      "Avec 1, affiche seulement 1 puis Lift off! en dehors de la boucle."
+    ]
+  },
+  "step-counter": {
+    "en": [
+      "Keep a section number and a separate total.",
+      "Start the total at zero and add each section number once.",
+      "For three sections trace totals 1, 3, 6. Include section n."
+    ],
+    "fr": [
+      "Sépare le numéro de section du total.",
+      "Pars de zéro et ajoute chaque numéro de section une seule fois.",
+      "Pour trois sections, suis les totaux 1, 3 et 6. Inclus la section n."
+    ]
+  },
+  "step-counter-even": {
+    "en": [
+      "The first contributing section is number 2.",
+      "Jump by two each time instead of testing every section.",
+      "A staircase of size 7 ends with the contribution 6. Size 1 contributes nothing."
+    ],
+    "fr": [
+      "La première section utile porte le numéro 2.",
+      "Avance de deux en deux au lieu de tester chaque section.",
+      "Pour 7, le dernier ajout vaut 6. Pour 1, la somme reste nulle."
+    ]
+  },
+  "digit-counter": {
+    "en": [
+      "Removing the last decimal digit counts as one step.",
+      "Integer division by 10 turns 4021 into 402, then 40, then 4, then 0.",
+      "A do-while loop counts the first step even when the input is zero."
+    ],
+    "fr": [
+      "Retirer le dernier chiffre décimal compte pour une étape.",
+      "La division entière par 10 transforme 4021 en 402, puis 40, puis 4, puis 0.",
+      "Une boucle do-while compte la première étape même si la saisie vaut zéro."
+    ]
+  },
+  "countdown-stride": {
+    "en": [
+      "Keep the start and the stride in different variables.",
+      "Subtract the stride after printing.",
+      "Try a stride larger than the starting count."
+    ],
+    "fr": [
+      "Garde le départ et le pas dans deux variables.",
+      "Retire le pas après l’affichage.",
+      "Teste un pas plus grand que la valeur de départ."
+    ]
+  },
+  "digit-frequency": {
+    "en": [
+      "The last digit is the remainder modulo 10.",
+      "Remove that digit using integer division.",
+      "Inspect at least one digit even for zero."
+    ],
+    "fr": [
+      "Le reste modulo 10 donne le dernier chiffre.",
+      "Retire ce chiffre par division entière.",
+      "Examine au moins un chiffre, même pour zéro."
+    ]
+  },
+  "times-table": {
+    "en": [
+      "Use a for loop from 1 through 5.",
+      "Calculate n times i on each iteration.",
+      "Print each result with a newline."
+    ],
+    "fr": [
+      "Le multiplicateur va de 1 à 5 inclus.",
+      "Calcule un produit par tour en gardant le nombre initial.",
+      "Affiche la lettre x et les espaces autour du signe égal."
+    ]
+  },
+  "times-table-gold": {
+    "en": [
+      "K replaces the fixed limit five.",
+      "Accumulate n*i each iteration.",
+      "Print total after the loop."
+    ],
+    "fr": [
+      "Remplace la borne 5 par la valeur K.",
+      "Ajoute à un cumul chaque produit affiché, et non le multiplicateur seul.",
+      "Affiche total une seule fois après les K lignes."
+    ]
+  },
+  "sentinel-total": {
+    "en": [
+      "Read values in a while loop.",
+      "Do not add or count zero.",
+      "Keep sum and count accumulators."
+    ],
+    "fr": [
+      "Lis une valeur avant de décider si elle compte.",
+      "Quitte la boucle dès le premier zéro, avant d’incrémenter le compteur.",
+      "Si le premier nombre est zéro, somme et compteur restent nuls."
+    ]
+  },
+  "sentinel-total-gold": {
+    "en": [
+      "Reuse the sentinel loop.",
+      "Every nonzero value is positive or negative.",
+      "Maintain two more counters."
+    ],
+    "fr": [
+      "Conserve l’arrêt au premier zéro.",
+      "Après ce test, chaque valeur appartient à exactement un groupe de signe.",
+      "Vérifie que les deux compteurs de signes donnent ensemble count."
+    ]
+  },
+  "final-loops": {
+    "en": [
+      "Use a for loop to read N numbers one by one.",
+      "Check value > 0 and value % 2 == 0.",
+      "Increase the negative counter only when value < 0."
+    ],
+    "fr": [
+      "Traite chaque mesure dès sa lecture.",
+      "Additionne une valeur seulement si elle est positive et que son reste par 2 vaut zéro.",
+      "Pour une valeur négative, ajoute un au compteur, même si elle est paire."
+    ]
+  },
+  "final-loops-gold": {
+    "en": [
+      "Maintain a current positive run and a maximum.",
+      "Reset current run on a nonpositive number.",
+      "Update maximum after every positive value."
+    ],
+    "fr": [
+      "Sépare la longueur de la série en cours du record.",
+      "Zéro et les valeurs négatives coupent la série, les impairs positifs la prolongent.",
+      "Actualise le record à chaque ajout pour inclure une série qui se termine à la dernière mesure."
+    ]
+  },
+  "collatz-trail": {
+    "en": [
+      "Use a while loop that stops when value == 1.",
+      "Test parity with value % 2.",
+      "Increment steps after each transformation."
+    ],
+    "fr": [
+      "Commence sans opération effectuée.",
+      "Choisis une seule branche selon le reste par 2, puis compte une étape.",
+      "Teste la fin avant la transformation pour que 1 donne zéro étape."
+    ]
+  },
+  "collatz-trail-gold": {
+    "en": [
+      "Initialise peak to the starting number.",
+      "After each update, compare the new value against peak.",
+      "Print peak after the existing step count."
+    ],
+    "fr": [
+      "Le nombre de départ est déjà un candidat au maximum.",
+      "Compare chaque nouveau terme au pic précédent après la transformation.",
+      "Avec 3, tu passes par 10 puis 5. Conserve 10 jusqu’à rencontrer plus grand."
+    ]
+  },
+  "text-tile": {
+    "en": [
+      "The outer loop controls the rows.",
+      "The inner loop prints W characters on each row.",
+      "Print a newline after each row."
+    ],
+    "fr": [
+      "La hauteur fixe le nombre de lignes.",
+      "Pour chaque ligne, repars à zéro et imprime W dièses.",
+      "Le retour à la ligne vient après la boucle intérieure."
+    ]
+  },
+  "text-tile-gold": {
+    "en": [
+      "Keep both loops and the newline.",
+      "A cell is on the border if row==0, col==0, row==H-1, or col==W-1.",
+      "Print '.' only when all four border conditions are false."
+    ],
+    "fr": [
+      "Un bord dépend de la ligne ou de la colonne.",
+      "Avec des indices partant de zéro, les derniers sont H−1 et W−1.",
+      "Affiche un point uniquement si aucune des quatre limites n’est atteinte."
+    ]
+  }
+}

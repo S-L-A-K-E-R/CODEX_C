@@ -32,11 +32,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Clamp with a function\n    return 0;\n}\n"
     },
-    "hints": [
-      "Implement a function returning int.",
-      "Check the low and high boundaries.",
-      "Return x unchanged when it is inside the interval."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -69,11 +64,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Clamp three sensors\n    return 0;\n}\n"
     },
-    "hints": [
-      "Reuse the original function.",
-      "Call clamp three times.",
-      "Sum the returned, not raw, readings."
-    ],
     "minutes": 20,
     "base": "clamp-helper",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -106,11 +96,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Order a pair by address\n    return 0;\n}\n"
     },
-    "hints": [
-      "Pass addresses to your function.",
-      "Compare *a and *b, not a and b.",
-      "Swap through a temporary variable."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -148,11 +133,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Sort three with pointers\n    return 0;\n}\n"
     },
-    "hints": [
-      "Three comparisons suffice.",
-      "Compare a and b, then b and c.",
-      "Compare a and b one last time."
-    ],
     "minutes": 20,
     "base": "compare-swap",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -190,11 +170,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Count vowels in a word\n    return 0;\n}\n"
     },
-    "hints": [
-      "Read safely using %63s.",
-      "Scan until the null terminator.",
-      "Compare after converting to lowercase."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://www.w3resource.com/c-programming-exercises/string/"
@@ -232,11 +207,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: A full letter profile\n    return 0;\n}\n"
     },
-    "hints": [
-      "Keep the vowel test unchanged.",
-      "Count each non-vowel as a consonant.",
-      "Use two separate counters."
-    ],
     "minutes": 20,
     "base": "vowel-scanner",
     "reference": "https://www.w3resource.com/c-programming-exercises/string/"
@@ -269,11 +239,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Manhattan distance between points\n    return 0;\n}\n"
     },
-    "hints": [
-      "Create a struct containing x and y.",
-      "Read two Point records.",
-      "Use abs() on coordinate differences."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/04_Functions-Structures.pdf"
@@ -311,11 +276,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Rectangle between points\n    return 0;\n}\n"
     },
-    "hints": [
-      "Reuse the struct.",
-      "Find the absolute width and height.",
-      "Area is width multiplied by height."
-    ],
     "minutes": 20,
     "base": "point-manhattan",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/04_Functions-Structures.pdf"
@@ -348,11 +308,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Reverse a heap-allocated list\n    return 0;\n}\n"
     },
-    "hints": [
-      "Allocate N*sizeof(int) bytes.",
-      "Check malloc before dereferencing.",
-      "Print backwards and free at the end."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -390,11 +345,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Grow and reverse a heap list\n    return 0;\n}\n"
     },
-    "hints": [
-      "Read the first N values before M.",
-      "Store realloc result in a temporary pointer; check failure.",
-      "Read M extra entries and reverse the full list."
-    ],
     "minutes": 20,
     "base": "heap-reverse",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"

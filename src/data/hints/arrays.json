@@ -1,0 +1,170 @@
+{
+  "sensor-sum": {
+    "en": [
+      "The first number is a length, not a reading.",
+      "Store N readings at indexes 0 through N−1, then start the total at zero.",
+      "Add the value at each index, including negatives. Opposite readings should cancel."
+    ],
+    "fr": [
+      "Le premier nombre est une taille, pas une mesure.",
+      "Range les N mesures aux indices 0 à N−1 puis pars d’un total nul.",
+      "Ajoute la valeur à chaque indice, même négative. Deux mesures opposées s’annulent."
+    ]
+  },
+  "lost-value": {
+    "en": [
+      "Read the target after storing the array.",
+      "Keep −1 until you find a matching index, starting at zero.",
+      "Stop on the first match. In 8 3 9 3 the first 3 has index 1."
+    ],
+    "fr": [
+      "Lis la cible après avoir rempli le tableau.",
+      "Garde −1 tant que la recherche depuis l’indice zéro ne trouve rien.",
+      "Arrête-toi à la première égalité. Dans 8 3 9 3, le premier 3 a l’indice 1."
+    ]
+  },
+  "sensor-range": {
+    "en": [
+      "Choose a real reading as the initial minimum and maximum.",
+      "Compare each remaining value with both running extremes.",
+      "Try only negative readings. A maximum of zero reveals a bad initial value."
+    ],
+    "fr": [
+      "Choisis une mesure réelle comme minimum et maximum initiaux.",
+      "Compare chaque autre valeur aux deux extrêmes courants.",
+      "Essaie des mesures toutes négatives. Un maximum nul révèle une mauvaise initialisation."
+    ]
+  },
+  "reverse-readings": {
+    "en": [
+      "Reverse the traversal without moving any values.",
+      "Use a signed index starting at N−1 and finish with index zero.",
+      "Print a separator only when another value follows, that is, while the index is positive."
+    ],
+    "fr": [
+      "Inverse le parcours sans déplacer les valeurs.",
+      "Utilise un indice signé de N−1 à zéro inclus.",
+      "Ajoute un séparateur seulement si une autre valeur suit, donc si l’indice est positif."
+    ]
+  },
+  "target-span": {
+    "en": [
+      "Initialise both indexes to -1.",
+      "Set the first index only on the very first match.",
+      "Every match updates the last index and the count."
+    ],
+    "fr": [
+      "Initialise les deux indices à -1.",
+      "Mémorise le premier indice uniquement à la première occurrence.",
+      "Chaque correspondance actualise le dernier indice et le compteur."
+    ]
+  },
+  "reverse-window": {
+    "en": [
+      "Start with two indexes inside the interval.",
+      "Swap their values and move them toward each other.",
+      "When the two indexes meet, the middle value stays in place."
+    ],
+    "fr": [
+      "Pars des deux extrémités de l’intervalle.",
+      "Échange les valeurs et rapproche les indices.",
+      "Quand les indices se rejoignent, la valeur centrale reste en place."
+    ]
+  },
+  "first-threshold": {
+    "en": [
+      "Read the array before T.",
+      "Scan from the start.",
+      "Initialize the answer to -1."
+    ],
+    "fr": [
+      "Lis le seuil après les mesures.",
+      "Parcours les indices depuis zéro et inclus l’égalité au seuil.",
+      "Garde −1 comme valeur par défaut et arrête-toi au premier succès."
+    ]
+  },
+  "first-threshold-gold": {
+    "en": [
+      "Continue scanning after the first match.",
+      "Set first only once, update last each time.",
+      "Increment count for each qualifying reading."
+    ],
+    "fr": [
+      "Prépare deux indices à −1 et un compteur à zéro.",
+      "Mémorise le premier indice uniquement lorsque le compteur est encore nul.",
+      "Actualise le dernier indice et le compteur à chaque valeur supérieure ou égale au seuil."
+    ]
+  },
+  "rotate-right": {
+    "en": [
+      "The last input becomes first.",
+      "Then print positions 0 to N-2.",
+      "Avoid a trailing space."
+    ],
+    "fr": [
+      "Le dernier élément risque d’être écrasé en premier.",
+      "Sauvegarde-le puis décale les autres de droite à gauche.",
+      "Place la sauvegarde en position zéro. Avec un seul élément, rien ne change."
+    ]
+  },
+  "rotate-right-gold": {
+    "en": [
+      "Only K % N shifts matter.",
+      "Output position i reads (i-K+N)%N.",
+      "Keep the original printing rules."
+    ],
+    "fr": [
+      "Un tour complet de N décalages ne change rien.",
+      "Réduis K modulo N avant de déplacer les éléments.",
+      "Avec un second tableau, la destination de i est le reste de i+K par N."
+    ]
+  },
+  "final-arrays": {
+    "en": [
+      "Read all values into an int array.",
+      "Initialise min/max from the first element.",
+      "Use > (not >=) when updating the maximum's index."
+    ],
+    "fr": [
+      "Initialise les deux extrêmes avec la première lecture et son indice zéro.",
+      "Parcours les autres valeurs une seule fois.",
+      "Pour conserver la première position en cas d’égalité, ne remplace le maximum que sur une hausse stricte."
+    ]
+  },
+  "final-arrays-gold": {
+    "en": [
+      "Accumulate a sum while reading the array.",
+      "Divide by N using integer division.",
+      "Make another pass to count values greater than that average."
+    ],
+    "fr": [
+      "Cumule aussi la somme pendant le premier passage.",
+      "Calcule la moyenne entière après les N lectures, avec troncature vers zéro.",
+      "Refais un passage et compte uniquement les valeurs strictement au-dessus de cette moyenne."
+    ]
+  },
+  "adjacent-readings": {
+    "en": [
+      "Read N values into an array.",
+      "Compare each cell i with the previous one, starting at i=1.",
+      "Increment a counter when a[i] == a[i-1]."
+    ],
+    "fr": [
+      "Compare deux voisins à la fois.",
+      "Pars de l’indice 1 pour que le voisin précédent existe.",
+      "Avance d’une seule case après une égalité. Trois valeurs identiques donnent deux paires."
+    ]
+  },
+  "adjacent-readings-gold": {
+    "en": [
+      "Use a current run length starting at 1.",
+      "On equality, increment the run; otherwise reset it to 1.",
+      "Keep the maximum run encountered."
+    ],
+    "fr": [
+      "Une mesure seule forme déjà une série de longueur 1.",
+      "Prolonge la série si les voisins sont égaux, sinon repars à 1.",
+      "Compare la longueur au record après chaque paire, sans remettre le total des paires à zéro."
+    ]
+  }
+}

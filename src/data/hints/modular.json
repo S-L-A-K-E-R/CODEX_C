@@ -1,0 +1,146 @@
+{
+  "split-square": {
+    "en": [
+      "Distinguish the promise in maths.h from the calculation in maths.c.",
+      "Include the header in both C files so the signatures agree.",
+      "End the prototype with a semicolon. Only maths.c contains the body multiplying x by itself."
+    ],
+    "fr": [
+      "Sépare la déclaration de maths.h du calcul de maths.c.",
+      "Inclus l’en-tête dans les deux fichiers C pour vérifier les signatures.",
+      "Termine le prototype par un point-virgule. Seul maths.c contient le corps qui multiplie x par lui-même."
+    ]
+  },
+  "split-absolute": {
+    "en": [
+      "Keep the sign decision inside absolute.",
+      "Declare one int parameter in maths.h and include that header in both source files.",
+      "In maths.c negate only a negative input. Check −12 and zero from main."
+    ],
+    "fr": [
+      "Garde la décision sur le signe dans absolute.",
+      "Déclare un paramètre int dans maths.h et inclus cet en-tête dans les deux sources.",
+      "Dans maths.c, change le signe uniquement pour une entrée négative. Teste −12 et zéro depuis main."
+    ]
+  },
+  "split-fourth": {
+    "en": [
+      "Think of a fourth power as a square of a square.",
+      "Declare both functions in maths.h so fourth can reuse square.",
+      "Trace input 3 through 9 to 81. Multiplying the first result by two would give 18."
+    ],
+    "fr": [
+      "Une puissance quatre est le carré d’un carré.",
+      "Déclare les deux fonctions dans maths.h pour que fourth réutilise square.",
+      "Suis 3, puis 9, puis 81. Doubler le premier résultat donnerait 18."
+    ]
+  },
+  "split-sign": {
+    "en": [
+      "A sign function has three possible results.",
+      "Keep the prototype and definition consistent and test negatives and positives separately.",
+      "If both strict comparisons fail, the value is zero. Print the return value in main."
+    ],
+    "fr": [
+      "Une fonction signe possède trois résultats possibles.",
+      "Aligne prototype et définition puis teste séparément les négatifs et les positifs.",
+      "Si les deux comparaisons strictes échouent, la valeur est nulle. Affiche le retour dans main."
+    ]
+  },
+  "distance-module": {
+    "en": [
+      "Declare both functions in the header.",
+      "The difference between the positions may be negative.",
+      "Let distance call absolute on that difference."
+    ],
+    "fr": [
+      "Déclare les deux fonctions dans l’en-tête.",
+      "La différence entre les deux positions peut être négative.",
+      "Fais appeler absolute par distance sur cette différence."
+    ]
+  },
+  "sign-changes": {
+    "en": [
+      "Keep the last nonzero sign.",
+      "The first nonzero value establishes a starting sign.",
+      "Zero must neither count as a change nor replace the previous sign."
+    ],
+    "fr": [
+      "Garde le dernier signe non nul.",
+      "La première valeur non nulle donne le signe de départ.",
+      "Un zéro ne compte pas comme changement et ne remplace pas le signe précédent."
+    ]
+  },
+  "square-module": {
+    "en": [
+      "Put a prototype inside an include guard.",
+      "Define square in calc.c, including the header.",
+      "Compile main.c and calc.c together."
+    ],
+    "fr": [
+      "Place la déclaration de square dans calc.h avec une garde d’inclusion.",
+      "Inclus calc.h dans calc.c et main.c.",
+      "Définis le calcul une seule fois dans calc.c. L’éditeur compile les deux fichiers ensemble."
+    ]
+  },
+  "square-module-gold": {
+    "en": [
+      "Expose both function prototypes in the guarded header.",
+      "Implement cube in the source file, not in the header.",
+      "Call the two exported functions from main."
+    ],
+    "fr": [
+      "Ajoute cube à côté de square dans la garde de calc.h.",
+      "Définis cube dans calc.c en multipliant le carré par la valeur initiale.",
+      "Depuis main, appelle les deux fonctions avec la même valeur."
+    ]
+  },
+  "digits-module": {
+    "en": [
+      "Put function prototype in a guarded digits.h.",
+      "Implement the function in digits.c.",
+      "Use %10 and /10 to process digits."
+    ],
+    "fr": [
+      "Déclare digitSum dans digits.h et garde son corps dans digits.c.",
+      "Le reste par 10 isole le dernier chiffre.",
+      "Ajoute ce chiffre puis retire-le par division entière avant le tour suivant."
+    ]
+  },
+  "digits-module-gold": {
+    "en": [
+      "Add the digitCount prototype to digits.h.",
+      "Implement digitCount in digits.c using a do/while loop.",
+      "Call both functions from main."
+    ],
+    "fr": [
+      "Ajoute le prototype de digitCount à l’en-tête existant.",
+      "Une boucle do-while compte aussi le premier chiffre de zéro.",
+      "Passe la valeur initiale aux deux fonctions et affiche la somme avant la longueur."
+    ]
+  },
+  "final-modular": {
+    "en": [
+      "Declare prototypes inside the stats.h include guard.",
+      "Define the helpers in stats.c and include stats.h there.",
+      "Compile main.c and stats.c together; call from main."
+    ],
+    "fr": [
+      "Place les deux prototypes à trois paramètres dans la garde de stats.h.",
+      "Dans stats.c, compare deux valeurs puis confronte le résultat à la troisième.",
+      "Depuis main, teste un cas où le troisième entier est le minimum."
+    ]
+  },
+  "final-modular-gold": {
+    "en": [
+      "Add mean3 and spread3 prototypes to the header.",
+      "Implement mean3 with integer division and spread3 using min3/max3.",
+      "Update main.c without duplicating the module's logic."
+    ],
+    "fr": [
+      "Exporte mean3 et spread3 dans la même garde.",
+      "La moyenne utilise une division entière de la somme des trois entrées.",
+      "Réutilise max3 et min3 pour obtenir l’écart dans stats.c."
+    ]
+  }
+}

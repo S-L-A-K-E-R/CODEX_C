@@ -32,11 +32,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Triangular numbers as a function\n    return 0;\n}\n"
     },
-    "hints": [
-      "Write a function accepting n.",
-      "Use an accumulator starting at zero.",
-      "Return the accumulated sum to main."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -74,11 +69,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Two sequences, two functions\n    return 0;\n}\n"
     },
-    "hints": [
-      "Each function computes one sequence.",
-      "Inside sumSquares, accumulate i*i.",
-      "Print the two results in order."
-    ],
     "minutes": 20,
     "base": "triangular-helper",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -111,11 +101,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Traverse with a pointer\n    return 0;\n}\n"
     },
-    "hints": [
-      "Initialize a pointer to the array's first element.",
-      "Advance until the end of the array.",
-      "Dereference the pointer to read the current value."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -153,11 +138,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Pointer output parameters\n    return 0;\n}\n"
     },
-    "hints": [
-      "Initialize *sum and *above inside the helper.",
-      "Traverse with a const int pointer.",
-      "Increment above only for values > threshold."
-    ],
     "minutes": 20,
     "base": "pointer-summation",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -200,11 +180,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: A mirrored word\n    return 0;\n}\n"
     },
-    "hints": [
-      "Find the string length.",
-      "Compare characters from the two ends.",
-      "Stop as soon as a pair differs."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://www.w3resource.com/c-programming-exercises/string/"
@@ -247,11 +222,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Palindrome phrase, ignoring spaces\n    return 0;\n}\n"
     },
-    "hints": [
-      "Read the full line using fgets.",
-      "Scan inward using left/right indexes, skipping spaces.",
-      "Compare corresponding letters using tolower."
-    ],
     "minutes": 20,
     "base": "palindrome-word",
     "reference": "https://www.w3resource.com/c-programming-exercises/string/"
@@ -284,11 +254,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Best student record\n    return 0;\n}\n"
     },
-    "hints": [
-      "Define a struct for each student.",
-      "Track the index with greatest score.",
-      "Use >, not >=, to preserve the earliest tie."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/04_Functions-Structures.pdf"
@@ -326,11 +291,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Full class report\n    return 0;\n}\n"
     },
-    "hints": [
-      "Accumulate scores while reading records.",
-      "Count scores >= 50.",
-      "Divide by double to retain the decimal mean."
-    ],
     "minutes": 20,
     "base": "student-top",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/04_Functions-Structures.pdf"
@@ -363,11 +323,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Count positives in dynamic storage\n    return 0;\n}\n"
     },
-    "hints": [
-      "Allocate using calloc(N,sizeof(int)).",
-      "Check allocation success.",
-      "Only values > 0 count."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -405,11 +360,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Copy positives to a tight buffer\n    return 0;\n}\n"
     },
-    "hints": [
-      "Count first, then allocate exactly that many ints.",
-      "For count=0, a second allocation is unnecessary.",
-      "Copy in order and free both allocations."
-    ],
     "minutes": 20,
     "base": "heap-positives",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"

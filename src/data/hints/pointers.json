@@ -1,0 +1,146 @@
+{
+  "pointer-boost": {
+    "en": [
+      "The pointer and the integer are two different objects.",
+      "Store the integer’s address in the pointer, then dereference it.",
+      "Parenthesize the dereferenced value before incrementing. Moving the pointer would leave the integer unchanged."
+    ],
+    "fr": [
+      "Distingue le pointeur de l’entier.",
+      "Conserve l’adresse de l’entier dans le pointeur puis déréférence-le.",
+      "Entoure la valeur déréférencée de parenthèses avant l’incrément. Avancer le pointeur laisserait l’entier inchangé."
+    ]
+  },
+  "swap-values": {
+    "en": [
+      "swap needs access to both original integers.",
+      "Save the first pointed-to value before copying the second over it.",
+      "Write the saved value through the second pointer. In main pass addresses and print the variables."
+    ],
+    "fr": [
+      "swap doit accéder aux deux entiers d’origine.",
+      "Sauve la première valeur pointée avant de la remplacer par la seconde.",
+      "Écris la sauvegarde via le second pointeur. Dans main, passe les adresses et affiche les variables."
+    ]
+  },
+  "rotate-values": {
+    "en": [
+      "Trace the destinations of the three old values.",
+      "Save the old third value. Fill the third slot from the second before changing the second.",
+      "Copy the first into the second, then restore the saved third into the first. Trace 1 2 3."
+    ],
+    "fr": [
+      "Trace la destination des trois anciennes valeurs.",
+      "Sauve la troisième. Remplis la troisième case avec la deuxième avant de modifier celle-ci.",
+      "Copie la première dans la deuxième puis la sauvegarde dans la première. Vérifie sur 1 2 3."
+    ]
+  },
+  "pointer-distance": {
+    "en": [
+      "Start with a pointer to the first reading as your best candidate.",
+      "Compare pointed-to values and move the best pointer only for a strictly smaller reading.",
+      "Subtract the start pointer from the best pointer. The difference counts elements and prints with %td."
+    ],
+    "fr": [
+      "Pars d’un pointeur candidat sur la première mesure.",
+      "Compare les valeurs pointées et déplace le candidat uniquement si la suivante est strictement plus petite.",
+      "Soustrais le début du tableau au pointeur retenu. L’écart compte des éléments et s’affiche avec %td."
+    ]
+  },
+  "bounded-boost": {
+    "en": [
+      "Compute room from the original pointed-to value.",
+      "Add the smaller of amount and room.",
+      "Read the updated value in main after the function call."
+    ],
+    "fr": [
+      "Calcule la place disponible à partir de la valeur pointée.",
+      "Ajoute la plus petite valeur entre la hausse et la place disponible.",
+      "Dans main, lis la valeur modifiée après l’appel."
+    ]
+  },
+  "minimum-distance": {
+    "en": [
+      "Start both pointers at the first element.",
+      "A strictly smaller value replaces both pointers.",
+      "An equal value moves only the last pointer."
+    ],
+    "fr": [
+      "Initialise les deux pointeurs sur le premier élément.",
+      "Une valeur strictement inférieure remplace les deux pointeurs.",
+      "Une valeur égale déplace seulement le pointeur de fin."
+    ]
+  },
+  "compare-swap": {
+    "en": [
+      "Pass addresses to your function.",
+      "Compare *a and *b, not a and b.",
+      "Swap through a temporary variable."
+    ],
+    "fr": [
+      "Compare les valeurs pointées et non les adresses.",
+      "Échange uniquement si la première valeur est supérieure à la seconde.",
+      "Sauve une valeur dans un entier temporaire avant la première écriture."
+    ]
+  },
+  "compare-swap-gold": {
+    "en": [
+      "Three comparisons suffice.",
+      "Compare a and b, then b and c.",
+      "Compare a and b one last time."
+    ],
+    "fr": [
+      "Trie deux positions voisines à chaque appel.",
+      "Compare les positions 1 et 2, puis 2 et 3. Le maximum est alors en dernière position.",
+      "Une dernière comparaison des positions 1 et 2 corrige le début. Essaie 3 2 1."
+    ]
+  },
+  "pointer-summation": {
+    "en": [
+      "Initialize a pointer to the array's first element.",
+      "Advance until the end of the array.",
+      "Dereference the pointer to read the current value."
+    ],
+    "fr": [
+      "Place un curseur sur la première case.",
+      "Ajoute la valeur pointée avant d’avancer d’un entier.",
+      "Arrête le curseur à début + N. Cette adresse ne se déréférence jamais."
+    ]
+  },
+  "pointer-summation-gold": {
+    "en": [
+      "Initialize *sum and *above inside the helper.",
+      "Traverse with a const int pointer.",
+      "Increment above only for values > threshold."
+    ],
+    "fr": [
+      "Distingue le tableau en lecture seule des deux sorties modifiables.",
+      "Initialise à zéro les entiers pointés par sum et above.",
+      "Cumule toutes les valeurs mais incrémente le second résultat seulement au-dessus du seuil strict."
+    ]
+  },
+  "final-pointers": {
+    "en": [
+      "Define swap with two int* parameters.",
+      "Compare the variables and swap through their addresses.",
+      "Shift the ordered values by passing their addresses too."
+    ],
+    "fr": [
+      "Ordonne les coordonnées avant le décalage.",
+      "Passe leurs adresses à swap si la première dépasse la seconde.",
+      "Appelle shift une fois par adresse avec le même delta, même négatif."
+    ]
+  },
+  "final-pointers-gold": {
+    "en": [
+      "Use repeated pairwise swaps to order three values.",
+      "Shift every ordered value via shift(int*,int).",
+      "The span is c-a after sorting (it does not depend on delta)."
+    ],
+    "fr": [
+      "Trois comparaisons conditionnelles suffisent pour ordonner trois positions.",
+      "Après les paires a,b puis b,c, revérifie a,b et décale les trois coordonnées.",
+      "La différence entre le maximum et le minimum reste constante après translation."
+    ]
+  }
+}
