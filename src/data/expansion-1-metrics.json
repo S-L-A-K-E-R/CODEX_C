@@ -1,82 +1,102 @@
 {
   "terminal-help": {
+    "complexity": 1,
     "sourceInstructions": 2,
     "workUnits": 2
   },
   "terminal-help-gold": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "terminal-receipt": {
+    "complexity": 1,
     "sourceInstructions": 2,
     "workUnits": 2
   },
   "terminal-receipt-gold": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "coin-change": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "coin-change-gold": {
-    "sourceInstructions": 16,
-    "workUnits": 40
+    "complexity": 4,
+    "sourceInstructions": 12,
+    "workUnits": 27
   },
   "lab-mean": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "lab-mean-gold": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "parking-fee": {
+    "complexity": 4,
     "sourceInstructions": 6,
     "workUnits": 6
   },
   "parking-fee-gold": {
+    "complexity": 6,
     "sourceInstructions": 10,
     "workUnits": 10
   },
   "triangle-check": {
+    "complexity": 8,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "triangle-check-gold": {
+    "complexity": 13,
     "sourceInstructions": 11,
     "workUnits": 11
   },
   "times-table": {
-    "sourceInstructions": 8,
-    "workUnits": 20
+    "complexity": 3,
+    "sourceInstructions": 6,
+    "workUnits": 10
   },
   "times-table-gold": {
-    "sourceInstructions": 10,
-    "workUnits": 22
+    "complexity": 3,
+    "sourceInstructions": 8,
+    "workUnits": 30
   },
   "sentinel-total": {
+    "complexity": 3,
     "sourceInstructions": 6,
-    "workUnits": 18
+    "workUnits": 28
   },
   "sentinel-total-gold": {
+    "complexity": 4,
     "sourceInstructions": 9,
-    "workUnits": 21
+    "workUnits": 64
   },
   "first-threshold": {
-    "sourceInstructions": 18,
-    "workUnits": 42
+    "complexity": 7,
+    "sourceInstructions": 14,
+    "workUnits": 47
   },
   "first-threshold-gold": {
-    "sourceInstructions": 20,
-    "workUnits": 44
+    "complexity": 8,
+    "sourceInstructions": 16,
+    "workUnits": 71
   },
   "rotate-right": {
-    "sourceInstructions": 15,
-    "workUnits": 39
+    "complexity": 5,
+    "sourceInstructions": 11,
+    "workUnits": 33
   },
   "rotate-right-gold": {
-    "sourceInstructions": 17,
-    "workUnits": 41
+    "complexity": 7,
+    "sourceInstructions": 13,
+    "workUnits": 35
   }
 }

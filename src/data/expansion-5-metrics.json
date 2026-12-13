@@ -1,42 +1,52 @@
 {
   "digits-module": {
-    "sourceInstructions": 12,
-    "workUnits": 24
+    "complexity": 3,
+    "sourceInstructions": 13,
+    "workUnits": 46
   },
   "digits-module-gold": {
-    "sourceInstructions": 19,
-    "workUnits": 43
+    "complexity": 4,
+    "sourceInstructions": 21,
+    "workUnits": 87
   },
   "deterministic-dice": {
-    "sourceInstructions": 10,
-    "workUnits": 22
+    "complexity": 3,
+    "sourceInstructions": 8,
+    "workUnits": 30
   },
   "deterministic-dice-gold": {
-    "sourceInstructions": 17,
-    "workUnits": 41
+    "complexity": 4,
+    "sourceInstructions": 13,
+    "workUnits": 62
   },
   "file-positive-count": {
-    "sourceInstructions": 24,
-    "workUnits": 48
+    "complexity": 9,
+    "sourceInstructions": 22,
+    "workUnits": 77
   },
   "file-positive-count-gold": {
-    "sourceInstructions": 39,
-    "workUnits": 75
+    "complexity": 14,
+    "sourceInstructions": 37,
+    "workUnits": 114
   },
   "recursive-power": {
+    "complexity": 3,
     "sourceInstructions": 8,
     "workUnits": 8
   },
   "recursive-power-gold": {
+    "complexity": 4,
     "sourceInstructions": 11,
     "workUnits": 11
   },
   "circular-queue": {
-    "sourceInstructions": 19,
-    "workUnits": 31
+    "complexity": 7,
+    "sourceInstructions": 17,
+    "workUnits": 127
   },
   "circular-queue-gold": {
-    "sourceInstructions": 23,
-    "workUnits": 35
+    "complexity": 9,
+    "sourceInstructions": 21,
+    "workUnits": 175
   }
 }

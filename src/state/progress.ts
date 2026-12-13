@@ -1,3 +1,4 @@
+import { addSample, HISTORY_LIMIT, mergeComparisons } from "../analysis/history.ts";
 import type { ChallengeComparison, MetricSample } from "../analysis/metrics.ts";
 export const SCHEMA_VERSION = 1;
 export const STORAGE_KEY = "codex-c:progress:v1";
@@ -39,12 +40,16 @@ export function freshProgress(): Progress {
 }
 const record = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === "object" && !Array.isArray(value);
+const validComplexity = (n: unknown) =>
+  n === undefined || (typeof n === "number" && Number.isInteger(n) && n > 0 && n <= 1_000_000);
+const copySample = ({timeMs,sourceInstructions,workUnits,recordedAt,complexity}:MetricSample):MetricSample =>
+  ({timeMs,sourceInstructions,workUnits,recordedAt,...(complexity === undefined ? {} : {complexity})});
 const sampleIsSafe = (s: unknown): s is MetricSample =>
   record(s) &&
   typeof s.timeMs === "number" && Number.isFinite(s.timeMs) && s.timeMs >= 0 && s.timeMs <= 180000 &&
   Number.isInteger(s.workUnits) && (s.workUnits as number) >= 0 && (s.workUnits as number) <= 100000000 &&
   Number.isInteger(s.sourceInstructions) && (s.sourceInstructions as number) >= 0 && (s.sourceInstructions as number) <= 100000 &&
-  dateIsSafe(s.recordedAt);
+  validComplexity(s.complexity) && dateIsSafe(s.recordedAt);
 const keyIsSafe = (key: string) =>
   /^[a-z0-9][a-z0-9:-]{0,99}$/.test(key) &&
   !["constructor", "prototype"].includes(key);
@@ -146,9 +151,15 @@ export function validateProgress(value: unknown): Progress {
           !Number.isInteger(item.leastWork) || (item.leastWork as number) < 0 || (item.leastWork as number) > 100000000 ||
           !Number.isInteger(item.shortest) || (item.shortest as number) < 0 || (item.shortest as number) > 100000)
         throw new Error("Invalid challenge comparison entry.");
+      const history = item.previous;
+      if (!validComplexity(item.lowestComplexity) || (history !== undefined &&
+        (!Array.isArray(history) || history.length >= HISTORY_LIMIT ||
+         history.length >= (item.checks as number) || !history.every(sampleIsSafe))))
+        throw new Error("Invalid solution history in backup.");
       result.comparisons[id] = {
-        first: { timeMs: item.first.timeMs, workUnits: item.first.workUnits, sourceInstructions: item.first.sourceInstructions, recordedAt: item.first.recordedAt },
-        latest: { timeMs: item.latest.timeMs, workUnits: item.latest.workUnits, sourceInstructions: item.latest.sourceInstructions, recordedAt: item.latest.recordedAt },
+        first: copySample(item.first), latest: copySample(item.latest),
+        ...(history === undefined ? {} : {previous: history.map(copySample)}),
+        ...(item.lowestComplexity === undefined ? {} : {lowestComplexity:item.lowestComplexity as number}),
         fastest: item.fastest as number, leastWork: item.leastWork as number,
         shortest: item.shortest as number, checks: item.checks as number,
       };
@@ -221,30 +232,12 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
       out.drafts[id] = draft;
   for (const [id, stats] of Object.entries(b.comparisons)) {
     const previous = out.comparisons[id];
-    out.comparisons[id] = previous ? {
-      first: previous.first.recordedAt <= stats.first.recordedAt ? previous.first : stats.first,
-      latest: previous.latest.recordedAt >= stats.latest.recordedAt ? previous.latest : stats.latest,
-      fastest: Math.min(previous.fastest, stats.fastest),
-      leastWork: Math.min(previous.leastWork, stats.leastWork),
-      shortest: Math.min(previous.shortest, stats.shortest),
-      checks: Math.max(previous.checks, stats.checks),
-    } : stats;
+    out.comparisons[id] = previous ? mergeComparisons(previous,stats) : stats;
   }
   return out;
 }
 export function recordComparison(state: Progress, id: string, sample: MetricSample): Progress {
-  const previous = state.comparisons[id];
-  const stats: ChallengeComparison = previous ? {
-    ...previous,
-    latest: sample,
-    fastest: Math.min(previous.fastest, sample.timeMs),
-    leastWork: Math.min(previous.leastWork, sample.workUnits),
-    shortest: Math.min(previous.shortest, sample.sourceInstructions),
-    checks: Math.min(1000000, previous.checks + 1),
-  } : {
-    first: sample, latest: sample, fastest: sample.timeMs,
-    leastWork: sample.workUnits, shortest: sample.sourceInstructions, checks: 1,
-  };
+  const stats = addSample(state.comparisons[id],sample);
   return { ...state, comparisons: { ...state.comparisons, [id]: stats }, updatedAt: now() };
 }
 export function markComplete(state: Progress, id: string): Progress {

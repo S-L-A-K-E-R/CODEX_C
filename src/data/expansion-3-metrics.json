@@ -1,42 +1,52 @@
 {
   "triangular-helper": {
-    "sourceInstructions": 11,
-    "workUnits": 23
+    "complexity": 3,
+    "sourceInstructions": 9,
+    "workUnits": 20
   },
   "triangular-helper-gold": {
-    "sourceInstructions": 17,
-    "workUnits": 41
+    "complexity": 4,
+    "sourceInstructions": 13,
+    "workUnits": 35
   },
   "pointer-summation": {
-    "sourceInstructions": 14,
-    "workUnits": 38
+    "complexity": 5,
+    "sourceInstructions": 10,
+    "workUnits": 32
   },
   "pointer-summation-gold": {
-    "sourceInstructions": 21,
-    "workUnits": 45
+    "complexity": 7,
+    "sourceInstructions": 17,
+    "workUnits": 61
   },
   "palindrome-word": {
-    "sourceInstructions": 12,
-    "workUnits": 24
+    "complexity": 5,
+    "sourceInstructions": 10,
+    "workUnits": 32
   },
   "palindrome-word-gold": {
+    "complexity": 8,
     "sourceInstructions": 18,
-    "workUnits": 30
+    "workUnits": 139
   },
   "student-top": {
-    "sourceInstructions": 18,
-    "workUnits": 42
+    "complexity": 6,
+    "sourceInstructions": 14,
+    "workUnits": 36
   },
   "student-top-gold": {
-    "sourceInstructions": 18,
-    "workUnits": 30
+    "complexity": 6,
+    "sourceInstructions": 16,
+    "workUnits": 93
   },
   "heap-positives": {
-    "sourceInstructions": 17,
-    "workUnits": 29
+    "complexity": 6,
+    "sourceInstructions": 15,
+    "workUnits": 70
   },
   "heap-positives-gold": {
-    "sourceInstructions": 33,
-    "workUnits": 69
+    "complexity": 12,
+    "sourceInstructions": 27,
+    "workUnits": 104
   }
 }

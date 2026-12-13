@@ -10,6 +10,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "node scripts/build-notices.mjs && tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
+    "metrics:generate": "node --experimental-strip-types scripts/reference-metrics.ts",
     "runtime:fetch": "node scripts/fetch-runtime.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:curriculum": "node --experimental-strip-types scripts/verify-curriculum.ts",

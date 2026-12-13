@@ -1,361 +1,451 @@
 {
   "hello-world": {
+    "complexity": 1,
     "sourceInstructions": 2,
     "workUnits": 2
   },
   "boarding-pass": {
+    "complexity": 1,
     "sourceInstructions": 2,
     "workUnits": 2
   },
   "personal-pass": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "tiny-banner": {
+    "complexity": 1,
     "sourceInstructions": 2,
     "workUnits": 2
   },
   "clockwork": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "weather-station": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "clockwork-days": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "cafe-bill": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "lift-check": {
+    "complexity": 3,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "ticket-machine": {
+    "complexity": 4,
     "sourceInstructions": 9,
     "workUnits": 9
   },
   "lift-check-sensors": {
+    "complexity": 4,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "calendar-check": {
+    "complexity": 5,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "countdown": {
+    "complexity": 3,
     "sourceInstructions": 7,
     "workUnits": 18
   },
   "step-counter": {
+    "complexity": 3,
     "sourceInstructions": 7,
     "workUnits": 18
   },
   "step-counter-even": {
+    "complexity": 3,
     "sourceInstructions": 7,
     "workUnits": 18
   },
   "digit-counter": {
+    "complexity": 3,
     "sourceInstructions": 10,
     "workUnits": 43
   },
   "sensor-sum": {
+    "complexity": 6,
     "sourceInstructions": 9,
     "workUnits": 42
   },
   "lost-value": {
+    "complexity": 9,
     "sourceInstructions": 14,
     "workUnits": 47
   },
   "sensor-range": {
+    "complexity": 9,
     "sourceInstructions": 15,
     "workUnits": 81
   },
   "reverse-readings": {
+    "complexity": 8,
     "sourceInstructions": 9,
     "workUnits": 31
   },
   "linear-machine": {
+    "complexity": 2,
     "sourceInstructions": 6,
     "workUnits": 6
   },
   "even-predicate": {
+    "complexity": 2,
     "sourceInstructions": 6,
     "workUnits": 6
   },
   "linear-pipeline": {
+    "complexity": 2,
     "sourceInstructions": 6,
     "workUnits": 6
   },
   "greatest-common": {
+    "complexity": 3,
     "sourceInstructions": 10,
     "workUnits": 43
   },
   "pointer-boost": {
+    "complexity": 2,
     "sourceInstructions": 7,
     "workUnits": 7
   },
   "swap-values": {
+    "complexity": 2,
     "sourceInstructions": 9,
     "workUnits": 9
   },
   "rotate-values": {
+    "complexity": 2,
     "sourceInstructions": 10,
     "workUnits": 10
   },
   "pointer-distance": {
+    "complexity": 8,
     "sourceInstructions": 12,
     "workUnits": 34
   },
   "word-length": {
+    "complexity": 3,
     "sourceInstructions": 8,
     "workUnits": 19
   },
   "mirror-word": {
+    "complexity": 6,
     "sourceInstructions": 11,
     "workUnits": 33
   },
   "word-profile": {
+    "complexity": 11,
     "sourceInstructions": 13,
     "workUnits": 79
   },
   "reverse-word": {
+    "complexity": 4,
     "sourceInstructions": 12,
     "workUnits": 56
   },
   "point-move": {
+    "complexity": 2,
     "sourceInstructions": 10,
     "workUnits": 10
   },
   "rectangle-record": {
+    "complexity": 2,
     "sourceInstructions": 7,
     "workUnits": 7
   },
   "point-route": {
+    "complexity": 6,
     "sourceInstructions": 13,
     "workUnits": 57
   },
   "top-student": {
+    "complexity": 7,
     "sourceInstructions": 14,
     "workUnits": 58
   },
   "dynamic-sum": {
+    "complexity": 7,
     "sourceInstructions": 14,
     "workUnits": 58
   },
   "dynamic-copy": {
+    "complexity": 8,
     "sourceInstructions": 19,
     "workUnits": 74
   },
   "dynamic-append": {
+    "complexity": 10,
     "sourceInstructions": 24,
     "workUnits": 57
   },
   "dynamic-average": {
+    "complexity": 7,
     "sourceInstructions": 15,
     "workUnits": 59
   },
   "split-square": {
+    "complexity": 2,
     "sourceInstructions": 7,
     "workUnits": 7
   },
   "split-absolute": {
+    "complexity": 3,
     "sourceInstructions": 7,
     "workUnits": 7
   },
   "split-fourth": {
+    "complexity": 2,
     "sourceInstructions": 9,
     "workUnits": 9
   },
   "split-sign": {
+    "complexity": 2,
     "sourceInstructions": 7,
     "workUnits": 7
   },
   "seed-step": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "rand-repeat": {
+    "complexity": 3,
     "sourceInstructions": 9,
     "workUnits": 9
   },
   "seed-sequence": {
+    "complexity": 3,
     "sourceInstructions": 7,
     "workUnits": 29
   },
   "dice-range": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "file-roundtrip": {
+    "complexity": 5,
     "sourceInstructions": 17,
     "workUnits": 17
   },
   "file-count": {
+    "complexity": 5,
     "sourceInstructions": 17,
     "workUnits": 28
   },
   "file-roundtrip-many": {
+    "complexity": 9,
     "sourceInstructions": 20,
     "workUnits": 75
   },
   "file-append": {
+    "complexity": 6,
     "sourceInstructions": 20,
     "workUnits": 31
   },
   "recursive-factorial": {
+    "complexity": 3,
     "sourceInstructions": 6,
     "workUnits": 6
   },
   "recursive-digits": {
+    "complexity": 3,
     "sourceInstructions": 6,
     "workUnits": 6
   },
   "factorial-series": {
+    "complexity": 4,
     "sourceInstructions": 8,
     "workUnits": 19
   },
   "binary-search": {
+    "complexity": 10,
     "sourceInstructions": 19,
     "workUnits": 107
   },
   "stack-undo": {
+    "complexity": 7,
     "sourceInstructions": 10,
     "workUnits": 54
   },
   "queue-service": {
+    "complexity": 7,
     "sourceInstructions": 9,
     "workUnits": 31
   },
   "stack-commands": {
+    "complexity": 9,
     "sourceInstructions": 16,
     "workUnits": 126
   },
   "linked-chain": {
+    "complexity": 9,
     "sourceInstructions": 26,
     "workUnits": 180
   },
   "hello-guests": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "banner-badge": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "weather-change": {
+    "complexity": 2,
     "sourceInstructions": 5,
     "workUnits": 5
   },
   "cafe-cents": {
+    "complexity": 2,
     "sourceInstructions": 6,
     "workUnits": 6
   },
   "ticket-pair": {
+    "complexity": 6,
     "sourceInstructions": 9,
     "workUnits": 9
   },
   "february-date": {
+    "complexity": 6,
     "sourceInstructions": 6,
     "workUnits": 6
   },
   "countdown-stride": {
+    "complexity": 3,
     "sourceInstructions": 7,
     "workUnits": 18
   },
   "digit-frequency": {
+    "complexity": 4,
     "sourceInstructions": 11,
     "workUnits": 55
   },
   "target-span": {
+    "complexity": 8,
     "sourceInstructions": 18,
     "workUnits": 95
   },
   "reverse-window": {
+    "complexity": 8,
     "sourceInstructions": 16,
     "workUnits": 71
   },
   "even-streak": {
+    "complexity": 6,
     "sourceInstructions": 13,
     "workUnits": 79
   },
   "reduce-fraction": {
+    "complexity": 4,
     "sourceInstructions": 11,
     "workUnits": 44
   },
   "bounded-boost": {
+    "complexity": 3,
     "sourceInstructions": 10,
     "workUnits": 10
   },
   "minimum-distance": {
+    "complexity": 7,
     "sourceInstructions": 14,
     "workUnits": 69
   },
   "mirror-sign": {
+    "complexity": 6,
     "sourceInstructions": 13,
     "workUnits": 68
   },
   "reverse-label": {
+    "complexity": 5,
     "sourceInstructions": 16,
     "workUnits": 82
   },
   "rectangle-overlap": {
+    "complexity": 7,
     "sourceInstructions": 13,
     "workUnits": 13
   },
   "honour-roll": {
+    "complexity": 7,
     "sourceInstructions": 17,
     "workUnits": 72
   },
   "copy-slice": {
+    "complexity": 10,
     "sourceInstructions": 30,
     "workUnits": 107
   },
   "weighted-readings": {
+    "complexity": 7,
     "sourceInstructions": 21,
     "workUnits": 76
   },
   "distance-module": {
+    "complexity": 3,
     "sourceInstructions": 9,
     "workUnits": 9
   },
   "sign-changes": {
+    "complexity": 8,
     "sourceInstructions": 20,
     "workUnits": 97
   },
   "replay-checkpoint": {
+    "complexity": 4,
     "sourceInstructions": 11,
     "workUnits": 55
   },
   "dice-histogram": {
+    "complexity": 6,
     "sourceInstructions": 12,
     "workUnits": 61
   },
   "file-word-count": {
+    "complexity": 8,
     "sourceInstructions": 22,
     "workUnits": 66
   },
   "journal-tail": {
+    "complexity": 10,
     "sourceInstructions": 23,
     "workUnits": 144
   },
   "digit-root": {
+    "complexity": 4,
     "sourceInstructions": 11,
     "workUnits": 33
   },
   "binary-bounds": {
+    "complexity": 11,
     "sourceInstructions": 20,
     "workUnits": 75
   },
   "queue-window": {
+    "complexity": 8,
     "sourceInstructions": 22,
     "workUnits": 209
   },
   "unlink-matches": {
+    "complexity": 11,
     "sourceInstructions": 38,
     "workUnits": 247
   }
