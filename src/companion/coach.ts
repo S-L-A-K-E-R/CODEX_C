@@ -6,6 +6,38 @@ export const topics = {
     "Start with the first compiler error. Which token comes just before the marked location?",
     "Commence par la première erreur du compilateur. Quel symbole précède la position indiquée ?",
   ],
+  pointerValue: [
+    "This assignment puts an integer into a pointer. What address would it hold afterwards? Did you mean to change the address or the value stored there?",
+    "Cette affectation place un entier dans un pointeur. Quelle adresse contiendrait-il ensuite ? Veux-tu modifier l’adresse ou la valeur qui s’y trouve ?",
+  ],
+  readAddress: [
+    "scanf needs a destination for each conversion. Are you passing a variable’s value or the address where it should write?",
+    "scanf a besoin d’une destination par conversion. Transmets-tu la valeur de la variable ou l’adresse où écrire ?",
+  ],
+  zeroDivisor: [
+    "The divisor is zero. Which inputs or changes would make this division or remainder valid?",
+    "Le diviseur vaut zéro. Dans quelles conditions cette division ou ce reste serait-il défini ?",
+  ],
+  discardedTest: [
+    "The result of this comparison is discarded. Were you trying to test a condition or update a variable?",
+    "Le résultat de cette comparaison est ignoré. Veux-tu tester une condition ou modifier une variable ?",
+  ],
+  loopDirection: [
+    "Trace two updates of the counter. Is it moving towards the stopping condition or away from it?",
+    "Déroule deux mises à jour du compteur. Se rapproche-t-il de la condition d’arrêt ou s’en éloigne-t-il ?",
+  ],
+  contradiction: [
+    "Can the same variable be equal to both numbers at once? Try each value and evaluate the whole condition.",
+    "Une variable peut-elle être égale aux deux nombres à la fois ? Essaie chaque valeur et évalue toute la condition.",
+  ],
+  terminator: [
+    "This statement looks unfinished. Check its last token, especially the semicolon and closing brackets.",
+    "Cette instruction semble incomplète. Vérifie sa fin, notamment le point-virgule et les parenthèses.",
+  ],
+  warning: [
+    "Clang flagged this line even though compilation may succeed. Read the warning in the console. Which assumption does it question?",
+    "Clang signale cette ligne même si la compilation peut réussir. Lis l’avertissement dans la console. Quelle hypothèse remet-il en cause ?",
+  ],
   assignment: [
     "Does this condition change a value or compare it? Predict the value immediately after the test.",
     "Cette condition modifie-t-elle une valeur ou la compare-t-elle ? Prédis sa valeur juste après le test.",
@@ -107,6 +139,10 @@ export function coachText(
   const question = topics[topic][fr ? 1 : 0];
   if (!followUp) return where + question;
   const trace: Partial<Record<Topic, Pair>> = {
+    pointerValue: [
+      "Draw two boxes, one for the pointer and one for the object. Which box changes here? What will the next dereference read?",
+      "Dessine deux cases, une pour le pointeur et une pour l’objet. Laquelle change ici ? Que lira le prochain déréférencement ?",
+    ],
     bounds: [
       "With three elements, list the three legal indexes. Now write the last value that passes the loop test.",
       "Pour trois éléments, liste les trois indices permis. Écris ensuite la dernière valeur qui passe le test.",

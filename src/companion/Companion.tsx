@@ -3,7 +3,7 @@ import { Bot, Send, ScanSearch, Lightbulb } from "lucide-react";
 import { HintText } from "../components/HintText.tsx";
 import { useLanguage } from "../i18n/Language.tsx";
 import type { Exercise } from "../data/curriculum.ts";
-import { inspect } from "./inspect.ts";
+import { inspect, type Finding } from "./inspect.ts";
 import {
   coachText,
   localTopic,
@@ -21,6 +21,7 @@ interface Props {
   source: string;
   filename: string;
   diagnostics: string;
+  findings?: Finding[];
   exercise?: Pick<Exercise, "brief"> & { hints: string[] };
   failedCase?: number;
   hintCount: number;
@@ -32,6 +33,7 @@ export default function Companion({
   point,
   filename,
   diagnostics,
+  findings,
   exercise,
   failedCase,
   hintCount,
@@ -94,7 +96,7 @@ export default function Companion({
       brief: exercise?.brief ?? "",
       question: intent === "question" ? message : "",
       failedCase,
-      findings: inspect(source, filename, diagnostics),
+      findings: findings ?? inspect(source, filename, diagnostics),
       prior: history.at(-1)?.topic,
     };
     const controller = new AbortController();
@@ -106,7 +108,8 @@ export default function Companion({
       intent === "hint" ||
       (intent === "question" && /\b(hint|indice)\b/i.test(message));
     let used = false;
-    if (ai && model && !hint) {
+    // An explicit review should never lose a concrete line to a generic model suggestion.
+    if (ai && model && !hint && !(intent === "review" && ctx.findings.length)) {
       wait(true);
       try {
         const session = await model.create({
@@ -202,6 +205,37 @@ export default function Companion({
               )}
         </small>
       </div>
+      {!!findings?.length &&
+        (findings.length > 1 ||
+          history.at(-1)?.topic !== findings[0].topic) && (
+          <div className="coach-findings">
+            <small role="status">
+              {label(
+                "Local checks · select a line",
+                "Vérifications locales · choisir une ligne",
+              )}
+            </small>
+            {findings.map(({ topic, line }) => (
+              <button
+                type="button"
+                key={line + topic}
+                onClick={() =>
+                  point({
+                    line,
+                    kind: topic === "compiler" ? "error" : "review",
+                  })
+                }
+              >
+                {coachText(topic, fr, {
+                  source,
+                  question: "",
+                  brief: "",
+                  findings: [{ line, topic }],
+                })}
+              </button>
+            ))}
+          </div>
+        )}
       <div className="coach-thread" aria-live="polite">
         {history.map((turn, i) => (
           <div key={i}>

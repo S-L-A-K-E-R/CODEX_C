@@ -66,4 +66,24 @@
   color: #deeeef;
   font-size: 12px;
 }
-.coach h2 .guide-mascot {width:40px}
+.coach h2 .guide-mascot {
+  width: 40px;
+}
+.coach-findings {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.coach-findings button {
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #ffe2ac;
+  background: #302d26;
+  border: 1px solid #5d513e;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.coach-findings button:is(:hover, :focus-visible) {
+  border-color: #ffca64;
+}

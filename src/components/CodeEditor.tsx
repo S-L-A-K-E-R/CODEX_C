@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLanguage } from "../i18n/Language.tsx";
 import { pointAt, spotlightField } from "../editor/spotlight.ts";
+import type { Finding } from "../companion/inspect.ts";
 import type { Spotlight } from "../companion/location.ts";
 import { frenchEditor } from "../i18n/editor.ts";
 import { Compartment, EditorState } from "@codemirror/state";
@@ -183,6 +184,7 @@ export function compilerDiagnostics(
 export function CodeEditor({
   colors,
   spotlight,
+  suggestion,
   value,
   filename,
   onChange,
@@ -191,6 +193,7 @@ export function CodeEditor({
   onRun,
 }: {
   spotlight?: Spotlight;
+  suggestion?: Finding;
   colors: typeof defaults;
   value: string;
   filename: string;
@@ -329,11 +332,19 @@ export function CodeEditor({
   useEffect(() => {
     const editor = view.current;
     if (!editor) return;
-    if (
-      !spotlight ||
-      spotlight.line < 1 ||
-      spotlight.line > editor.state.doc.lines
-    ) {
+    if (!spotlight) {
+      // A background check can tint a line, but must never scroll or move the caret.
+      editor.dispatch({
+        effects: pointAt.of(
+          suggestion && {
+            line: suggestion.line,
+            kind: suggestion.topic === "compiler" ? "error" : "review",
+          },
+        ),
+      });
+      return;
+    }
+    if (spotlight.line < 1 || spotlight.line > editor.state.doc.lines) {
       editor.dispatch({ effects: pointAt.of(undefined) });
       return;
     }
@@ -345,6 +356,6 @@ export function CodeEditor({
         EditorView.scrollIntoView(from, { y: "center" }),
       ],
     });
-  }, [spotlight, filename]);
+  }, [spotlight, filename, spotlight ? undefined : suggestion]);
   return <div className="code-editor" ref={host} />;
 }
