@@ -8,11 +8,12 @@
   height: 100%;
 }
 .guide-space {
-  position: absolute;
-  inset: 4px 12px 5px 5px;
+  position: fixed;
+  inset: max(7px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-right))
+    max(7px, env(safe-area-inset-bottom)) max(7px, env(safe-area-inset-left));
   pointer-events: none;
-  z-index: 4;
-  --bot: 70px;
+  z-index: 40;
+  --bot: 66px;
   container-type: size;
 }
 .guide-bot {
@@ -40,8 +41,11 @@
   display: block;
   position: relative;
 }
-:where(.guide-bot[data-roam="true"]:not([aria-expanded="true"])) .guide-orbit {
-  animation: guide-wander 17s ease-in-out infinite;
+.guide-bot[data-phase="out"] .guide-orbit {
+  animation: guide-vanish 320ms ease-in forwards;
+}
+.guide-bot[data-phase="in"] .guide-orbit {
+  animation: guide-arrive 460ms ease-out both;
 }
 .guide-orbit:after {
   content: "";
@@ -82,9 +86,7 @@
   font: bold 13px system-ui;
   color: #281e09;
 }
-.guide-bot:is(:hover, :focus-within, :active, [aria-expanded="true"])
-  .guide-orbit,
-.guide-stage:focus-within .guide-orbit {
+.guide-bot:is(:hover, :focus-visible, [aria-expanded="true"]) .guide-float {
   animation-play-state: paused;
 }
 .guide-bot:active :is(.guide-float, .guide-orbit) {
@@ -93,19 +95,27 @@
 .guide-bot:hover .guide-mascot {
   filter: drop-shadow(0 2px 8px #2effc094);
 }
-@keyframes guide-wander {
-  0%,
+@keyframes guide-vanish {
+  from {
+    transform: rotate(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(245deg) scale(0.05);
+    opacity: 0;
+  }
+}
+@keyframes guide-arrive {
+  0% {
+    transform: rotate(-150deg) scale(0.05);
+    opacity: 0;
+  }
+  70% {
+    transform: rotate(7deg) scale(1.09);
+    opacity: 1;
+  }
   100% {
-    transform: translate(0, 0) rotate(0);
-  }
-  24% {
-    transform: translate(-72%, -36%) rotate(-7deg);
-  }
-  57% {
-    transform: translate(-26%, 4%) rotate(5deg);
-  }
-  76% {
-    transform: translate(5%, -67%) rotate(1deg);
+    transform: rotate(0) scale(1);
   }
 }
 @keyframes guide-bob {
@@ -134,8 +144,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .guide-stage :is(.guide-orbit, .guide-eyes, .guide-float) {
-    animation: none;
+  .guide-space .guide-orbit,
+  .guide-mascot :is(.guide-eyes, .guide-float) {
+    animation: none !important;
   }
 }
 .guide-tip {
@@ -191,12 +202,18 @@
 .guide-tip footer {
   flex-wrap: wrap;
 }
+.guide-tip footer a,
 .guide-tip footer button {
   padding: 7px 10px;
   background: #ffffffa8;
   border: 1px solid #98d7c8;
 }
-.guide-tip footer button:first-child {
+.guide-tip footer a {
+  text-decoration: none;
+  border-radius: 8px;
+  font: 600 12px/1.35 system-ui;
+}
+.guide-tip footer :is(a, button):first-child {
   background: #124a42;
   color: white;
 }
@@ -236,7 +253,18 @@
   .guide-tip {
     --bot: 46px;
   }
-  .guide-stage .guide-orbit {
-    animation: none;
+}
+
+/* Near the center on phones there is too little space on either side. */
+@container (max-width: 570px) and (min-height: 430px) {
+  .guide-space .guide-tip {
+    width: min(295px, 100%);
+    left: clamp(0px, calc(var(--x) * 100% - 147px), max(0px, 100% - 295px));
+    right: auto;
+    top: calc((100% - var(--bot)) * var(--y) + var(--bot) + 6px);
+  }
+  .guide-space .guide-tip.above {
+    top: auto;
+    bottom: calc((100% - var(--bot)) * (1 - var(--y)) + var(--bot) + 6px);
   }
 }

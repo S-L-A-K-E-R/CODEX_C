@@ -1,22 +1,18 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { EyeOff, Lightbulb, MessagesSquare, X } from "lucide-react";
+import { createPortal } from "react-dom";
+import { EyeOff, Pin, Orbit, Lightbulb, MessagesSquare, X } from "lucide-react";
 import { useLanguage } from "../i18n/Language.tsx";
 import { Mascot } from "./Mascot.tsx";
-import { home, constrain, review, type Spotlight } from "./location.ts";
+import { constrain, useRoaming } from "./roaming.ts";
+import type { review, Spotlight } from "./location.ts";
 import "./floating.css";
 
-const key = "codex-c:companion-position";
-function restore() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(key) ?? "null");
-    if (saved) return constrain(saved);
-  } catch {
-    /* Invalid and blocked storage both use the default. */
-  }
-  return home;
-}
-
-interface Props {
+type Destination = { message: string; caption: string; href: string };
+type Props =
+  | (WorkspaceProps & { destination?: never })
+  | (Partial<WorkspaceProps> & { destination: Destination; hide: () => void });
+interface WorkspaceProps {
+  reviewFile: typeof review;
   source: string;
   filename: string;
   diagnostics: string;
@@ -30,9 +26,11 @@ interface Props {
 }
 
 export function FloatingGuide({
-  source,
-  filename,
-  diagnostics,
+  destination,
+  reviewFile,
+  source = "",
+  filename = "",
+  diagnostics = "",
   failedCase,
   firstHint,
   showChat,
@@ -43,9 +41,12 @@ export function FloatingGuide({
 }: Props) {
   const { language } = useLanguage();
   const fr = language === "fr";
-  const [pos, move] = useState(restore);
-  const [tip, show] = useState<ReturnType<typeof review>>();
+  const [tip, show] = useState<{ spot?: Spotlight; message: string }>();
   const button = useRef<HTMLButtonElement>(null);
+  const { pos, move, save, pinned, phase, engage } = useRoaming(
+    button,
+    !!tip || !!active,
+  );
   const drag = useRef<{
     id: number;
     x: number;
@@ -68,22 +69,16 @@ export function FloatingGuide({
   useEffect(() => {
     show(undefined);
   }, [source, filename, diagnostics, failedCase, language, active]);
-  function save(next: typeof pos) {
-    move(next);
-    try {
-      localStorage.setItem(key, JSON.stringify(next));
-    } catch {
-      /* Session only. */
-    }
-  }
   function dismiss() {
     show(undefined);
-    point();
+    point?.();
     button.current?.focus({ preventScroll: true });
   }
-  return (
+  return createPortal(
     <div
       className="guide-space"
+      onPointerEnter={() => engage(true)}
+      onPointerLeave={() => engage(false)}
       onKeyDown={(e) => {
         if (e.key === "Escape" && tip) {
           e.stopPropagation();
@@ -95,7 +90,8 @@ export function FloatingGuide({
         ref={button}
         type="button"
         className="guide-bot"
-        data-roam={pos.x === home.x && pos.y === home.y}
+        data-roam={!pinned}
+        data-phase={phase}
         style={{
           left: "calc((100% - var(--bot)) * " + pos.x + ")",
           top: "calc((100% - var(--bot)) * " + pos.y + ")",
@@ -106,8 +102,8 @@ export function FloatingGuide({
         title={
           label +
           (fr
-            ? " · Déplace-moi avec la souris ou les flèches. Début me replace."
-            : " · Drag or use arrow keys to move. Home resets.")
+            ? " · Déplace-moi avec la souris ou les flèches. Début réactive les déplacements."
+            : " · Drag or use arrow keys to move. Home resumes roaming.")
         }
         onPointerDown={(e) => {
           if (e.button !== 0 || !e.isPrimary) return;
@@ -153,7 +149,7 @@ export function FloatingGuide({
           };
           if (e.key === "Home") {
             e.preventDefault();
-            save(home);
+            save();
           }
           const delta = steps[e.key];
           if (delta) {
@@ -164,7 +160,11 @@ export function FloatingGuide({
         onClick={(e) => {
           if (e.detail && moved.current) return;
           if (tip) return dismiss();
-          const next = review(
+          if (destination) {
+            show({ message: destination.message });
+            return;
+          }
+          const next = reviewFile(
             source,
             filename,
             diagnostics,
@@ -173,7 +173,7 @@ export function FloatingGuide({
             fr,
           );
           show(next);
-          point(next.spot);
+          point?.(next.spot);
         }}
       >
         <span className="guide-orbit">
@@ -192,10 +192,14 @@ export function FloatingGuide({
         <section
           id="guide-tip"
           className={
-            "guide-tip " + (pos.x > 0.5 ? "guide-left" : "guide-right")
+            "guide-tip " +
+            (pos.x > 0.5 ? "guide-left" : "guide-right") +
+            (pos.y > 0.5 ? " above" : "")
           }
           style={
             {
+              "--x": pos.x,
+              "--y": pos.y,
               "--distance": Math.min(pos.x, 1 - pos.x),
               "--height":
                 "clamp(0px, calc(" +
@@ -207,24 +211,50 @@ export function FloatingGuide({
         >
           <header>
             <span>
-              {tip.spot.kind === "idea"
-                ? fr
-                  ? "Une piste"
-                  : "Try this"
-                : fr
-                  ? "À vérifier"
-                  : "Take a look"}{" "}
-              · {fr ? "Ligne" : "Line"} {tip.spot.line}
+              {tip.spot ? (
+                <>
+                  {tip.spot.kind === "idea"
+                    ? fr
+                      ? "Une piste"
+                      : "Try this"
+                    : fr
+                      ? "À vérifier"
+                      : "Take a look"}{" "}
+                  · {fr ? "Ligne" : "Line"} {tip.spot.line}
+                </>
+              ) : fr ? (
+                "Compagnon"
+              ) : (
+                "Companion"
+              )}
             </span>
             <button
+              onClick={() => save(pinned ? undefined : pos)}
+              title={
+                pinned
+                  ? fr
+                    ? "Reprendre les déplacements"
+                    : "Resume roaming"
+                  : fr
+                    ? "Épingler ici"
+                    : "Pin here"
+              }
+            >
+              {pinned ? <Orbit size={15} /> : <Pin size={15} />}
+            </button>
+            <button
               onClick={() => {
-                point();
+                point?.();
                 hide();
               }}
               title={
-                fr
-                  ? "Masquer jusqu’à la réouverture du compagnon"
-                  : "Hide until you reopen the companion"
+                destination
+                  ? fr
+                    ? "Masquer sur cette page"
+                    : "Hide on this page"
+                  : fr
+                    ? "Masquer jusqu’à la réouverture du compagnon"
+                    : "Hide until you reopen the companion"
               }
             >
               <EyeOff size={15} />
@@ -238,15 +268,19 @@ export function FloatingGuide({
           </header>
           <p role="status">{tip.message}</p>
           <footer>
-            <button
-              onClick={() => {
-                show(undefined);
-                showChat();
-              }}
-            >
-              <MessagesSquare size={15} />
-              {fr ? "Discuter" : "Ask me"}
-            </button>
+            {destination ? (
+              <a href={destination.href}>{destination.caption}</a>
+            ) : (
+              <button
+                onClick={() => {
+                  show(undefined);
+                  showChat();
+                }}
+              >
+                <MessagesSquare size={15} />
+                {fr ? "Discuter" : "Ask me"}
+              </button>
+            )}
             {onHint && (
               <button
                 onClick={() => {
@@ -261,6 +295,7 @@ export function FloatingGuide({
           </footer>
         </section>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }

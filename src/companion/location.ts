@@ -7,15 +7,7 @@ export interface Spotlight {
   kind: "error" | "review" | "idea";
 }
 
-type Position = { x: number; y: number };
-export const home = { x: 0.965, y: 0.83 };
-
-// Fractions of the available travel keep the whole bot reachable after resize.
-export function constrain({ x, y }: Position): Position {
-  const clamp = (n: number, fallback: number) =>
-    Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : fallback;
-  return { x: clamp(x, home.x), y: clamp(y, home.y) };
-}
+export { home, constrain } from "./roaming.ts";
 
 // A hint can point at a relevant operation even when no mistake was found.
 // Use syntax nodes so e.g. a printf inside a comment cannot win the search.
