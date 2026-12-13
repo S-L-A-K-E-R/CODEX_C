@@ -6,10 +6,16 @@ Drag the robot anywhere in the browser viewport with a mouse or touch, or focus 
 
 Choose **Ask me** or open the robot in the activity bar. Review file checks the active C file on demand. Try a four-element array with an inclusive loop ending at index four. Ask about the last iteration, then request the next hint. The normal hint panel shares this counter. The companion cannot run, edit, submit or award credit.
 
+## Live checks
+
+After a 1.1 second pause in editing, the companion checks the active C source or header locally. It marks the first line without scrolling or taking focus. Select the robot or a suggestion in the companion panel to jump there. The scan pauses while hidden, parked or running. It never downloads a model, starts a compilation, submits work or spends a hint. Current Clang errors take priority, and warnings are matched to the active file.
+
+Try declaring a pointer to a local integer and assigning the literal 4 to the pointer. The guide asks which value changed and what address would be dereferenced. Writing 4 through the pointer or assigning a null pointer constant should clear the alert.
+
 ## Roles
 
 - The coordinator routes requests to review, a concept question or the next exercise hint. It discards stale evidence after edits and keeps up to six turns in component memory. Changing source, switching panels or leaving clears the conversation.
-- The reviewer walks C syntax nodes using the existing C/C++ parser. It looks for suspicious conditions, empty loops, literal integer division assigned to floating-point variables and potential array boundary mistakes. It also checks the first compiler error and failing case number where available. A suggestion can be wrong, especially with shadowed names, deliberate assignments, complex macros or custom loop bounds.
+- The reviewer walks C syntax nodes using the existing C/C++ parser. It looks for suspicious conditions, empty loops, literal integer division assigned to floating-point variables and potential array boundary mistakes. It also checks simple pointer assignments, scalar scanf destinations, discarded comparisons, zero divisors, contradictory equalities, loop direction and some unfinished statements. It can use the first failed case and shows at most six findings. These local patterns cannot establish that an algorithm is correct. A suggestion can be wrong, especially with shadowed names, deliberate assignments, complex macros or custom loop bounds.
 - The tutor asks a guided question or offers one of the authored hints. The preview has a bounded vocabulary. It cannot provide arbitrary explanations. Extend coach.ts with bilingual questions and test new patterns in companion.test.ts.
 
 ## Optional model

@@ -131,3 +131,125 @@ test("replacing a marked file clears the old position within the edit transactio
     0,
   );
 });
+
+test("the pointer example is caught before running and after Clang warns, once at line 9", () => {
+  const example = [
+    "#include <stdio.h>",
+    "",
+    "",
+    "int main(void) {",
+    "",
+    "    int x = 3;",
+    "    int *pt_x = &x ;",
+    "",
+    "    pt_x = 4 ;",
+    "",
+    '    printf("%i", *pt_x) ;',
+    "    return 0;",
+    "}",
+  ].join("\n");
+  for (const diagnostic of [
+    "",
+    "/main.c:9:10: warning: incompatible integer to pointer conversion assigning to 'int *' from 'int'",
+  ]) {
+    assert.deepEqual(inspect(example, "main.c", diagnostic), [
+      { topic: "pointerValue", line: 9 },
+    ]);
+    for (const fr of [true, false]) {
+      const tip = review(
+        example,
+        "main.c",
+        diagnostic,
+        undefined,
+        undefined,
+        fr,
+      );
+      assert.deepEqual(tip.spot, { line: 9, kind: "review" });
+      assert.match(tip.message, fr ? /adresse/ : /address/);
+    }
+  }
+  assert.deepEqual(
+    inspect(example.replace("pt_x = 4", "*pt_x = 4"), "main.c"),
+    [],
+  );
+});
+
+test("respect pointer scope, parameters, dereferences, null constants and comments", () => {
+  const source = `int main(void){
+    int x = 3, *p = &x;
+    *p = 4; p = 0; p = NULL; p = &x; p += 1;
+    { int p; p = 4; }
+    // p = 7;
+    puts("p = 8;");
+    p = -2;
+  }
+  void next(int *p) {p = 0x10;}
+  void last(void) {int p; p = 2;}`;
+  assert.deepEqual(inspect(source, "lib.c"), [
+    { line: 7, topic: "pointerValue" },
+    { line: 9, topic: "pointerValue" },
+  ]);
+  assert.deepEqual(inspect(source, "notes.txt"), []);
+  assert.equal(inspect("int *p = 3;", "lib.h")[0].topic, "pointerValue");
+});
+
+test("warnings belong to the active file and errors still come first", () => {
+  const text = "int x;\nint y;";
+  const log =
+    "other.c:1:2: error: wrong file\nmain.c:2:4: warning: unused variable\n/main.c:1:4: error: bad token\nmain.c:3:1: warning: stale";
+  assert.deepEqual(inspect(text, "main.c", log), [
+    { line: 1, topic: "compiler" },
+    { line: 2, topic: "warning" },
+  ]);
+});
+
+test("flag basic mistakes and logic even when valid C compiles", () => {
+  const text = `int main(){
+    int n = 0;
+    scanf("%d",n);
+    n == 4;
+    int a = 10 % 0;
+    for(int i=1;i<5;i--){}
+    if (n == 3 && n == 5) {}
+    printf("%d",n)
+    return 0;
+  }`;
+  assert.deepEqual(
+    inspect(text, "main.c").map((f) => [f.line, f.topic]),
+    [
+      [3, "readAddress"],
+      [4, "discardedTest"],
+      [5, "zeroDivisor"],
+      [6, "loopDirection"],
+      [7, "contradiction"],
+      [8, "terminator"],
+    ],
+  );
+  assert.deepEqual(
+    inspect(
+      `int main(){ int n; int *p = &n; char s[20];
+    scanf("%d %d %19s",&n,p,s);
+    for(int i=5;i>0;--i) if(n==3 || n==5) n = 10 / i;
+  }`,
+      "main.c",
+    ),
+    [],
+  );
+});
+
+test("check the declared bound instead of guessing the size of a heap allocation", () => {
+  assert.equal(
+    inspect(
+      "void f(int n){int a[n]; for(int i=0;i<=n;i++)a[i]=0;}",
+      "main.c",
+    )[0]?.topic,
+    "bounds",
+  );
+  assert.deepEqual(
+    inspect(
+      "void f(int n){int *a=calloc(n+1,sizeof *a); for(int i=0;i<=n;i++)a[i]=0;}",
+      "main.c",
+    ),
+    [],
+  );
+});

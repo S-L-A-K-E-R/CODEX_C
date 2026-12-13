@@ -27,6 +27,7 @@ import {
   LoaderCircle,
 } from "lucide-react";
 import { FloatingGuide } from "../companion/FloatingGuide.tsx";
+import { useReview } from "../companion/useReview.ts";
 import { hintSpot, type Spotlight } from "../companion/location.ts";
 import { review } from "../companion/location.ts";
 import { CodeEditor } from "../components/CodeEditor.tsx";
@@ -158,6 +159,7 @@ export function Workspace({ id }: { id: string }) {
   const source = files[filename] ?? "";
   const currentRun = testedFiles.current === files;
   const diagnostics = currentRun ? response?.diagnostics || "" : "";
+  const findings = useReview(source, filename, diagnostics, busy || parked);
   const failedCase = currentRun && !response?.error ? checks.findIndex(c => !c.passed) + 1 || undefined : undefined;
   useEffect(() => { point(undefined); }, [files, filename, language, busy]);
   const seenHints = useRef(0);
@@ -499,7 +501,7 @@ export function Workspace({ id }: { id: string }) {
                 {briefTab === "coach" ? (
                   <Suspense fallback={<p role="status">…</p>}>
                     <Companion key={language} source={source} filename={filename}
-                      exercise={exercise} diagnostics={diagnostics} point={point}
+                      exercise={exercise} diagnostics={diagnostics} point={point} findings={findings}
                       failedCase={failedCase}
                       hintCount={hintCount} reveal={()=>setHintCount(n=>n+1)} />
                   </Suspense>
@@ -727,6 +729,7 @@ export function Workspace({ id }: { id: string }) {
           <div className="guide-stage">
             <CodeEditor
               spotlight={spotlight}
+              suggestion={findings?.[0]}
               colors={syntax.colors}
               value={files[filename] ?? ""}
               filename={filename}
@@ -739,6 +742,7 @@ export function Workspace({ id }: { id: string }) {
               reviewFile={review}
               source={source} filename={filename} diagnostics={diagnostics}
               firstHint={hints[0]} failedCase={failedCase} point={point}
+              hasFindings={!!findings?.length}
               active={busy} hide={()=>park(true)} showChat={openCoach}
               onHint={exercise ? () => {
                 setPanel(true);

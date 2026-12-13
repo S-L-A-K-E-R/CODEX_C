@@ -23,6 +23,7 @@ interface WorkspaceProps {
   point: (spot?: Spotlight) => void;
   hide: () => void;
   active: boolean;
+  hasFindings: boolean;
 }
 
 export function FloatingGuide({
@@ -38,6 +39,7 @@ export function FloatingGuide({
   point,
   hide,
   active,
+  hasFindings,
 }: Props) {
   const { language } = useLanguage();
   const fr = language === "fr";
@@ -56,15 +58,7 @@ export function FloatingGuide({
     height: number;
   } | null>(null);
   const moved = useRef(false);
-  const trouble =
-    !!failedCase ||
-    diagnostics
-      .split("\n")
-      .some(
-        (line) =>
-          line.replace(/^\//, "").startsWith(filename + ":") &&
-          /(?:fatal )?error:/.test(line),
-      );
+  const trouble = hasFindings || !!failedCase;
   const label = fr ? "Ouvrir le compagnon flottant" : "Open floating companion";
   useEffect(() => {
     show(undefined);
@@ -97,6 +91,13 @@ export function FloatingGuide({
           top: "calc((100% - var(--bot)) * " + pos.y + ")",
         }}
         aria-label={label}
+        aria-description={
+          trouble
+            ? fr
+              ? "Une piste à vérifier"
+              : "Found something to check"
+            : undefined
+        }
         aria-expanded={!!tip}
         aria-controls={tip ? "guide-tip" : undefined}
         title={

@@ -7,81 +7,175 @@ export type Finding = {
     | "division"
     | "emptyLoop"
     | "index"
+    | "pointerValue"
+    | "readAddress"
+    | "zeroDivisor"
+    | "discardedTest"
+    | "loopDirection"
+    | "contradiction"
+    | "terminator"
+    | "warning"
     | "compiler";
   line: number;
 };
 
-// Only visit relevant syntax nodes. Text in comments and strings is never
-// treated as a condition. These are review suggestions, never grading rules.
+type Node = ReturnType<typeof cppLanguage.parser.parse>["topNode"];
+type Binding = "pointer" | "scalar" | "other" | { bound: string };
+const limit = 6;
+const opensScope = (name: string) =>
+  [
+    "FunctionDefinition",
+    "CompoundStatement",
+    "ForStatement",
+    "FieldDeclarationList",
+  ].includes(name);
+
+// Restrict the check to literal integers. Zero is a valid null pointer constant.
+function nonzeroInteger(value: string) {
+  const match = value.match(/^[+-]?\s*(0[xX][\da-fA-F]+|\d+)[uUlL]*$/);
+  return !!match && Number(match[1]) !== 0;
+}
+
+function compilerFindings(
+  diagnostics: string,
+  filename: string,
+  lines: number,
+) {
+  const errors: Finding[] = [],
+    warnings: Finding[] = [];
+  for (const raw of diagnostics.split("\n")) {
+    const m = raw.match(
+      /^\/?([^:]+):(\d+):\d+:\s+(warning|(?:fatal )?error):\s*(.*)$/,
+    );
+    if (!m || m[1] !== filename || +m[2] < 1 || +m[2] > lines) continue;
+    const line = +m[2];
+    if (m[3] !== "warning") errors.push({ topic: "compiler", line });
+    else
+      warnings.push({
+        line,
+        topic: /integer to pointer conversion|makes pointer from integer/i.test(
+          m[4],
+        )
+          ? "pointerValue"
+          : "warning",
+      });
+  }
+  return { errors, warnings };
+}
+
+// These are teaching prompts, never grades. Parse real syntax nodes so examples
+// in strings and comments cannot trigger a check. Only track simple C bindings.
 export function inspect(
   source: string,
   filename: string,
   diagnostics = "",
 ): Finding[] {
-  const lines = source.split("\n");
+  if (!/\.[ch]$/i.test(filename)) return [];
+  const starts = [0];
+  for (let i = 0; i < source.length; i++)
+    if (source[i] === "\n") starts.push(i + 1);
+  const { errors, warnings } = compilerFindings(
+    diagnostics,
+    filename,
+    starts.length,
+  );
   const findings: Finding[] = [];
-  for (const raw of diagnostics.split("\n")) {
-    const m = raw.match(/^\/?([^:]+):(\d+):\d+: (?:fatal )?error:/);
-    if (m?.[1] === filename && +m[2] > 0 && +m[2] <= lines.length) {
-      findings.push({ topic: "compiler", line: +m[2] });
-      break;
+  function add(f: Finding) {
+    if (
+      findings.length < limit &&
+      !findings.some((x) => x.line === f.line && x.topic === f.topic)
+    )
+      findings.push(f);
+  }
+  errors.forEach(add);
+  const scopes = [new Map<string, Binding>()];
+  function lookup(id: string) {
+    for (let i = scopes.length - 1; i >= 0; i--) {
+      const binding = scopes[i].get(id);
+      if (binding !== undefined) return binding;
     }
   }
-  const lengths = new Map<string, number>();
-  const starts = [0];
-  for (const line of lines) starts.push(starts.at(-1)! + line.length + 1);
+  const text = (node: Node) => source.slice(node.from, node.to);
+  function declare(node: Node) {
+    // A prototype's parameter names do not belong to the surrounding scope.
+    if (
+      node.name === "ParameterDeclaration" &&
+      node.parent?.parent?.parent?.name !== "FunctionDefinition"
+    )
+      return;
+    const scope = scopes.at(-1)!;
+    for (let child = node.firstChild; child; child = child.nextSibling) {
+      const decl = child.name === "InitDeclarator" ? child.firstChild : child;
+      if (!decl) continue;
+      if (decl.name === "Identifier")
+        scope.set(
+          text(decl),
+          node.getChild("PrimitiveType") ? "scalar" : "other",
+        );
+      if (decl.name === "PointerDeclarator") {
+        let ptr = decl;
+        while (ptr.lastChild?.name === "PointerDeclarator") ptr = ptr.lastChild;
+        const id = ptr.getChild("Identifier");
+        if (id) scope.set(text(id), "pointer");
+      }
+      if (decl.name === "ArrayDeclarator") {
+        const id = decl.getChild("Identifier");
+        const size = text(decl).match(/\[\s*(\w+)\s*\]$/);
+        if (id) scope.set(text(id), size ? { bound: size[1] } : "other");
+      }
+    }
+  }
   let row = 0;
   cppLanguage.parser.parse(source).iterate({
     enter(cursor) {
-      if (findings.length >= 6) return false;
       const { name, from, to } = cursor;
+      if (findings.length >= limit) return false;
+      if (opensScope(name)) scopes.push(new Map());
       while (starts[row + 1] <= from) row++;
       const line = row + 1;
-      if (name === "ArrayDeclarator") {
-        const m = source.slice(from, to).match(/^(\w+)\s*\[\s*(\d+)\s*\]$/);
-        if (m) lengths.set(m[1], Number(m[2]));
+      const flag = (topic: Finding["topic"]) => add({ topic, line });
+      if (name === "Declaration" || name === "ParameterDeclaration")
+        declare(cursor.node);
+      if (name === "AssignmentExpression" || name === "InitDeclarator") {
+        const node = cursor.node,
+          left = node.firstChild,
+          right = node.lastChild;
+        if (node.parent?.name === "ConditionClause") flag("assignment");
+        // The parser can represent *p = 4 as PointerExpression(AssignmentExpression(p, 4)).
+        if (
+          left &&
+          right &&
+          node.parent?.name !== "PointerExpression" &&
+          (left.name === "PointerDeclarator" ||
+            (left.name === "Identifier" && lookup(text(left)) === "pointer")) &&
+          source.slice(left.to, right.from).trim() === "=" &&
+          (nonzeroInteger(text(right)) ||
+            (right.name === "Identifier" && lookup(text(right)) === "scalar"))
+        )
+          flag("pointerValue");
+      }
+      if (name === "CallExpression") {
+        const node = cursor.node;
+        if (node.firstChild && text(node.firstChild) === "scanf") {
+          // Direct scalar arguments cannot be destinations. Arrays and pointers can.
+          for (const arg of node
+            .getChild("ArgumentList")
+            ?.getChildren("Identifier") ?? [])
+            if (lookup(text(arg)) === "scalar") flag("readAddress");
+        }
       }
       if (name === "SubscriptExpression") {
-        const m = source.slice(from, to).match(/^(\w+)\s*\[\s*(\d+)\s*\]$/);
-        if (m && lengths.has(m[1]) && +m[2] >= lengths.get(m[1])!)
-          findings.push({ topic: "index", line });
-      }
-      if (
-        name === "AssignmentExpression" &&
-        cursor.node.parent?.name === "ConditionClause"
-      )
-        findings.push({ topic: "assignment", line });
-      if (
-        name === "BinaryExpression" &&
-        cursor.node.parent?.name === "ForStatement" &&
-        /^\w+\s*<=\s*(\w+|\d+)$/.test(source.slice(from, to))
-      ) {
-        const [variable, bound] = source
+        const access = source
           .slice(from, to)
-          .split("<=")
-          .map((x) => x.trim());
-        const body = cursor.node.parent.lastChild;
-        let indexed = false;
-        // Match an actual indexed access within this loop, not every inclusive range.
-        if (body)
-          body.toTree().iterate({
-            enter(child) {
-              if (child.name !== "SubscriptExpression") return;
-              const text = source.slice(
-                body.from + child.from,
-                body.from + child.to,
-              );
-              const m = text.match(/^(\w+)\s*\[\s*(\w+)\s*\]$/);
-              if (
-                m &&
-                m[2] === variable &&
-                (String(lengths.get(m[1])) === bound ||
-                  /^(n|size|length|count)$/i.test(bound))
-              )
-                indexed = true;
-            },
-          });
-        if (indexed) findings.push({ topic: "bounds", line });
+          .match(/^(\w+)\s*\[\s*(-?\d+)\s*\]$/);
+        if (access) {
+          const array = lookup(access[1]);
+          if (
+            typeof array === "object" &&
+            (+access[2] < 0 || +access[2] >= Number(array.bound))
+          )
+            flag("index");
+        }
       }
       if (
         name === "ExpressionStatement" &&
@@ -90,19 +184,77 @@ export function inspect(
         ) &&
         source.slice(from, to).trim() === ";"
       )
-        findings.push({ topic: "emptyLoop", line });
+        flag("emptyLoop");
       if (
-        name === "BinaryExpression" &&
-        /^\d+\s*\/\s*\d+$/.test(source.slice(from, to))
-      ) {
-        const decl = cursor.node.parent?.parent;
-        if (
-          decl?.name === "Declaration" &&
-          /^(float|double)\b/.test(source.slice(decl.from, decl.to))
-        )
-          findings.push({ topic: "division", line });
+        (name === "ExpressionStatement" ||
+          name === "Declaration" ||
+          name === "ReturnStatement") &&
+        cursor.node.lastChild?.type.isError &&
+        !source.slice(from, to).trimEnd().endsWith(";")
+      )
+        flag("terminator");
+      if (name !== "BinaryExpression") return;
+      const node = cursor.node,
+        parent = node.parent,
+        value = source.slice(from, to);
+      if (parent?.name === "ExpressionStatement" && node.getChild("CompareOp"))
+        flag("discardedTest");
+      const op = node.getChild("ArithOp");
+      if (
+        op &&
+        ["/", "%"].includes(text(op)) &&
+        node.lastChild?.name === "Number" &&
+        /^0+[uUlL]*$/.test(text(node.lastChild))
+      )
+        flag("zeroDivisor");
+      else if (
+        /^\d+\s*\/\s*\d+$/.test(value) &&
+        parent?.parent?.name === "Declaration" &&
+        /^(float|double)\b/.test(text(parent.parent))
+      )
+        flag("division");
+
+      // Two mutually exclusive tests of the same variable cannot both hold.
+      const tests = value.match(
+        /^(\w+)\s*==\s*(0|[1-9]\d*)\s*&&\s*\1\s*==\s*(0|[1-9]\d*)$/,
+      );
+      if (tests && tests[2] !== tests[3]) flag("contradiction");
+      if (parent?.name !== "ForStatement") return;
+      const comparison = value.match(/^(\w+)\s*([<>]=?)\s*(\w+)$/);
+      if (!comparison) return;
+      const [, variable, operator, bound] = comparison;
+      const step = node.nextSibling;
+      if (step?.name === "UpdateExpression") {
+        const update = text(step).replace(/\s/g, "");
+        const backwards = operator[0] === "<" ? "--" : "++";
+        if (update === backwards + variable || update === variable + backwards)
+          flag("loopDirection");
       }
+      if (operator !== "<=") return;
+      const body = parent.lastChild;
+      // Only flag inclusive bounds when the loop actually indexes the array.
+      if (body)
+        body.toTree().iterate({
+          enter(child) {
+            if (child.name !== "SubscriptExpression") return;
+            const access = source
+              .slice(body.from + child.from, body.from + child.to)
+              .match(/^(\w+)\s*\[\s*(\w+)\s*\]$/);
+            if (access && access[2] === variable) {
+              const array = lookup(access[1]);
+              if (typeof array === "object" && array.bound === bound)
+                flag("bounds");
+            }
+          },
+        });
+    },
+    leave(cursor) {
+      if (opensScope(cursor.name)) scopes.pop();
     },
   });
+  // Keep the specific local explanation when Clang reports the same line.
+  for (const warning of warnings) {
+    if (!findings.some((f) => f.line === warning.line)) add(warning);
+  }
   return findings;
 }
