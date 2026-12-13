@@ -51,7 +51,10 @@ try {
         !html.includes('class="world-overview"') ||
         !html.includes('class="world-region-index"') ||
         html.includes('class="world-atlas-grid"') ||
-        !html.includes('class="ascii-map-grid"') ||
+        html.includes('class="ascii-map-grid"') ||
+        !html.includes('class="region-terrain"') ||
+        !html.includes('class="region-cloud"') ||
+        !html.includes('class="trail-index"') ||
         !html.includes('class="chapter-map-node ') ||
         !html.includes(expected) ||
         !html.includes("FINAL")) {
