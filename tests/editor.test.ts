@@ -33,3 +33,44 @@ test("C completion catalogue has unique entries and covers common headers", () =
     assert.ok(labels.has(fn));
   assert.ok(headers.stdio.includes("scanf"));
 });
+
+import { readFileSync } from "node:fs";
+import {
+  editorStyles,
+  tokenizeC,
+  tokenStyle,
+} from "../src/editor/highlight.ts";
+import { defaults } from "../src/editor/palette.ts";
+
+test("the 15 cheatsheets preserve every snippet and use editor token categories", () => {
+  const guides: Record<string, { code: string }[]> = JSON.parse(
+    readFileSync("src/lessons/guides.json", "utf8"),
+  );
+  assert.equal(Object.keys(guides).length, 15);
+  for (const { code } of Object.values(guides).flat()) {
+    assert.equal(
+      tokenizeC(code)
+        .map((t) => t.text)
+        .join(""),
+      code,
+    );
+  }
+  const code =
+    '#include <stdio.h>\nint main(void){ /* demo */ printf("<%d>", 2 + 3); return 0; }';
+  const tokens = tokenizeC(code);
+  const colors = { ...defaults, function: "#102030" };
+  for (const [text, kind] of [
+    ["int", "type"],
+    ["printf", "function"],
+    ["2", "number"],
+    ["return", "keyword"],
+    ['"<%d>"', "string"],
+    ["/* demo */", "comment"],
+    ["+", "operator"],
+  ])
+    assert.equal(tokens.find((t) => t.text === text)?.kind, kind);
+  assert.ok(tokens.some((t) => t.kind === "directive"));
+  assert.equal(tokenStyle("function", colors).color, "#102030");
+  assert.ok(editorStyles(colors).some((s) => s.color === "#102030"));
+  assert.equal(tokenStyle("comment", colors).fontStyle, "italic");
+});

@@ -24,7 +24,7 @@ import {
   syntaxHighlighting,
   HighlightStyle,
 } from "@codemirror/language";
-import { tags } from "@lezer/highlight";
+import { editorStyles } from "../editor/highlight.ts";
 import {
   defaultKeymap,
   history,
@@ -53,18 +53,7 @@ function syntax(c: typeof defaults) {
       ".cm-cursor": { borderLeftColor: c.function },
       ".cm-activeLine": { backgroundColor: c.foreground + "12" },
     }),
-    syntaxHighlighting(
-      HighlightStyle.define([
-        { tag: tags.keyword, color: c.keyword },
-        { tag: tags.typeName, color: c.type },
-        { tag: tags.string, color: c.string },
-        { tag: tags.number, color: c.number },
-        { tag: tags.comment, color: c.comment, fontStyle: "italic" },
-        { tag: tags.meta, color: c.directive },
-        { tag: tags.function(tags.variableName), color: c.function },
-        { tag: tags.operator, color: c.operator },
-      ]),
-    ),
+    syntaxHighlighting(HighlightStyle.define(editorStyles(c))),
   ];
 }
 const theme = EditorView.theme(
