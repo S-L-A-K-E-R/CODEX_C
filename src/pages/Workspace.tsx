@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { FloatingGuide } from "../companion/FloatingGuide.tsx";
 import { hintSpot, type Spotlight } from "../companion/location.ts";
+import { review } from "../companion/location.ts";
 import { CodeEditor } from "../components/CodeEditor.tsx";
 import { ChallengeMetrics } from "../components/ChallengeMetrics.tsx";
 import { TinyMedals } from "../components/TinyMedals.tsx";
@@ -735,6 +736,7 @@ export function Workspace({ id }: { id: string }) {
               onRun={() => void run()}
             />
             {!parked && <FloatingGuide
+              reviewFile={review}
               source={source} filename={filename} diagnostics={diagnostics}
               firstHint={hints[0]} failedCase={failedCase} point={point}
               active={busy} hide={()=>park(true)} showChat={openCoach}

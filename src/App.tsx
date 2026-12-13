@@ -1,3 +1,4 @@
+import { SiteGuide } from "./companion/SiteGuide.tsx";
 import { lazy, Suspense, useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -137,6 +138,7 @@ export default function App() {
   ).length;
   return (
     <div className="app-shell">
+      {!mobileNav && <SiteGuide key={route} route={route} />}
       <a
         className="skip-link"
         href="#main-content"
