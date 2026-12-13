@@ -1,701 +1,273 @@
-/**
- * 15 distinct, hand-authored ASCII worlds. Every tile and road is a character.
- * Coordinates use zero-based columns/rows (not pixel positions).
- * Cores, side branches, and the final node can vary by chapter.
- */
-export type CellPoint = readonly [column: number, row: number];
-export type RouteTurn = "horizontal" | "vertical";
-export type ChapterMap = {
+// Authored stops on a 70 by 24 planning grid. The renderer projects these
+// into either landscape or portrait before it draws roads or places landmarks.
+type GridPoint = readonly [column: number, row: number];
+export type Biome =
+  | "meadow"
+  | "village"
+  | "hedge"
+  | "river"
+  | "island"
+  | "library"
+  | "mountain"
+  | "orchard"
+  | "market"
+  | "cave"
+  | "factory"
+  | "desert"
+  | "harbor"
+  | "temple"
+  | "fortress";
+export interface ChapterMap {
   name: string;
   nameFr: string;
-  biome: string;
-  art: string;
-  cores: readonly CellPoint[];
-  sides: readonly CellPoint[];
+  biome: Biome;
+  cores: readonly GridPoint[];
+  sides: readonly GridPoint[];
   sideOrigins: readonly number[];
-  turns: readonly RouteTurn[];
-};
-const maps: Record<string, ChapterMap> = {
+}
+
+export const CHAPTER_MAPS: Readonly<Record<string, ChapterMap>> = {
   "first-programs": {
-    "name": "STARTER MEADOW",
-    "nameFr": "PRAIRIE DU DEPART",
-    "biome": "meadow",
-    "art": "\n  .    .       T T  T            .  .      T T         .     \n    .        T T T T          .         .   T     .          \n .      .     T T T       .                .        .       \n        .         .             o       .             .     \n     .         T T          .       .        .        .     \n  T        .   T T    .                        T      .    \n  T T   .             .            .     .      T         \n  T        .          .     o                  .             \n    .        T T            .           .             T     \n          .   T T     .      .            .      .    T     \n       .                 .           T  .               .  \n     .         o               .      T    .        .       \n   T     .         .          .            .    o    .      \n  T T           .    .             .                 .       \n       .            .       .          .       T             \n    .        .             o       .             T     .    \n       T           .           .       .   .           .    \n    .       .  .             .           .         .         \n       .    T T           .         T T          .    .      \n     .       T          .           T T                .    \n   .          .             .             .       .         \n",
-    "cores": [
-      [
-        17,
-        6
-      ],
-      [
-        34,
-        12
-      ],
-      [
-        49,
-        6
-      ]
+    name: "STARTER MEADOW",
+    nameFr: "PRAIRIE DU DÉPART",
+    biome: "meadow",
+    cores: [
+      [17, 6],
+      [34, 12],
+      [49, 6],
     ],
-    "sides": [
-      [
-        24,
-        18
-      ],
-      [
-        54,
-        17
-      ],
-      [
-        36,
-        20
-      ]
+    sides: [
+      [24, 18],
+      [54, 17],
+      [36, 20],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      1
-    ],
-    "turns": [
-      "horizontal",
-      "vertical",
-      "horizontal",
-      "vertical"
-    ]
+    sideOrigins: [0, 2, 1],
   },
-  "variables": {
-    "name": "CLOCKWORK VILLAGE",
-    "nameFr": "VILLAGE DES HORLOGES",
-    "biome": "village",
-    "art": "\n         +------+                     +-------+              \n  .      | []   |        .            | [12]  |       .      \n    .    | []   |                     |   o   |              \n         +------+                     +-------+        .     \n           .             o          .                      \n      .            .                 .       +----+          \n  +-----+          +----+               .    | [] |          \n  | []  |    .     | [] |     .               | [] |          \n  |  [] |          | [] |                     +----+          \n  +-----+          +----+        o                  .       \n         .                   .            .                  \n    .          o                     +------+                \n  +-----+                 .          | [==] |        .       \n  | []  |       .                    | [==] |                \n  +-----+                          . +------+               \n          .           +------+                   .          \n     .                |  []  |          o                   \n             .        |  []  |              .               \n                      +------+          .                   \n    o        .                    .            .            \n      .                .              +----+            .    \n",
-    "cores": [
-      [
-        18,
-        14
-      ],
-      [
-        37,
-        7
-      ],
-      [
-        52,
-        14
-      ]
+  variables: {
+    name: "CLOCKWORK VILLAGE",
+    nameFr: "VILLAGE DES HORLOGES",
+    biome: "village",
+    cores: [
+      [18, 14],
+      [37, 7],
+      [52, 14],
     ],
-    "sides": [
-      [
-        30,
-        18
-      ],
-      [
-        56,
-        5
-      ],
-      [
-        14,
-        5
-      ]
+    sides: [
+      [30, 18],
+      [56, 5],
+      [14, 5],
     ],
-    "sideOrigins": [
-      0,
-      1,
-      0
-    ],
-    "turns": [
-      "horizontal",
-      "horizontal",
-      "vertical",
-      "vertical"
-    ]
+    sideOrigins: [0, 1, 0],
   },
-  "decisions": {
-    "name": "THE CROSSROADS",
-    "nameFr": "LES CARREFOURS",
-    "biome": "hedge",
-    "art": "\n  ######################################         .           \n  #       #            #             ##                    \n  #  .    #     .      #      .      ##      .            \n  #       #            #             ##               .     \n  #   ######      ##########         ##                    \n  #                    #             ##           .        \n  #####        #####   #     ##########     .              \n  #       .        #   #             ##                  \n  #                #   #      .      ##        .            \n  #   ##############       ######    ##                  \n  #                            #     ##           .         \n  ########      ######    #######    ##                     \n  #                 #                ##      .              \n  #    .            #      .         ##                    \n  ######       #######             ####         .           \n  #                 #                ##           .         \n  #       .         #          .     ##                    \n  ###########   ##########           ##   .                 \n       .          .               .             .           \n    .       .              .             .           .     \n",
-    "cores": [
-      [
-        18,
-        5
-      ],
-      [
-        35,
-        12
-      ],
-      [
-        54,
-        7
-      ]
+  decisions: {
+    name: "THE CROSSROADS",
+    nameFr: "LES CARREFOURS",
+    biome: "hedge",
+    cores: [
+      [18, 5],
+      [35, 12],
+      [54, 7],
     ],
-    "sides": [
-      [
-        13,
-        17
-      ],
-      [
-        48,
-        18
-      ],
-      [
-        61,
-        16
-      ]
+    sides: [
+      [13, 17],
+      [48, 18],
+      [61, 16],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      2
-    ],
-    "turns": [
-      "vertical",
-      "horizontal",
-      "vertical",
-      "horizontal"
-    ]
+    sideOrigins: [0, 2, 2],
   },
-  "loops": {
-    "name": "THE WINDING RIVER",
-    "nameFr": "LA RIVIERE SINUEUSE",
-    "biome": "river",
-    "art": "\n  T    .        ~~~~~              T     .         T         \n     T        ~~~  ~~~           T          T         .      \n    .       ~~~      ~~~           .                T        \n         ~~~~          ~~     T          .                   \n     T    ~~~         ~~~               T         .        \n          ~~~           ~~~~      .              T           \n   .       ~~~        ~~~~                .                  \n             ~~~~    ~~~        T               .            \n   T    .      ~~~~~~~~       .             T               \n          .       ~~~~              .               T        \n     T        .  ~~~~        .                  .            \n                ~~~  ~~~            T       .              \n   T    .     ~~~    ~~~~               .             T      \n           ~~~~         ~~~         .           T            \n    .    ~~~             ~~~                .                \n      ~~~~          T     ~~~~        .               T     \n    ~~~~       .             ~~~           T                  \n    ~~~             T         ~~~~              .           \n  ~~~~~        .                 ~~~~       T                 \n    ~~~~           .               ~~~~~~~~        .         \n     ~~~~~               .            ~~~~~~~~       T      \n",
-    "cores": [
-      [
-        18,
-        5
-      ],
-      [
-        37,
-        10
-      ],
-      [
-        54,
-        5
-      ]
+  loops: {
+    name: "THE WINDING RIVER",
+    nameFr: "LA RIVIÈRE SINUEUSE",
+    biome: "river",
+    cores: [
+      [18, 5],
+      [37, 10],
+      [54, 5],
     ],
-    "sides": [
-      [
-        25,
-        18
-      ],
-      [
-        57,
-        17
-      ],
-      [
-        39,
-        20
-      ],
-      [
-        11,
-        17
-      ]
+    sides: [
+      [25, 18],
+      [57, 17],
+      [39, 20],
+      [11, 17],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      1,
-      0
-    ],
-    "turns": [
-      "vertical",
-      "horizontal",
-      "vertical",
-      "horizontal"
-    ]
+    sideOrigins: [0, 2, 1, 0],
   },
-  "arrays": {
-    "name": "THE ISLAND CHAIN",
-    "nameFr": "L'ARCHIPEL",
-    "biome": "island",
-    "art": "\n  ~~~~~~~~~~~~             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  ~~~  . . . . . .        ~~~~~~~~~~~~~~~       . . .   ~~~~~\n  ~~  .    T      .        ~~~~~~~~~~~~        .   T .   ~~~~\n  ~~ .    T T      .          ~~~~~~~~        .      .   ~~~~\n  ~~~ .    T   .  .     ~~~~~~~~~~~~        .   T    .  ~~~~\n  ~~~~~  . . . . . .  ~~~~~~~~~~~~~~~         . . . .   ~~~~~\n  ~~~~~~~~~~~~~~~~~~~            ~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  ~~~~~~~~~  . . . .  ~~~~           . . . .  ~~~~~~~~~~~~~~~\n  ~~~~~~~  .       .    ~~         .       .  ~~~~~~~~~~~~~~\n  ~~~~~  .   T T    .   ~~        .    T    .   ~~~~~~~~~~~~\n  ~~~~~  .    T     .  ~~~~       .   T T   .   ~~~~~~~~~~~~\n  ~~~~~~  . . . . . .  ~~~~~~~~     . . . . .    ~~~~~~~~~~~~~\n  ~~~~~~~~~~~~~~~~~~~~~~~~~~          ~~~~~~~~~~~~~~~~~~~~~~\n  ~~~~~~       . . . .   ~~~    . . . .        ~~~~~~~~~~~~~~\n  ~~~~~   . . .     .    ~~    .      .     ~~~~~~~~~~~~~~~~\n  ~~~~   .   T    T  .    ~~   .   T   .       ~~~~~~~~~~~~~\n  ~~~~~  .    T T    .  ~~~~    . . . .         ~~~~~~~~~~~~~\n  ~~~~~~  . . . . . .  ~~~~~~~~~      ~~~~~~~~~~~~~~~~~~~~~~~\n  ~~~~~~~~~~~~~~~~~~~~~~~~    . . .    ~~~~~~~~~~~~~~~~~~~~~~\n  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~        ~~~~~~~~~~~~~~~~~~~~\n",
-    "cores": [
-      [
-        17,
-        4
-      ],
-      [
-        35,
-        11
-      ],
-      [
-        53,
-        5
-      ]
+  arrays: {
+    name: "THE ISLAND CHAIN",
+    nameFr: "L'ARCHIPEL",
+    biome: "island",
+    cores: [
+      [17, 4],
+      [35, 11],
+      [53, 5],
     ],
-    "sides": [
-      [
-        18,
-        18
-      ],
-      [
-        53,
-        18
-      ],
-      [
-        38,
-        19
-      ]
+    sides: [
+      [18, 18],
+      [53, 18],
+      [38, 19],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      1
-    ],
-    "turns": [
-      "vertical",
-      "horizontal",
-      "vertical",
-      "horizontal"
-    ]
+    sideOrigins: [0, 2, 1],
   },
-  "functions": {
-    "name": "THE LIBRARY DISTRICT",
-    "nameFr": "QUARTIER DES BIBLIOTHEQUES",
-    "biome": "library",
-    "art": "\n   +--------+       +--------+            +--------+        \n   | [====] |       | [====] |     .      | [====] |        \n   | [====] |       | [====] |            | [====] |        \n   +--------+       +--------+            +--------+         \n             .                  .                 .         \n    +------+              +------+      .                    \n    | |||| |      .       | |||| |               +------+     \n    | |||| |              | |||| |               | |||| |     \n    +------+              +------+               +------+     \n             .           .        .          .              \n    +--------+       +--------+           +--------+          \n    | [====] |       | [====] |           | [====] |         \n    | [====] |       | [====] |    .      | [====] |         \n    +--------+       +--------+           +--------+          \n            .                     .              .           \n    +------+             +------+         +------+          \n    | |||| |        .    | |||| |         | |||| |           \n    | |||| |             | |||| |   .     | |||| |           \n    +------+             +------+         +------+          \n         .           .             .            .           \n       .                .                .              .    \n",
-    "cores": [
-      [
-        16,
-        9
-      ],
-      [
-        35,
-        5
-      ],
-      [
-        53,
-        13
-      ]
+  functions: {
+    name: "THE LIBRARY DISTRICT",
+    nameFr: "QUARTIER DES BIBLIOTHÈQUES",
+    biome: "library",
+    cores: [
+      [16, 9],
+      [35, 5],
+      [53, 13],
     ],
-    "sides": [
-      [
-        23,
-        18
-      ],
-      [
-        55,
-        19
-      ],
-      [
-        12,
-        20
-      ]
+    sides: [
+      [23, 18],
+      [55, 19],
+      [12, 20],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      0
-    ],
-    "turns": [
-      "horizontal",
-      "vertical",
-      "vertical",
-      "horizontal"
-    ]
+    sideOrigins: [0, 2, 0],
   },
-  "pointers": {
-    "name": "THE MOUNTAIN PASS",
-    "nameFr": "LE COL DES MONTAGNES",
-    "biome": "mountain",
-    "art": "\n  ^^^^^   ^^^^^^^                  ^^^^      ^^^^^^^          \n  ^^^^^^^^^^^^^^         ^^^^^^^^^^^^^     ^^^^^^^^^^       \n  ^^^^^    ^^^^^         ^^^^^^^^^^^^^^^     ^^^^^^^        \n   ^^^       ^^           ^^^     ^^^^^        ^^^          \n    ^^            ^^^            ^^^^            ^^^^^       \n  ^^^^^       ^^^^^^^^^        ^^^^^^^          ^^^^^^^     \n  ^^^^^         ^^^^^^          ^^^^^^^           ^^^^^      \n   ^^^           ^^^                ^^            ^^^        \n       ^^^              ^^^        ^^^^^^^              ^^^  \n      ^^^^^     ^^^    ^^^^^         ^^^^^        ^^^  ^^^^^ \n   ^^^^^^^     ^^^^^   ^^^^^^^       ^^^^^       ^^^^^  ^^^^\n   ^^^^^        ^^^     ^^^^^         ^^^        ^^^^^      \n           ^^^            ^^^         ^^^^          ^^       \n   ^^^    ^^^^^      ^^^   ^^^^       ^^^^^         ^^^^^    \n  ^^^^^    ^^^      ^^^^^   ^^^^^     ^^^^^         ^^^^^^  \n  ^^^^^             ^^^^^              ^^            ^^^    \n      ^^^^            ^^^^         ^^^^           ^^^^      \n    ^^^^^^       ^^^^             ^^^^^^^        ^^^^^^^     \n    ^^^^^^      ^^^^^^^            ^^^^^^^         ^^^      \n     ^^^        ^^^^^^              ^^^^^          ^^^      \n  ^^^^           ^^^            ^^^^^^            ^^^^^     \n",
-    "cores": [
-      [
-        16,
-        8
-      ],
-      [
-        34,
-        16
-      ],
-      [
-        52,
-        8
-      ]
+  pointers: {
+    name: "THE MOUNTAIN PASS",
+    nameFr: "LE COL DES MONTAGNES",
+    biome: "mountain",
+    cores: [
+      [16, 8],
+      [34, 16],
+      [52, 8],
     ],
-    "sides": [
-      [
-        27,
-        5
-      ],
-      [
-        59,
-        18
-      ],
-      [
-        40,
-        20
-      ]
+    sides: [
+      [27, 5],
+      [59, 18],
+      [40, 20],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      1
-    ],
-    "turns": [
-      "vertical",
-      "vertical",
-      "horizontal",
-      "horizontal"
-    ]
+    sideOrigins: [0, 2, 1],
   },
-  "strings": {
-    "name": "THE ORCHARD MAZE",
-    "nameFr": "LE VERGER LABYRINTHE",
-    "biome": "orchard",
-    "art": "\n  T  T  T  T  T    T  T  T  T  T     T  T  T  T  T           \n    o       o           o                o       o          \n  T  T  T  T  T    T  T  T  T  T     T  T  T  T  T           \n      .            .           .           .                 \n  T  T  T  T  T    T  T  T  T  T     T  T  T  T  T           \n    o       o           o                o       o          \n  T  T  T  T  T    T  T  T  T  T     T  T  T  T  T           \n     .             .            .           .               \n  T  T  T  T  T    T  T  T  T  T     T  T  T  T  T           \n         o              o            o           o          \n  T  T  T  T  T    T  T  T  T  T     T  T  T  T  T           \n     .           .              .             .             \n  T  T  T  T  T    T  T  T  T  T     T  T  T  T  T           \n     o          o         o               o                 \n  T  T  T  T  T    T  T  T  T  T     T  T  T  T  T           \n           .             .           .         .            \n  T  T  T  T  T    T  T  T  T  T     T  T  T  T  T           \n      o       o           o            o         o          \n  T  T  T  T  T    T  T  T  T  T     T  T  T  T  T           \n       .             .            .           .            \n",
-    "cores": [
-      [
-        17,
-        5
-      ],
-      [
-        37,
-        14
-      ],
-      [
-        54,
-        7
-      ]
+  strings: {
+    name: "THE ORCHARD MAZE",
+    nameFr: "LE VERGER LABYRINTHE",
+    biome: "orchard",
+    cores: [
+      [17, 5],
+      [37, 14],
+      [54, 7],
     ],
-    "sides": [
-      [
-        22,
-        18
-      ],
-      [
-        52,
-        18
-      ],
-      [
-        40,
-        4
-      ]
+    sides: [
+      [22, 18],
+      [52, 18],
+      [40, 4],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      1
-    ],
-    "turns": [
-      "horizontal",
-      "vertical",
-      "horizontal",
-      "vertical"
-    ]
+    sideOrigins: [0, 2, 1],
   },
-  "structures": {
-    "name": "THE MARKET SQUARE",
-    "nameFr": "LA PLACE DU MARCHE",
-    "biome": "market",
-    "art": "\n +-----+              .              +-------+               \n | [##]|      .                      | [===] |         .     \n | [##]|                     .       | [===] |               \n +-----+                             +-------+               \n     .        o          .                  o               \n      .      +------+                   .        +----+       \n             | [] []|       .                    | [] |       \n       o     | [] []|             o              | [] |      \n   .         +------+                .           +----+      \n              .             .                  .             \n  +-----+                    +-------+            .           \n  | []  |          .         | [][]  |        o             \n  |  [] |                    | [][]  |                       \n  +-----+          o         +-------+                      \n          .                 .         +------+               \n  .            o                  .   | [][] |         .     \n          .        +----+             | [][] |              \n     o             | [] |      o      +------+       o      \n          o        | [] |                .                 \n      .            +----+      .                   .         \n",
-    "cores": [
-      [
-        21,
-        8
-      ],
-      [
-        37,
-        14
-      ],
-      [
-        54,
-        7
-      ]
+  structures: {
+    name: "THE MARKET SQUARE",
+    nameFr: "LA PLACE DU MARCHÉ",
+    biome: "market",
+    cores: [
+      [21, 8],
+      [37, 14],
+      [54, 7],
     ],
-    "sides": [
-      [
-        21,
-        18
-      ],
-      [
-        55,
-        18
-      ],
-      [
-        39,
-        5
-      ]
+    sides: [
+      [21, 18],
+      [55, 18],
+      [39, 5],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      1
-    ],
-    "turns": [
-      "vertical",
-      "horizontal",
-      "horizontal",
-      "vertical"
-    ]
+    sideOrigins: [0, 2, 1],
   },
   "dynamic-memory": {
-    "name": "THE DEEP CAVERNS",
-    "nameFr": "LES CAVERNES PROFONDES",
-    "biome": "cave",
-    "art": "\n  #####################################################     \n  ########      ######        #######      ##### ########    \n  #####           ###       .   ###           ##    #####   \n  ####     .                .             ####         ####\n  ###                ###             .    ####           ###\n  ##          ###    #####             .    ###       .   ##\n  ##          ###   #######       ###            ###     ###\n  ##    .                  ##    #####        ######      ##\n  ###              .               ##         ####        ##\n  ####         ###                    .                  ###\n  #####        #####       .    .           ####      #####\n  ####          ###               ###       #####       ####\n  ###  .     .            ####    ###        ###     .   ###\n  ##                   .  ####                .          ##\n  ##       .    ####        .       #####       ####      ##\n  ###           #####              #######     ######    ###\n  ####       .   ####       .       #####        ####     ###\n  ######               .          .           .         ####\n  ########      ###             #######        ####     ######\n  #########    #####            ########       ####    #######\n  ###########################################################\n",
-    "cores": [
-      [
-        18,
-        15
-      ],
-      [
-        36,
-        7
-      ],
-      [
-        54,
-        14
-      ]
+    name: "THE DEEP CAVERNS",
+    nameFr: "LES CAVERNES PROFONDES",
+    biome: "cave",
+    cores: [
+      [18, 15],
+      [36, 7],
+      [54, 14],
     ],
-    "sides": [
-      [
-        25,
-        4
-      ],
-      [
-        45,
-        19
-      ],
-      [
-        13,
-        7
-      ]
+    sides: [
+      [25, 4],
+      [45, 19],
+      [13, 7],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      0
-    ],
-    "turns": [
-      "vertical",
-      "horizontal",
-      "vertical",
-      "vertical"
-    ]
+    sideOrigins: [0, 2, 0],
   },
-  "modular": {
-    "name": "THE MACHINE WORKS",
-    "nameFr": "LA CITE DES MACHINES",
-    "biome": "factory",
-    "art": "\n  |===|       +----------+           |===|         +-----+\n  |:::|       | [] [] [] |     .     |:::|         | ### |\n  |:::|       | [] [] [] |           |:::|         | ### |\n  |===|       +----------+           |===|         +-----+\n           .           .                .                 \n  +------+           |===|     +------+          |===|\n  | []   |           |:::|     | []   |          |:::|\n  |   [] |           |:::|     |   [] |          |:::|\n  +------+           |===|     +------+          |===|\n          .                         .           .            \n    |===|        +----------+             +------+          \n    |:::|        | [] [] [] |        .    |  []  |          \n    |:::|        | [] [] [] |             |  []  |          \n    |===|        +----------+             +------+          \n          .              .              .                    \n  +------+        |===|           +----------+     |===|\n  | []   |        |:::|           | [] [] [] |     |:::|\n  |   [] |        |:::|           | [] [] [] |     |:::|\n  +------+        |===|           +----------+     |===|\n               .                         .                  \n        .               +------+              .              \n",
-    "cores": [
-      [
-        19,
-        6
-      ],
-      [
-        35,
-        16
-      ],
-      [
-        52,
-        8
-      ]
+  modular: {
+    name: "THE MACHINE WORKS",
+    nameFr: "LA CITÉ DES MACHINES",
+    biome: "factory",
+    cores: [
+      [19, 6],
+      [35, 16],
+      [52, 8],
     ],
-    "sides": [
-      [
-        26,
-        19
-      ],
-      [
-        54,
-        18
-      ],
-      [
-        40,
-        4
-      ]
+    sides: [
+      [26, 19],
+      [54, 18],
+      [40, 4],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      1
-    ],
-    "turns": [
-      "horizontal",
-      "vertical",
-      "horizontal",
-      "vertical"
-    ]
+    sideOrigins: [0, 2, 1],
   },
-  "randomness": {
-    "name": "THE DICE DUNES",
-    "nameFr": "LES DUNES DU HASARD",
-    "biome": "desert",
-    "art": "\n     .       _      .              _       .          _       \n  _     __/ \\__              __/ \\__            __/ \\__    \n   \\___/       \\___      ___/       \\__     ___/       \\___ \n      .         .           .          .           .        \n      *           .            *          .           *      \n    .    _                 _           _            .       \n     __/ \\___        ___/ \\__      __/ \\___                 \n ___/       \\__  ___/       \\____/       \\____             \n      .             .             .               .         \n    *          .         *                 .          *      \n          _            _        _               _           \n     ___/ \\___    ___/ \\___  __/ \\___       ___/ \\___       \n ___/        \\____/       \\/       \\_______/       \\__     \n        .            .        .          .            .      \n        *       .                 *              .       *   \n       _          _          _                _              \n   ___/ \\___   __/ \\___  ___/ \\___        ___/ \\___         \n _/       \\___/       \\/        \\________/       \\___       \n     .            .          .             .            .    \n   *       .          *            .             *          \n          __              _            __             _      \n",
-    "cores": [
-      [
-        19,
-        14
-      ],
-      [
-        38,
-        6
-      ],
-      [
-        55,
-        15
-      ]
+  randomness: {
+    name: "THE DICE DUNES",
+    nameFr: "LES DUNES DU HASARD",
+    biome: "desert",
+    cores: [
+      [19, 14],
+      [38, 6],
+      [55, 15],
     ],
-    "sides": [
-      [
-        20,
-        5
-      ],
-      [
-        42,
-        18
-      ],
-      [
-        59,
-        5
-      ]
+    sides: [
+      [20, 5],
+      [42, 18],
+      [59, 5],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      1
-    ],
-    "turns": [
-      "vertical",
-      "horizontal",
-      "vertical",
-      "vertical"
-    ]
+    sideOrigins: [0, 2, 1],
   },
-  "files": {
-    "name": "THE OLD HARBOR",
-    "nameFr": "LE VIEUX PORT",
-    "biome": "harbor",
-    "art": "\n  ~~~~~~~~~~~~~~~~        +-----+         ~~~~~~~~~~~~~~~~~~\n  ~~~~~~~~~~~~~~~    .    | []  |          ~~~~~~~~~~~~~~~~~\n  ~~~~~~~~~~~~~~          | []  |       .   ~~~~~~~~~~~~~~~~\n  ~~~~~~~~~~~~~           +-----+           ~~~~~~~~~~~~~~~~\n  ~~~~~~~~~~~     .                      .     ~~~~~~~~~~~~~~\n  ~~~~~~~~~~          =======                ~~~~~~~~~~~~~~~\n  ~~~~~~~~~      .    |     |   .      ========  ~~~~~~~~~~~~\n  ~~~~~~~~            |     |          |      |   ~~~~~~~~~~~\n  ~~~~~~~       .     =======          |      |     ~~~~~~~~~\n  ~~~~~~                           .   ========      ~~~~~~~~\n  ~~~~~               .                      .       ~~~~~~~\n  ~~~~~~   .                +------+                ~~~~~~~~~\n  ~~~~~~~                   | [][] |        .       ~~~~~~~~~\n  ~~~~~~~~        .         | [][] |            .   ~~~~~~~~~\n  ~~~~~~~~~                 +------+          ~~~~~~~~~~~~~~\n  ~~~~~~~~~~~       .                    .  ~~~~~~~~~~~~~~~~\n  ~~~~~~~~~~~~~            ========      ~~~~~~~~~~~~~~~~~~~~\n  ~~~~~~~~~~~~~~     .     |      |        ~~~~~~~~~~~~~~~~~~\n  ~~~~~~~~~~~~~~~          |      |   .    ~~~~~~~~~~~~~~~~~~\n  ~~~~~~~~~~~~~~~~~        ========      ~~~~~~~~~~~~~~~~~~~\n  ~~~~~~~~~~~~~~~~~~~~~          ~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
-    "cores": [
-      [
-        18,
-        6
-      ],
-      [
-        35,
-        14
-      ],
-      [
-        54,
-        8
-      ]
+  files: {
+    name: "THE OLD HARBOR",
+    nameFr: "LE VIEUX PORT",
+    biome: "harbor",
+    cores: [
+      [18, 6],
+      [35, 14],
+      [54, 8],
     ],
-    "sides": [
-      [
-        17,
-        16
-      ],
-      [
-        49,
-        18
-      ],
-      [
-        32,
-        4
-      ]
+    sides: [
+      [17, 16],
+      [49, 18],
+      [32, 4],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      1
-    ],
-    "turns": [
-      "horizontal",
-      "vertical",
-      "horizontal",
-      "horizontal"
-    ]
+    sideOrigins: [0, 2, 1],
   },
-  "recursion": {
-    "name": "THE MIRROR TEMPLE",
-    "nameFr": "LE TEMPLE DES MIROIRS",
-    "biome": "temple",
-    "art": "\n                ^              ^               ^            \n      +----------------+  +----------------+                \n      |      []        |  |        []      |        ^        \n      |  +--------+    |  |    +--------+  |                 \n      |  |        |    |  |    |        |  |                 \n      |  |  [][]  |    |  |    |  [][]  |  |           ^     \n      |  |        |    |  |    |        |  |                 \n      |  +--------+    |  |    +--------+  |                \n      |                |  |                |                 \n      +----------------+  +----------------+      ^         \n              .                    .                         \n     +-----+               []                 +-----+       \n     |     |         +-----------+            |     |       \n     |  ^  |         |  []   []  |            |  ^  |       \n     |     |         |     ^     |            |     |       \n     +-----+         |  []   []  |            +-----+       \n              .      +-----------+                 .         \n         +------+            .              +------+        \n         |  []  |                           |  []  |        \n         +------+          ^                +------+        \n             ^                  ^                ^           \n",
-    "cores": [
-      [
-        16,
-        6
-      ],
-      [
-        36,
-        16
-      ],
-      [
-        53,
-        6
-      ]
+  recursion: {
+    name: "THE MIRROR TEMPLE",
+    nameFr: "LE TEMPLE DES MIROIRS",
+    biome: "temple",
+    cores: [
+      [16, 6],
+      [36, 16],
+      [53, 6],
     ],
-    "sides": [
-      [
-        20,
-        18
-      ],
-      [
-        52,
-        18
-      ],
-      [
-        37,
-        5
-      ]
+    sides: [
+      [20, 18],
+      [52, 18],
+      [37, 5],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      1
-    ],
-    "turns": [
-      "vertical",
-      "horizontal",
-      "vertical",
-      "horizontal"
-    ]
+    sideOrigins: [0, 2, 1],
   },
   "data-structures": {
-    "name": "THE FINAL FORTRESS",
-    "nameFr": "LA FORTERESSE FINALE",
-    "biome": "fortress",
-    "art": "\n   |#|_|#|_|#|_|#|_|#|_|#|_|#|_|#|_|#|_|#|_|#|_|#|_|#|_|\n   |#################################################|\n   |##   +------+              +------+           ##|\n   |##   | //// |              | \\\\\\\\ |           ##|\n   |##   +------+              +------+           ##|\n   |##                       .                     ##|\n   |##     +----+       .        +----+             ##|\n   |##     | ## |                | ## |             ##|\n   |##     +----+                +----+             ##|\n   |##                                             ##|\n   |##                +----------+                 ##|\n   |##          .     |   [] []  |     .            ##|\n   |##                |   [] []  |                  ##|\n   |##                +----------+                 ##|\n   |##   +-----+                      +-----+      ##|\n   |##   | ### |        .             | ### |      ##|\n   |##   +-----+                      +-----+      ##|\n   |##         .                        .          ##|\n   |##                                             ##|\n   |#################################################|\n   |#|_|#|_|#|_|#|_|#|_|#|_|#|_|#|_|#|_|#|_|#|_|#|_|\n",
-    "cores": [
-      [
-        18,
-        16
-      ],
-      [
-        37,
-        10
-      ],
-      [
-        54,
-        5
-      ]
+    name: "THE FINAL FORTRESS",
+    nameFr: "LA FORTERESSE FINALE",
+    biome: "fortress",
+    cores: [
+      [18, 16],
+      [37, 10],
+      [54, 5],
     ],
-    "sides": [
-      [
-        20,
-        5
-      ],
-      [
-        52,
-        17
-      ],
-      [
-        37,
-        19
-      ]
+    sides: [
+      [20, 5],
+      [52, 17],
+      [37, 19],
     ],
-    "sideOrigins": [
-      0,
-      2,
-      1
-    ],
-    "turns": [
-      "vertical",
-      "horizontal",
-      "vertical",
-      "horizontal"
-    ]
-  }
+    sideOrigins: [0, 2, 1],
+  },
 };
-export const CHAPTER_MAPS: Readonly<Record<string, ChapterMap>> = maps;
-export const chapterMapFor = (id: string): ChapterMap => maps[id] ?? maps["first-programs"];
+export const chapterMapFor = (id: string): ChapterMap =>
+  CHAPTER_MAPS[id] ?? CHAPTER_MAPS["first-programs"];

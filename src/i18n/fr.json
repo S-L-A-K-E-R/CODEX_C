@@ -395,7 +395,7 @@
   "Original: {title}": "Défi d’origine : {title}",
   "Gold: {title}": "Défi en or : {title}",
   "Revisit challenge": "Revoir le défi",
-  "Select a green circle for its harder second part. Pass it to turn the circle gold.": "Sélectionne un cercle vert pour essayer la seconde partie. Réussis-la pour que le cercle devienne doré.",
+  "Choose Try gold beside a completed challenge. Pass its harder version to earn a gold star.": "Sélectionne « Essayer le défi doré » à côté d’un défi terminé. Réussis la version avancée pour gagner une étoile dorée.",
   "Website accent color": "Couleur d’accentuation du site",
   "Appearance": "Apparence",
   "Pick a color for CODEX C. It applies across the website and is saved in this browser.": "Choisis une couleur pour CODEX C. Elle s’applique à tout le site et est enregistrée dans ce navigateur.",

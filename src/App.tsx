@@ -565,7 +565,7 @@ function LearningPath({ chapterId }: { chapterId: string }) {
                 <b>{t("Go for gold")}</b>
                 <small>
                   {t(
-                    "Select a green circle for its harder second part. Pass it to turn the circle gold.",
+                    "Choose Try gold beside a completed challenge. Pass its harder version to earn a gold star.",
                   )}
                 </small>
               </p>

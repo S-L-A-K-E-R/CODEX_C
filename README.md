@@ -58,7 +58,7 @@ The build uses relative asset URLs and hash routes, so it works under the reposi
 
 ## Teaching notes
 
-Give students a direct chapter or challenge link. Every chapter has a circular path. Its first core challenge unlocks the remaining core challenges and optional branches. Students can start in any chapter. Select a green circle to start its gold version. Passing its checks turns the same circle gold. The original and gold workspaces keep separate drafts. Failed attempts and hints never remove progress.
+Give students a direct chapter or challenge link. Each chapter has a pixel map. Start at the book, follow diamonds for core challenges, visit chests for optional practice and reach the crown for the finale. The first core opens the regular challenges and side quests. Complete the three regular cores to unlock the finale. Students can start in any chapter. Select **Try gold** beside a completed challenge to open its harder version. Passing it earns a gold star. The original and gold workspaces keep separate drafts. Failed attempts and hints never remove progress.
 
 Choose **Run code** and type in the console when the program requests input. Press Enter to submit a line, or use EOF (Ctrl+D) to finish. Stop cancels a waiting program. If the console shows compatibility mode, it replays the program from the beginning with the lines entered so far. Use a browser with WebAssembly JSPI for nondeterministic programs. See the [runtime design](docs/ARCHITECTURE.md).
 
