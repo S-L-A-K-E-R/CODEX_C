@@ -1,193 +1,193 @@
 {
   "countdown": {
     "en": [
-      "Start your counter at the number entered.",
-      "Print before decrementing, while the counter is positive.",
+      "Start your counter at the number entered. Print before decrementing, while the counter is positive.",
+      "```c\nfor (int i = n; i > 0; --i) {\n    /* ... */\n}\n```\nWhich output repeats at each value of i? Put the launch message after the closing brace so it appears once.",
       "With 1, print just 1 and then Lift off! outside the loop."
     ],
     "fr": [
-      "Pars du nombre saisi.",
-      "Affiche avant de décrémenter tant que le compteur est positif.",
+      "Pars du nombre saisi. Affiche avant de décrémenter tant que le compteur est positif.",
+      "```c\nfor (int i = n; i > 0; --i) {\n    /* ... */\n}\n```\nQuel affichage répéter pour chaque valeur de i ? Place le message de lancement après l’accolade pour l’afficher une seule fois.",
       "Avec 1, affiche seulement 1 puis Lift off! en dehors de la boucle."
     ]
   },
   "step-counter": {
     "en": [
-      "Keep a section number and a separate total.",
-      "Start the total at zero and add each section number once.",
+      "Keep a section number and a separate total. Start the total at zero and add each section number once.",
+      "```c\nint total = 0;\nfor (int i = 1; i <= n; ++i) {\n    /* total += ... */\n}\n```\nOn the third pass the staircase gains three steps. Which variable already contains that number?",
       "For three sections trace totals 1, 3, 6. Include section n."
     ],
     "fr": [
-      "Sépare le numéro de section du total.",
-      "Pars de zéro et ajoute chaque numéro de section une seule fois.",
+      "Sépare le numéro de section du total. Pars de zéro et ajoute chaque numéro de section une seule fois.",
+      "```c\nint total = 0;\nfor (int i = 1; i <= n; ++i) {\n    /* total += ... */\n}\n```\nAu troisième tour, l’escalier gagne trois marches. Quelle variable contient déjà ce nombre ?",
       "Pour trois sections, suis les totaux 1, 3 et 6. Inclus la section n."
     ]
   },
   "step-counter-even": {
     "en": [
-      "The first contributing section is number 2.",
-      "Jump by two each time instead of testing every section.",
+      "The first contributing section is number 2. Jump by two each time instead of testing every section.",
+      "```c\nfor (int i = 2; i <= n; i += 2) {\n    /* ... */\n}\n```\nList the values of i for n equal to 7. Should you add i or just count each visit?",
       "A staircase of size 7 ends with the contribution 6. Size 1 contributes nothing."
     ],
     "fr": [
-      "La première section utile porte le numéro 2.",
-      "Avance de deux en deux au lieu de tester chaque section.",
+      "La première section utile porte le numéro 2. Avance de deux en deux au lieu de tester chaque section.",
+      "```c\nfor (int i = 2; i <= n; i += 2) {\n    /* ... */\n}\n```\nListe les valeurs de i pour n égal à 7. Faut-il ajouter i ou simplement compter chaque passage ?",
       "Pour 7, le dernier ajout vaut 6. Pour 1, la somme reste nulle."
     ]
   },
   "digit-counter": {
     "en": [
-      "Removing the last decimal digit counts as one step.",
-      "Integer division by 10 turns 4021 into 402, then 40, then 4, then 0.",
+      "Removing the last decimal digit counts as one step. Integer division by 10 turns 4021 into 402, then 40, then 4, then 0.",
+      "```c\ndo {\n    number /= 10;\n} while (number > 0);\n```\nThis loop runs at least once, even for zero. Where can you record one digit per pass?",
       "A do-while loop counts the first step even when the input is zero."
     ],
     "fr": [
-      "Retirer le dernier chiffre décimal compte pour une étape.",
-      "La division entière par 10 transforme 4021 en 402, puis 40, puis 4, puis 0.",
+      "Retirer le dernier chiffre décimal compte pour une étape. La division entière par 10 transforme 4021 en 402, puis 40, puis 4, puis 0.",
+      "```c\ndo {\n    number /= 10;\n} while (number > 0);\n```\nCette boucle s’exécute au moins une fois, même pour zéro. Où compter un chiffre par tour ?",
       "Une boucle do-while compte la première étape même si la saisie vaut zéro."
     ]
   },
   "countdown-stride": {
     "en": [
-      "Keep the start and the stride in different variables.",
-      "Subtract the stride after printing.",
+      "Keep the start and the stride in different variables. Subtract the stride after printing.",
+      "```c\nint current = n;\ncurrent -= stride;\n```\nTry 5 with stride 2. Write the values before and after each subtraction. Which column should you print?",
       "Try a stride larger than the starting count."
     ],
     "fr": [
-      "Garde le départ et le pas dans deux variables.",
-      "Retire le pas après l’affichage.",
+      "Garde le départ et le pas dans deux variables. Retire le pas après l’affichage.",
+      "```c\nint current = n;\ncurrent -= stride;\n```\nEssaie 5 avec un pas de 2. Note les valeurs avant et après chaque soustraction. Quelle colonne afficher ?",
       "Teste un pas plus grand que la valeur de départ."
     ]
   },
   "digit-frequency": {
     "en": [
-      "The last digit is the remainder modulo 10.",
-      "Remove that digit using integer division.",
+      "The last digit is the remainder modulo 10. Remove that digit using integer division.",
+      "```c\nint last = number % 10;\nnumber /= 10;\n```\nFor 404, this extracts 4 and leaves 40. Compare last with the requested digit before extracting again.",
       "Inspect at least one digit even for zero."
     ],
     "fr": [
-      "Le reste modulo 10 donne le dernier chiffre.",
-      "Retire ce chiffre par division entière.",
+      "Le reste modulo 10 donne le dernier chiffre. Retire ce chiffre par division entière.",
+      "```c\nint last = number % 10;\nnumber /= 10;\n```\nPour 404, on extrait 4 et il reste 40. Compare last au chiffre demandé avant la prochaine extraction.",
       "Examine au moins un chiffre, même pour zéro."
     ]
   },
   "times-table": {
     "en": [
-      "Use a for loop from 1 through 5.",
-      "Calculate n times i on each iteration.",
+      "Use a for loop from 1 through 5. Calculate n times i on each iteration.",
+      "```c\nprintf(\"%d x %d = %d\\n\", n, i, n * i);\n```\nTest one row with i equal to 1. Which value should change through the five rows?",
       "Print each result with a newline."
     ],
     "fr": [
-      "Le multiplicateur va de 1 à 5 inclus.",
-      "Calcule un produit par tour en gardant le nombre initial.",
+      "Le multiplicateur va de 1 à 5 inclus. Calcule un produit par tour en gardant le nombre initial.",
+      "```c\nprintf(\"%d x %d = %d\\n\", n, i, n * i);\n```\nTeste une ligne avec i égal à 1. Quelle valeur doit changer au fil des cinq lignes ?",
       "Affiche la lettre x et les espaces autour du signe égal."
     ]
   },
   "times-table-gold": {
     "en": [
-      "K replaces the fixed limit five.",
-      "Accumulate n*i each iteration.",
+      "K replaces the fixed limit five. Accumulate n*i each iteration.",
+      "```c\nint product = n * i;\ntotal += product;\n```\nInitialize total once before row 1. Reuse product in the display so you add exactly the value you printed.",
       "Print total after the loop."
     ],
     "fr": [
-      "Remplace la borne 5 par la valeur K.",
-      "Ajoute à un cumul chaque produit affiché, et non le multiplicateur seul.",
+      "Remplace la borne 5 par la valeur K. Ajoute à un cumul chaque produit affiché, et non le multiplicateur seul.",
+      "```c\nint product = n * i;\ntotal += product;\n```\nInitialise total une seule fois avant la ligne 1. Réutilise product pour afficher exactement la valeur ajoutée.",
       "Affiche total une seule fois après les K lignes."
     ]
   },
   "sentinel-total": {
     "en": [
-      "Read values in a while loop.",
-      "Do not add or count zero.",
+      "Read values in a while loop. Do not add or count zero.",
+      "```c\nif (scanf(\"%d\", &x) != 1) break;\nif (x == 0) break;\n```\nPlace these guards inside a bounded loop. A zero in the first position should leave both counters untouched.",
       "Keep sum and count accumulators."
     ],
     "fr": [
-      "Lis une valeur avant de décider si elle compte.",
-      "Quitte la boucle dès le premier zéro, avant d’incrémenter le compteur.",
+      "Lis une valeur avant de décider si elle compte. Quitte la boucle dès le premier zéro, avant d’incrémenter le compteur.",
+      "```c\nif (scanf(\"%d\", &x) != 1) break;\nif (x == 0) break;\n```\nPlace ces contrôles dans une boucle bornée. Un zéro en première position doit laisser les deux compteurs intacts.",
       "Si le premier nombre est zéro, somme et compteur restent nuls."
     ]
   },
   "sentinel-total-gold": {
     "en": [
-      "Reuse the sentinel loop.",
-      "Every nonzero value is positive or negative.",
+      "Reuse the sentinel loop. Every nonzero value is positive or negative.",
+      "```c\nif (x > 0) ++positive;\nelse if (x < 0) ++negative;\n```\nAfter the stop test, update the sign counters. Their sum should match the number of accepted inputs.",
       "Maintain two more counters."
     ],
     "fr": [
-      "Conserve l’arrêt au premier zéro.",
-      "Après ce test, chaque valeur appartient à exactement un groupe de signe.",
+      "Conserve l’arrêt au premier zéro. Après ce test, chaque valeur appartient à exactement un groupe de signe.",
+      "```c\nif (x > 0) ++positive;\nelse if (x < 0) ++negative;\n```\nAprès le test d’arrêt, mets à jour les compteurs par signe. Leur somme doit égaler le nombre de saisies retenues.",
       "Vérifie que les deux compteurs de signes donnent ensemble count."
     ]
   },
   "final-loops": {
     "en": [
-      "Use a for loop to read N numbers one by one.",
-      "Check value > 0 and value % 2 == 0.",
+      "Use a for loop to read N numbers one by one. Check value > 0 and value % 2 == 0.",
+      "```c\nif (x > 0 && x % 2 == 0) { /* ... */ }\n```\nA negative even number belongs only in the negative count. Trace −4, 0 and 4 separately.",
       "Increase the negative counter only when value < 0."
     ],
     "fr": [
-      "Traite chaque mesure dès sa lecture.",
-      "Additionne une valeur seulement si elle est positive et que son reste par 2 vaut zéro.",
+      "Traite chaque mesure dès sa lecture. Additionne une valeur seulement si elle est positive et que son reste par 2 vaut zéro.",
+      "```c\nif (x > 0 && x % 2 == 0) { /* ... */ }\n```\nUn nombre pair négatif intervient seulement dans le compteur des négatifs. Déroule séparément −4, 0 et 4.",
       "Pour une valeur négative, ajoute un au compteur, même si elle est paire."
     ]
   },
   "final-loops-gold": {
     "en": [
-      "Maintain a current positive run and a maximum.",
-      "Reset current run on a nonpositive number.",
+      "Maintain a current positive run and a maximum. Reset current run on a nonpositive number.",
+      "```c\nrun = x > 0 ? run + 1 : 0;\n```\nMake this update for every reading, including odd values. Copy run into best only when it sets a record.",
       "Update maximum after every positive value."
     ],
     "fr": [
-      "Sépare la longueur de la série en cours du record.",
-      "Zéro et les valeurs négatives coupent la série, les impairs positifs la prolongent.",
+      "Sépare la longueur de la série en cours du record. Zéro et les valeurs négatives coupent la série, les impairs positifs la prolongent.",
+      "```c\nrun = x > 0 ? run + 1 : 0;\n```\nTraite chaque mesure, même impaire. Copie run dans best uniquement si elle bat le record.",
       "Actualise le record à chaque ajout pour inclure une série qui se termine à la dernière mesure."
     ]
   },
   "collatz-trail": {
     "en": [
-      "Use a while loop that stops when value == 1.",
-      "Test parity with value % 2.",
+      "Use a while loop that stops when value == 1. Test parity with value % 2.",
+      "```c\nwhile (n != 1) {\n    /* ... */\n    ++steps;\n}\n```\nBegin with 1 to check that no steps are counted. Choose just one transformation per visit.",
       "Increment steps after each transformation."
     ],
     "fr": [
-      "Commence sans opération effectuée.",
-      "Choisis une seule branche selon le reste par 2, puis compte une étape.",
+      "Commence sans opération effectuée. Choisis une seule branche selon le reste par 2, puis compte une étape.",
+      "```c\nwhile (n != 1) {\n    /* ... */\n    ++steps;\n}\n```\nPars de 1 pour vérifier que tu ne comptes aucune étape. Choisis une seule transformation par passage.",
       "Teste la fin avant la transformation pour que 1 donne zéro étape."
     ]
   },
   "collatz-trail-gold": {
     "en": [
-      "Initialise peak to the starting number.",
-      "After each update, compare the new value against peak.",
+      "Initialise peak to the starting number. After each update, compare the new value against peak.",
+      "```c\nlong long peak = n;\n```\nCompare each new value with peak immediately after a step. Starting from 8 tests whether the initial value counts.",
       "Print peak after the existing step count."
     ],
     "fr": [
-      "Le nombre de départ est déjà un candidat au maximum.",
-      "Compare chaque nouveau terme au pic précédent après la transformation.",
+      "Le nombre de départ est déjà un candidat au maximum. Compare chaque nouveau terme au pic précédent après la transformation.",
+      "```c\nlong long peak = n;\n```\nCompare chaque nouvelle valeur à peak juste après une étape. Partir de 8 permet de vérifier que la valeur initiale compte.",
       "Avec 3, tu passes par 10 puis 5. Conserve 10 jusqu’à rencontrer plus grand."
     ]
   },
   "text-tile": {
     "en": [
-      "The outer loop controls the rows.",
-      "The inner loop prints W characters on each row.",
+      "The outer loop controls the rows. The inner loop prints W characters on each row.",
+      "```c\nfor (int col = 0; col < w; ++col)\n    putchar('#');\n```\nThis draws a single row. Add the line break outside this loop, then repeat the whole row h times.",
       "Print a newline after each row."
     ],
     "fr": [
-      "La hauteur fixe le nombre de lignes.",
-      "Pour chaque ligne, repars à zéro et imprime W dièses.",
+      "La hauteur fixe le nombre de lignes. Pour chaque ligne, repars à zéro et imprime W dièses.",
+      "```c\nfor (int col = 0; col < w; ++col)\n    putchar('#');\n```\nCe fragment trace une ligne. Ajoute le saut de ligne après cette boucle, puis répète l’ensemble h fois.",
       "Le retour à la ligne vient après la boucle intérieure."
     ]
   },
   "text-tile-gold": {
     "en": [
-      "Keep both loops and the newline.",
-      "A cell is on the border if row==0, col==0, row==H-1, or col==W-1.",
+      "Keep both loops and the newline. A cell is on the border if row==0, col==0, row==H-1, or col==W-1.",
+      "```c\nint edge = row == 0 || row == h - 1;\n```\nThis covers the horizontal edges. Add the corresponding column checks and try a tile just one column wide.",
       "Print '.' only when all four border conditions are false."
     ],
     "fr": [
-      "Un bord dépend de la ligne ou de la colonne.",
-      "Avec des indices partant de zéro, les derniers sont H−1 et W−1.",
+      "Un bord dépend de la ligne ou de la colonne. Avec des indices partant de zéro, les derniers sont H−1 et W−1.",
+      "```c\nint edge = row == 0 || row == h - 1;\n```\nCeci couvre les bords horizontaux. Ajoute les tests sur les colonnes et essaie une largeur de 1.",
       "Affiche un point uniquement si aucune des quatre limites n’est atteinte."
     ]
   }

@@ -1,0 +1,50 @@
+.hint > span {
+  letter-spacing: 0.05em;
+}
+.hint.hint p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #d3e2ea;
+}
+.hint .hint-fragment small,
+.coach .hint-fragment small {
+  display: block;
+  color: #9fe0d4;
+  font-size: 11px;
+  margin: 8px 0;
+}
+.hint-fragment pre {
+  padding: 12px;
+  margin: 6px 0 10px;
+  border: 1px solid #334956;
+  border-radius: 9px;
+  background: #101a22;
+  color: #ebf4ff;
+  font:
+    12px/1.7 ui-monospace,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.hint-fragment .tok-keyword,
+.hint-fragment .tok-typeName {
+  color: #c6adff;
+}
+.hint-fragment .tok-string,
+.hint-fragment .tok-number {
+  color: #97eacf;
+}
+.hint-fragment .tok-comment {
+  color: #a0b7bc;
+}
+.hint-fragment .tok-variableName {
+  color: #a4d5ff;
+}
+.hint-fragment pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}

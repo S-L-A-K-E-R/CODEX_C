@@ -99,4 +99,8 @@ Future material includes searching/sorting, linked lists, robust strings, owners
 
 ## Progressive hints
 
-Add each exercise ID to `src/data/hints/<chapter-id>.json`. The workspace loads just that chapter on demand. Give every exercise, including gold and finales, three hints in both languages. Start with a useful observation about this task, suggest an operation or representation, then trace a tricky input or output detail. Check that the advice matches the actual comparator. The test suite rejects a missing translation or a duplicated sequence. There is no default hint fallback.
+Add each exercise ID to `src/data/hints/<chapter-id>.json`. The workspace loads just that chapter on demand. Give every exercise, including gold and finales, three hints in both languages. Begin with a concrete subtask and the operation it needs. In the second hint, provide a small C example with a question or experiment. The last hint should help the learner diagnose a tricky case. The workspace appends the interactive example to that final step.
+
+The second string starts with a single fenced C block. For example, ``"```c\nprintf(\"Practice!\\n\");\n```\nWhich part appears on screen?"``. Keep the same C in both languages and localize the explanation. Use illustrative inputs or partial operations. Students should still have to complete the algorithm. The renderer treats the fragment as text, highlights it locally, and never executes it or inserts it into the editor.
+
+Check that the advice matches the actual comparator. The test suite rejects a missing translation or a duplicated sequence. There is no default hint fallback.

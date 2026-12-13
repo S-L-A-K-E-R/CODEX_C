@@ -1,169 +1,169 @@
 {
   "clockwork": {
     "en": [
-      "First find the number of complete hours.",
-      "Use division for complete units, and remainder for what is left.",
+      "First find the number of complete hours. Use division for complete units, and remainder for what is left.",
+      "```c\nint h = seconds / 3600;\nint left = seconds % 3600;\n```\nWith 3,661 seconds, removing one hour leaves 61 seconds. Split that remainder by 60.",
       "After removing the complete hours, split the remaining seconds into minutes and seconds."
     ],
     "fr": [
-      "Commence par calculer le nombre d’heures entières.",
-      "La division donne les unités entières et le modulo donne ce qui reste.",
+      "Commence par calculer le nombre d’heures entières. La division donne les unités entières et le modulo donne ce qui reste.",
+      "```c\nint h = seconds / 3600;\nint left = seconds % 3600;\n```\nSur 3 661 secondes, retirer une heure laisse 61 secondes. Décompose ce reste avec 60.",
       "Une fois les heures retirées, sépare les secondes restantes en minutes et secondes."
     ]
   },
   "weather-station": {
     "en": [
-      "A thermometer can report fractions. Choose double.",
-      "Use %lf for reading and multiply by 1.8 before adding the offset.",
+      "A thermometer can report fractions. Choose double. Use %lf for reading and multiply by 1.8 before adding the offset.",
+      "```c\ndouble c;\nscanf(\"%lf\", &c);\n```\nRead a fractional value first. Compare the scale factor 9 / 5 with 9.0 / 5 before adding the offset.",
       "At 0 Celsius expect 32.0 F. Use %.1f and a space before F."
     ],
     "fr": [
-      "Un thermomètre peut donner des décimales. Choisis double.",
-      "Lis avec %lf puis multiplie par 1.8 avant d’ajouter le décalage.",
+      "Un thermomètre peut donner des décimales. Choisis double. Lis avec %lf puis multiplie par 1.8 avant d’ajouter le décalage.",
+      "```c\ndouble c;\nscanf(\"%lf\", &c);\n```\nLis d’abord une valeur décimale. Compare les facteurs 9 / 5 et 9.0 / 5 avant d’ajouter le décalage.",
       "À 0 °C, attends 32.0 F. Utilise %.1f et une espace avant F."
     ]
   },
   "clockwork-days": {
     "en": [
-      "A day contains 24 groups of 3600 seconds.",
-      "Divide by 86400 for days. Feed only the remainder to Clockwork.",
+      "A day contains 24 groups of 3600 seconds. Divide by 86400 for days. Feed only the remainder to Clockwork.",
+      "```c\nint days = seconds / 86400;\nseconds %= 86400;\n```\nTrace exactly 86,400 seconds. How many whole hours should remain once the day is removed?",
       "At 86400 seconds the hour field should return to zero."
     ],
     "fr": [
-      "Une journée contient 24 groupes de 3 600 secondes.",
-      "Divise par 86400 pour les jours. Applique la conversion précédente au reste uniquement.",
+      "Une journée contient 24 groupes de 3 600 secondes. Divise par 86400 pour les jours. Applique la conversion précédente au reste uniquement.",
+      "```c\nint days = seconds / 86400;\nseconds %= 86400;\n```\nTeste exactement 86 400 secondes. Combien d’heures entières reste-t-il une fois la journée retirée ?",
       "À 86400 secondes, le champ des heures doit revenir à zéro."
     ]
   },
   "cafe-bill": {
     "en": [
-      "Each of the three prices may contain cents.",
-      "Group the sum in parentheses before dividing by 3.0.",
+      "Each of the three prices may contain cents. Group the sum in parentheses before dividing by 3.0.",
+      "```c\ndouble subtotal = first + second;\n```\nAdd the third price before dividing. For a total of 10, check that your result still has a fractional part.",
       "Try prices 1, 1 and 2. Print the result with %.2f to get 1.33."
     ],
     "fr": [
-      "Chacun des trois prix peut avoir des centimes.",
-      "Mets la somme entre parenthèses avant de diviser par 3.0.",
+      "Chacun des trois prix peut avoir des centimes. Mets la somme entre parenthèses avant de diviser par 3.0.",
+      "```c\ndouble subtotal = first + second;\n```\nAjoute le troisième prix avant de diviser. Pour un total de 10, vérifie que le résultat garde une partie décimale.",
       "Essaie 1, 1 et 2. Affiche le résultat avec %.2f pour obtenir 1.33."
     ]
   },
   "weather-change": {
     "en": [
-      "Convert each temperature with the same formula.",
-      "Subtract the morning reading from the evening reading.",
+      "Convert each temperature with the same formula. Subtract the morning reading from the evening reading.",
+      "```c\ndouble delta = evening - morning;\n```\nThe +32 offset cancels when you subtract two Fahrenheit readings. Try equal temperatures to see why.",
       "A change of zero Celsius degrees must also be zero Fahrenheit degrees."
     ],
     "fr": [
-      "Convertis les deux températures avec la même formule.",
-      "Soustrais la valeur du matin de celle du soir.",
+      "Convertis les deux températures avec la même formule. Soustrais la valeur du matin de celle du soir.",
+      "```c\ndouble delta = evening - morning;\n```\nLe décalage de 32 disparaît quand tu soustrais deux températures en Fahrenheit. Essaie deux températures identiques.",
       "Une variation de zéro degré Celsius vaut également zéro degré Fahrenheit."
     ]
   },
   "cafe-cents": {
     "en": [
-      "Work entirely with integer cents.",
-      "Divide the total by 3 and keep the remainder.",
+      "Work entirely with integer cents. Divide the total by 3 and keep the remainder.",
+      "```c\nint share = total / 3;\nint extra = total % 3;\n```\nFor 11 cents each friend starts with 3. Who gets the two remaining cents? Check that all shares sum to 11.",
       "A remainder of 2 gives one extra cent to the first two friends."
     ],
     "fr": [
-      "Travaille uniquement en centimes entiers.",
-      "Divise le total par 3 et garde le reste.",
+      "Travaille uniquement en centimes entiers. Divise le total par 3 et garde le reste.",
+      "```c\nint share = total / 3;\nint extra = total % 3;\n```\nPour 11 centimes, chacun commence avec 3. Qui reçoit les deux centimes restants ? Vérifie que le total vaut 11.",
       "Si le reste vaut 2, les deux premiers amis reçoivent chacun un centime supplémentaire."
     ]
   },
   "coin-change": {
     "en": [
-      "One euro contains 100 cents.",
-      "Use integer division by 100 for euros.",
+      "One euro contains 100 cents. Use integer division by 100 for euros.",
+      "```c\nint euros = cents / 100;\n```\nMultiply the whole euros by 100. What must you add to recover the original amount, for example 307?",
       "Use remainder modulo 100 for cents."
     ],
     "fr": [
-      "Combien de groupes de 100 centimes peux-tu former ?",
-      "Le quotient entier donne les euros, le reste donne les centimes.",
+      "Combien de groupes de 100 centimes peux-tu former ? Le quotient entier donne les euros, le reste donne les centimes.",
+      "```c\nint euros = cents / 100;\n```\nMultiplie les euros entiers par 100. Que dois-tu ajouter pour retrouver la somme initiale, par exemple 307 ?",
       "Pour 99, garde zéro euro et les 99 centimes."
     ]
   },
   "coin-change-gold": {
     "en": [
-      "Start with cents modulo 100.",
-      "At each denomination take quotient and remainder.",
+      "Start with cents modulo 100. At each denomination take quotient and remainder.",
+      "```c\nint fifties = left / 50;\nleft %= 50;\n```\nTrace 78 cents. Once the 50-cent coin is used, only 28 cents should reach the next denomination.",
       "Work from largest to smallest coin."
     ],
     "fr": [
-      "Commence par isoler les centimes qui restent après les euros.",
-      "Pour chaque pièce, du plus grand au plus petit montant, trouve le quotient puis conserve le reste.",
+      "Commence par isoler les centimes qui restent après les euros. Pour chaque pièce, du plus grand au plus petit montant, trouve le quotient puis conserve le reste.",
+      "```c\nint fifties = left / 50;\nleft %= 50;\n```\nPars de 78 centimes. Une fois la pièce de 50 utilisée, il ne reste que 28 centimes à traiter avec les pièces suivantes.",
       "Avec 75, prends une pièce de 50 puis une de 20. Pense à afficher zéro pour la pièce de 10."
     ]
   },
   "lab-mean": {
     "en": [
-      "The mean is the sum divided by two.",
-      "Avoid truncating with integer division.",
+      "The mean is the sum divided by two. Avoid truncating with integer division.",
+      "```c\ndouble half = 7 / 2.0;\n```\nCompare this with 7 / 2. The type of the operands decides the division before the result reaches half.",
       "Use %.2f to print two decimal places."
     ],
     "fr": [
-      "Deux mesures entières peuvent avoir une moyenne décimale.",
-      "Divise leur somme par 2.0 pour conserver la moitié.",
+      "Deux mesures entières peuvent avoir une moyenne décimale. Divise leur somme par 2.0 pour conserver la moitié.",
+      "```c\ndouble half = 7 / 2.0;\n```\nCompare avec 7 / 2. Le type des opérandes détermine la division avant que le résultat soit stocké dans half.",
       "Avec 10 et 13, vérifie les deux décimales après mean=."
     ]
   },
   "lab-mean-gold": {
     "en": [
-      "Multiply each reading by its weight.",
-      "The total weight is ten.",
+      "Multiply each reading by its weight. The total weight is ten.",
+      "```c\ndouble weighted = 2.0 * a + 3.0 * b;\n```\nAdd the contribution of the third reading. The divisor is the sum of the weights. Three equal readings should return that value.",
       "Divide by 10.0 and use %.2f."
     ],
     "fr": [
-      "Associe les poids 2, 3 et 5 aux valeurs dans leur ordre de lecture.",
-      "Multiplie avant d’additionner les trois contributions.",
+      "Associe les poids 2, 3 et 5 aux valeurs dans leur ordre de lecture. Multiplie avant d’additionner les trois contributions.",
+      "```c\ndouble weighted = 2.0 * a + 3.0 * b;\n```\nAjoute la contribution de la troisième mesure. Divise par la somme des poids. Trois mesures identiques doivent redonner cette même valeur.",
       "La somme des poids vaut 10. Divise par 10.0 et affiche deux décimales."
     ]
   },
   "final-variables": {
     "en": [
-      "First calculate the total number of travel minutes.",
-      "Use /60 and %60 to split the time.",
+      "First calculate the total number of travel minutes. Use /60 and %60 to split the time.",
+      "```c\nint hours = distance / speed;\nint kmLeft = distance % speed;\n```\nAt 60 km/h, 15 km left represents 15 minutes. Multiply the remaining distance by 60 before dividing by speed.",
       "Multiply distance by fare to obtain cents."
     ],
     "fr": [
-      "Calcule le trajet en minutes et le prix en centimes séparément.",
-      "Multiplie la distance par 60 avant la division entière par la vitesse.",
+      "Calcule le trajet en minutes et le prix en centimes séparément. Multiplie la distance par 60 avant la division entière par la vitesse.",
+      "```c\nint hours = distance / speed;\nint kmLeft = distance % speed;\n```\nÀ 60 km/h, 15 km restants représentent 15 minutes. Multiplie la distance restante par 60 avant de diviser par la vitesse.",
       "Sépare les minutes en groupes de 60 et multiplie le tarif par la distance."
     ]
   },
   "final-variables-gold": {
     "en": [
-      "Keep the original time calculation.",
-      "Calculate the service charge with integer division.",
+      "Keep the original time calculation. Calculate the service charge with integer division.",
+      "```c\nint fee = fare * percent / 100;\n```\nKeep fare in cents. Compare 199 cents at 10% with dividing 199 by 100 first. Where does truncation happen?",
       "Add it to cost; print both cost and total."
     ],
     "fr": [
-      "Le supplément porte sur le prix du trajet, pas sur sa durée.",
-      "Multiplie les centimes par le pourcentage avant de diviser par 100.",
+      "Le supplément porte sur le prix du trajet, pas sur sa durée. Multiplie les centimes par le pourcentage avant de diviser par 100.",
+      "```c\nint fee = fare * percent / 100;\n```\nGarde le tarif en centimes. Pour 199 centimes à 10 %, compare avec une division de 199 par 100 en premier. Quand a lieu la troncature ?",
       "Garde cost inchangé et additionne le supplément tronqué uniquement pour total."
     ]
   },
   "itinerary-clock": {
     "en": [
-      "Convert the departure time into total minutes.",
-      "Add the duration and take remainder modulo 1440.",
+      "Convert the departure time into total minutes. Add the duration and take remainder modulo 1440.",
+      "```c\nint start = hour * 60 + minute;\n```\nAdd the trip in minutes. One day contains 1,440 minutes. Which operator returns the part inside the final day?",
       "Use /60, %60, and printf %02d to format HH:MM."
     ],
     "fr": [
-      "Convertis l’heure de départ en minutes depuis minuit.",
-      "Ajoute le trajet puis ramène le résultat entre 0 et 1439 par le reste modulo 1440.",
+      "Convertis l’heure de départ en minutes depuis minuit. Ajoute le trajet puis ramène le résultat entre 0 et 1439 par le reste modulo 1440.",
+      "```c\nint start = hour * 60 + minute;\n```\nAjoute le trajet en minutes. Une journée contient 1 440 minutes. Quel opérateur donne la partie située dans le dernier jour ?",
       "Utilise /60 et %60 puis %02d pour chaque champ de l’heure."
     ]
   },
   "itinerary-clock-gold": {
     "en": [
-      "Keep the complete minute total before taking its remainder.",
-      "Whole days equal total / 1440.",
+      "Keep the complete minute total before taking its remainder. Whole days equal total / 1440.",
+      "```c\nint days = total / (24 * 60);\n```\nCompute the quotient before reducing the clock time. Try leaving at 23:59 for just one minute.",
       "Print days after the existing arrival time."
     ],
     "fr": [
-      "Compte les passages à minuit, même si le trajet dure moins de 24 heures.",
-      "Conserve le total avant le calcul du reste modulo 1440.",
+      "Compte les passages à minuit, même si le trajet dure moins de 24 heures. Conserve le total avant le calcul du reste modulo 1440.",
+      "```c\nint days = total / (24 * 60);\n```\nCalcule le quotient avant de ramener l’heure dans la journée. Essaie un départ à 23 h 59 pour une seule minute.",
       "Le quotient par 1440 donne days. Teste 23 h 50 plus 25 minutes."
     ]
   }

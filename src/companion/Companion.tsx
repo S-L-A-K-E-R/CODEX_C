@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Bot, Send, ScanSearch, Lightbulb } from "lucide-react";
+import { HintText } from "../components/HintText.tsx";
 import { useLanguage } from "../i18n/Language.tsx";
 import type { Exercise } from "../data/curriculum.ts";
 import { inspect } from "./inspect.ts";
@@ -189,7 +190,7 @@ export default function Companion({
         {history.map((turn, i) => (
           <div key={i}>
             <b>{turn.question}</b>
-            <p>{turn.answer}</p>
+            <HintText text={turn.answer} />
             <small>
               {turn.ai
                 ? label("On-device AI", "IA locale")

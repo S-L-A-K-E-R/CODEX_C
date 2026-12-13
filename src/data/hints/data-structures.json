@@ -1,145 +1,145 @@
 {
   "stack-undo": {
     "en": [
-      "Treat the stack size as the index of the next free slot.",
-      "Store each value before increasing the size.",
+      "Treat the stack size as the index of the next free slot. Store each value before increasing the size.",
+      "```c\nstack[size] = x;\n++size;\n```\nAfter pushing 4 then 9, size is 2. Which occupied index should the first pop read?",
       "Decrease size before reading a pop. The last inserted value is printed first."
     ],
     "fr": [
-      "La taille de la pile indique la prochaine case libre.",
-      "Écris chaque valeur avant d’incrémenter la taille.",
+      "La taille de la pile indique la prochaine case libre. Écris chaque valeur avant d’incrémenter la taille.",
+      "```c\nstack[size] = x;\n++size;\n```\nAprès avoir empilé 4 puis 9, size vaut 2. Quel indice occupé doit lire le premier dépilement ?",
       "Décrémente la taille avant de lire en dépilant. La dernière valeur entrée sort en premier."
     ]
   },
   "queue-service": {
     "en": [
-      "The first ticket to arrive must leave first.",
-      "Keep a head index at zero while filling the queue.",
+      "The first ticket to arrive must leave first. Keep a head index at zero while filling the queue.",
+      "```c\nint ticket = queue[head];\n++head;\n```\nUse this while tickets remain. Trace head after serving the first of three tickets.",
       "Print the current head before advancing it. Stop when the head reaches the number of tickets."
     ],
     "fr": [
-      "Le premier ticket arrivé sort en premier.",
-      "Garde un indice de tête à zéro pendant le remplissage.",
+      "Le premier ticket arrivé sort en premier. Garde un indice de tête à zéro pendant le remplissage.",
+      "```c\nint ticket = queue[head];\n++head;\n```\nFais ceci tant qu’il reste des tickets. Note head après le service du premier des trois tickets.",
       "Affiche la tête avant de l’avancer. Arrête quand elle atteint le nombre de tickets."
     ]
   },
   "stack-commands": {
     "en": [
-      "Read the command word first. Only push consumes an integer.",
-      "Compare command strings with strcmp and track the number of occupied slots.",
+      "Read the command word first. Only push consumes an integer. Compare command strings with strcmp and track the number of occupied slots.",
+      "```c\nif (strcmp(cmd, \"push\") == 0) {\n    scanf(\"%d\", &value);\n    /* ... */\n}\n```\nInclude string.h. strcmp returns zero for equal words. What input must a pop consume after its command word?",
       "On an empty pop print EMPTY without decrementing. Otherwise decrement before reading the top."
     ],
     "fr": [
-      "Lis la commande d’abord. Seule push consomme un entier.",
-      "Compare les mots avec strcmp et garde le nombre de cases occupées.",
+      "Lis la commande d’abord. Seule push consomme un entier. Compare les mots avec strcmp et garde le nombre de cases occupées.",
+      "```c\nif (strcmp(cmd, \"push\") == 0) {\n    scanf(\"%d\", &value);\n    /* ... */\n}\n```\nInclus string.h. strcmp renvoie zéro pour deux mots identiques. Que reste-t-il à lire après la commande pop ?",
       "Sur une pile vide, affiche EMPTY sans décrémenter. Sinon, décrémente avant de lire le sommet."
     ]
   },
   "linked-chain": {
     "en": [
-      "Keep a pointer to the current head, initially NULL.",
-      "Link a checked new node to the old head before updating the head.",
+      "Keep a pointer to the current head, initially NULL. Link a checked new node to the old head before updating the head.",
+      "```c\nnode->next = head;\nhead = node;\n```\nLink only after checking the new allocation. Drawing both arrows first helps you preserve the old chain.",
       "Save the next pointer before freeing each node. Also clean up the existing chain on allocation failure."
     ],
     "fr": [
-      "Garde un pointeur de tête initialement NULL.",
-      "Après vérification, relie le nouveau nœud à l’ancienne tête avant de remplacer celle-ci.",
+      "Garde un pointeur de tête initialement NULL. Après vérification, relie le nouveau nœud à l’ancienne tête avant de remplacer celle-ci.",
+      "```c\nnode->next = head;\nhead = node;\n```\nChaîne après avoir vérifié l’allocation. Dessiner d’abord les deux flèches aide à conserver l’ancienne chaîne.",
       "Sauvegarde le suivant avant chaque libération. En cas d’échec d’allocation, libère aussi la chaîne existante."
     ]
   },
   "queue-window": {
     "en": [
-      "Keep a head index and a count.",
-      "The next free slot is (head + count) % 5.",
+      "Keep a head index and a count. The next free slot is (head + count) % 5.",
+      "```c\nint tail = (head + count) % 5;\n```\nUse tail only when space remains. Try head equal to 4 with two tickets waiting. Where is the next free slot?",
       "A rejected join must leave the queue untouched."
     ],
     "fr": [
-      "Garde un indice de tête et un nombre de tickets.",
-      "La prochaine case libre est (tête + nombre) % 5.",
+      "Garde un indice de tête et un nombre de tickets. La prochaine case libre est (tête + nombre) % 5.",
+      "```c\nint tail = (head + count) % 5;\n```\nUtilise tail seulement s’il reste de la place. Essaie head égal à 4 avec deux tickets en attente. Où se situe la prochaine case libre ?",
       "Un ajout refusé doit laisser la file intacte."
     ]
   },
   "unlink-matches": {
     "en": [
-      "Removing the head can change the head pointer itself.",
-      "Remember the next link before freeing a node.",
+      "Removing the head can change the head pointer itself. Remember the next link before freeing a node.",
+      "```c\nstruct Node *old = head;\nhead = head->next;\nfree(old);\n```\nFor a matching nonempty head, save the link before freeing. What if the new head also matches?",
       "Check your logic on a list made entirely of matches."
     ],
     "fr": [
-      "Supprimer la tête peut modifier le pointeur de tête lui-même.",
-      "Conserve le lien vers le suivant avant de libérer un maillon.",
+      "Supprimer la tête peut modifier le pointeur de tête lui-même. Conserve le lien vers le suivant avant de libérer un maillon.",
+      "```c\nstruct Node *old = head;\nhead = head->next;\nfree(old);\n```\nSi la tête existe et correspond, sauve le lien avant de libérer. Et si la nouvelle tête correspond aussi ?",
       "Teste une liste entièrement constituée de la valeur à retirer."
     ]
   },
   "command-stack": {
     "en": [
-      "Use a fixed int array and a size counter.",
-      "Push at array[size] then increase size.",
+      "Use a fixed int array and a size counter. Push at array[size] then increase size.",
+      "```c\nint stack[10];\nint size = 0;\nstack[size++] = value;\n```\nDeclare the stack once. The last line handles one push. Which index contains that value after the increment?",
       "Pop by decreasing size; top is array[size-1] if size > 0."
     ],
     "fr": [
-      "Sépare le nombre de commandes de la taille de la pile.",
-      "Pour +, écris à l’indice taille avant de l’augmenter. Pour −, réduis la taille.",
+      "Sépare le nombre de commandes de la taille de la pile. Pour +, écris à l’indice taille avant de l’augmenter. Pour −, réduis la taille.",
+      "```c\nint stack[10];\nint size = 0;\nstack[size++] = value;\n```\nDéclare la pile une seule fois. La dernière ligne empile une valeur. Quel indice la contient après l’incrémentation ?",
       "Le sommet est à taille−1 uniquement quand la pile contient une valeur."
     ]
   },
   "command-stack-gold": {
     "en": [
-      "Check full and empty conditions before mutating size.",
-      "Still read the number of a rejected push.",
+      "Check full and empty conditions before mutating size. Still read the number of a rejected push.",
+      "```c\nif (size == 10) ++rejected;\nelse stack[size++] = value;\n```\nRun this after consuming the push argument. For a pop, which boundary must you check before decrementing?",
       "Keep a counter for every rejected operation."
     ],
     "fr": [
-      "Teste la capacité de 10 et le cas vide avant de modifier la taille.",
-      "Même si un ajout échoue, lis son argument pour rester synchronisé.",
+      "Teste la capacité de 10 et le cas vide avant de modifier la taille. Même si un ajout échoue, lis son argument pour rester synchronisé.",
+      "```c\nif (size == 10) ++rejected;\nelse stack[size++] = value;\n```\nFais ce test après avoir lu l’argument de l’empilement. Pour dépiler, quelle borne vérifier avant de décrémenter ?",
       "Augmente rejected une fois par échec sans changer le sommet."
     ]
   },
   "circular-queue": {
     "en": [
-      "Track head, tail and current size.",
-      "After incrementing an index, take modulo 5.",
+      "Track head, tail and current size. After incrementing an index, take modulo 5.",
+      "```c\nqueue[tail] = x;\ntail = (tail + 1) % 5;\n```\nTrace a write at index 4. Which index receives the following enqueue, and which index moves on dequeue?",
       "Front is at array[head] when size > 0."
     ],
     "fr": [
-      "Conserve la tête, la prochaine case libre et le nombre de tickets.",
-      "Avance la queue après E et la tête après D.",
+      "Conserve la tête, la prochaine case libre et le nombre de tickets. Avance la queue après E et la tête après D.",
+      "```c\nqueue[tail] = x;\ntail = (tail + 1) % 5;\n```\nDéroule une écriture à l’indice 4. Où se fait la prochaine insertion et quel indice avance lors d’un retrait ?",
       "Utilise le reste modulo 5 après chaque avance. La tête désigne le plus ancien ticket restant."
     ]
   },
   "circular-queue-gold": {
     "en": [
-      "Reject D on an empty queue.",
-      "Reject E when size is already five, but still consume its integer.",
+      "Reject D on an empty queue. Reject E when size is already five, but still consume its integer.",
+      "```c\nif (count == 0) ++rejected;\nelse { /* ... */ }\n```\nThis guard belongs to a dequeue. A count distinguishes a full queue from an empty one even when head equals tail.",
       "Maintain wrapped head/tail indexes."
     ],
     "fr": [
-      "Le compteur distingue plein et vide même quand les indices coïncident.",
-      "Lis toujours la valeur de E mais refuse l’ajout si la taille vaut 5.",
+      "Le compteur distingue plein et vide même quand les indices coïncident. Lis toujours la valeur de E mais refuse l’ajout si la taille vaut 5.",
+      "```c\nif (count == 0) ++rejected;\nelse { /* ... */ }\n```\nCe contrôle précède un retrait. Un compteur distingue la file pleine de la file vide même si head et tail sont égaux.",
       "Pour D à vide, augmente les refus sans déplacer la tête."
     ]
   },
   "final-data-structures": {
     "en": [
-      "Use an array, front index, and count for the circular queue.",
-      "On A, write at (front+count)%32; on S, advance front.",
+      "Use an array, front index, and count for the circular queue. On A, write at (front+count)%32; on S, advance front.",
+      "```c\nserved[top++] = queue[front];\nfront = (front + 1) % 32;\n```\nOn a valid service, save the ticket before moving front. Which waiting counter still needs updating?",
       "Push every served ticket onto a stack; last is its top."
     ],
     "fr": [
-      "Sépare les tickets en attente dans une file et les tickets servis dans une pile.",
-      "Pour S, transfère le ticket de tête au sommet puis avance la tête modulo 32.",
+      "Sépare les tickets en attente dans une file et les tickets servis dans une pile. Pour S, transfère le ticket de tête au sommet puis avance la tête modulo 32.",
+      "```c\nserved[top++] = queue[front];\nfront = (front + 1) % 32;\n```\nLors d’un service valide, garde le ticket avant de déplacer front. Quel compteur d’attente reste à modifier ?",
       "Le dernier servi se lit au sommet de la pile. Si elle est vide, utilise zéro."
     ]
   },
   "final-data-structures-gold": {
     "en": [
-      "Undo works in LIFO order using the served stack.",
-      "Move front backwards modulo 32, then place the popped ticket there.",
+      "Undo works in LIFO order using the served stack. Move front backwards modulo 32, then place the popped ticket there.",
+      "```c\nfront = (front + 31) % 32;\nqueue[front] = served[--top];\n```\nUse only for a valid undo. Trace front equal to zero and restore the waiting count after putting the ticket back.",
       "Report the next ticket from the queue's front, if present."
     ],
     "fr": [
-      "U récupère le sommet de la pile des tickets servis.",
-      "Recule la tête avant de réinsérer le ticket. Ajoute 32 avant le modulo pour éviter un indice négatif.",
+      "U récupère le sommet de la pile des tickets servis. Recule la tête avant de réinsérer le ticket. Ajoute 32 avant le modulo pour éviter un indice négatif.",
+      "```c\nfront = (front + 31) % 32;\nqueue[front] = served[--top];\n```\nRéserve ce fragment à une annulation valide. Teste front égal à zéro et rétablis le nombre en attente après la réinsertion.",
       "Actualise les deux tailles puis lis next en tête et last au sommet, avec zéro en cas de vide."
     ]
   }

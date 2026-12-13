@@ -1,145 +1,145 @@
 {
   "seed-step": {
     "en": [
-      "Use the supplied state as the starting value. No call to rand is needed.",
-      "Multiply by 17 and add 43 before applying the remainder.",
+      "Use the supplied state as the starting value. No call to rand is needed. Multiply by 17 and add 43 before applying the remainder.",
+      "```c\nint raw = 17 * state + 43;\n```\nTry state equal to 9. The intermediate value exceeds 99. How do you keep just the final two digits?",
       "The remainder by 100 should leave a result from 0 to 99. A seed of 1 gives 60."
     ],
     "fr": [
-      "Pars de l’état fourni, sans appeler rand.",
-      "Multiplie par 17 et ajoute 43 avant de prendre le reste.",
+      "Pars de l’état fourni, sans appeler rand. Multiplie par 17 et ajoute 43 avant de prendre le reste.",
+      "```c\nint raw = 17 * state + 43;\n```\nEssaie state égal à 9. Le résultat intermédiaire dépasse 99. Comment ne garder que les deux derniers chiffres ?",
       "Le reste par 100 doit être entre 0 et 99. Une graine de 1 donne 60."
     ]
   },
   "rand-repeat": {
     "en": [
-      "Think of srand as moving to the start of a sequence.",
-      "Save the first draw, then reset with the exact same seed before drawing again.",
+      "Think of srand as moving to the start of a sequence. Save the first draw, then reset with the exact same seed before drawing again.",
+      "```c\nsrand(seed);\nint first = rand();\n```\nInclude stdlib.h. Reset to the same seed before taking the second draw. Compare the draws inside a single run.",
       "Compare the two first draws. Two consecutive calls with no reset test a different property."
     ],
     "fr": [
-      "srand te replace au début d’une séquence.",
-      "Garde le premier tirage puis réinitialise avec exactement la même graine avant le suivant.",
+      "srand te replace au début d’une séquence. Garde le premier tirage puis réinitialise avec exactement la même graine avant le suivant.",
+      "```c\nsrand(seed);\nint first = rand();\n```\nInclus stdlib.h. Réinitialise avec la même graine avant le second tirage. Compare les tirages dans une même exécution.",
       "Compare les deux premiers tirages. Deux appels successifs sans réinitialisation testent autre chose."
     ]
   },
   "seed-sequence": {
     "en": [
-      "Do not print the seed as the first state.",
-      "Feed each result back into the 17, 43, 100 rule before printing.",
+      "Do not print the seed as the first state. Feed each result back into the 17, 43, 100 rule before printing.",
+      "```c\nstate = (17 * state + 43) % 100;\n```\nUse the updated value as the next starting point. With seed 1 the second step must start from 60.",
       "Starting at 1 gives 60 then 63. Repeated 60 means you reused the original seed."
     ],
     "fr": [
-      "La graine ne fait pas partie des états à afficher.",
-      "Réinjecte chaque résultat dans la règle 17, 43, 100 avant l’affichage suivant.",
+      "La graine ne fait pas partie des états à afficher. Réinjecte chaque résultat dans la règle 17, 43, 100 avant l’affichage suivant.",
+      "```c\nstate = (17 * state + 43) % 100;\n```\nRéutilise la valeur obtenue au tour suivant. Avec la graine 1, le deuxième tour doit partir de 60.",
       "Depuis 1, tu obtiens 60 puis 63. Si 60 se répète, vérifie que l’état change."
     ]
   },
   "dice-range": {
     "en": [
-      "List the six possible remainders after dividing by 6.",
-      "They run from zero to five. Shift the whole range by one.",
+      "List the six possible remainders after dividing by 6. They run from zero to five. Shift the whole range by one.",
+      "```c\nint remainder = value % 6;\n```\nList the six remainders for 0 through 5. What constant maps the smallest remainder to face 1?",
       "Check inputs 5 and 6. The face should wrap from 6 back to 1."
     ],
     "fr": [
-      "Liste les six restes possibles d’une division par 6.",
-      "Ils vont de zéro à cinq. Décale toute la plage d’une unité.",
+      "Liste les six restes possibles d’une division par 6. Ils vont de zéro à cinq. Décale toute la plage d’une unité.",
+      "```c\nint remainder = value % 6;\n```\nListe les six restes de 0 à 5. Quelle constante permet de faire correspondre le plus petit reste à la face 1 ?",
       "Teste 5 et 6. La face doit passer de 6 à 1."
     ]
   },
   "replay-checkpoint": {
     "en": [
-      "Reinitialise the state from the supplied seed.",
-      "Update the state before comparing it with the checkpoint.",
+      "Reinitialise the state from the supplied seed. Update the state before comparing it with the checkpoint.",
+      "```c\nif (state == target) {\n    found = draw;\n    break;\n}\n```\nPut this check after the update. Number the first generated state according to the exercise.",
       "Stop at the first match, even if the sequence later repeats."
     ],
     "fr": [
-      "Initialise l’état avec la graine fournie.",
-      "Mets l’état à jour avant la comparaison.",
+      "Initialise l’état avec la graine fournie. Mets l’état à jour avant la comparaison.",
+      "```c\nif (state == target) {\n    found = draw;\n    break;\n}\n```\nPlace le test après la mise à jour. Numérote le premier état généré selon l’énoncé.",
       "Arrête-toi à la première correspondance, même si la suite se répète."
     ]
   },
   "dice-histogram": {
     "en": [
-      "Initialise all six counters to zero.",
-      "The remainder is already a zero-based array index.",
+      "Initialise all six counters to zero. The remainder is already a zero-based array index.",
+      "```c\nint counts[6] = {0};\n++counts[face - 1];\n```\nDeclare the array once. For face 6, the increment must land at index 5.",
       "Print six counters even when no draws were provided."
     ],
     "fr": [
-      "Initialise les six compteurs à zéro.",
-      "Le reste fournit déjà un indice de tableau à partir de zéro.",
+      "Initialise les six compteurs à zéro. Le reste fournit déjà un indice de tableau à partir de zéro.",
+      "```c\nint counts[6] = {0};\n++counts[face - 1];\n```\nDéclare le tableau une seule fois. Pour la face 6, l’incrément doit porter sur l’indice 5.",
       "Affiche les six compteurs même sans tirage."
     ]
   },
   "lcg-checkpoint": {
     "en": [
-      "Initialize state with the supplied seed.",
-      "Update state exactly N times.",
+      "Initialize state with the supplied seed. Update state exactly N times.",
+      "```c\nint next = state * 17 + 11;\n```\nReduce next modulo 97 before the next step. What should the final state be if no step runs?",
       "Modulo 97 keeps state inside [0,96]."
     ],
     "fr": [
-      "Pars de la graine et garde un seul état.",
-      "Effectue N fois la transformation avec 17, 11 et le reste par 97.",
+      "Pars de la graine et garde un seul état. Effectue N fois la transformation avec 17, 11 et le reste par 97.",
+      "```c\nint next = state * 17 + 11;\n```\nRéduis next modulo 97 avant le tour suivant. Quel état final obtiens-tu sans aucun tour ?",
       "Si N vaut zéro, affiche directement l’état initial."
     ]
   },
   "lcg-checkpoint-gold": {
     "en": [
-      "Preserve the original state update.",
-      "Inspect state modulo two after each update.",
+      "Preserve the original state update. Inspect state modulo two after each update.",
+      "```c\nif (state % 2 == 0) ++even;\nelse ++odd;\n```\nRun this once per new state. Check that even plus odd equals the number of updates.",
       "even + odd must equal N."
     ],
     "fr": [
-      "Ne classe pas la graine dans les états produits.",
-      "Teste la parité après chaque mise à jour modulo 97.",
+      "Ne classe pas la graine dans les états produits. Teste la parité après chaque mise à jour modulo 97.",
+      "```c\nif (state % 2 == 0) ++even;\nelse ++odd;\n```\nExécute ceci pour chaque nouvel état. Vérifie que even plus odd égale le nombre de mises à jour.",
       "À la fin, les deux compteurs doivent totaliser N."
     ]
   },
   "deterministic-dice": {
     "en": [
-      "Update state before computing each roll.",
-      "Roll values must be from one to six.",
+      "Update state before computing each roll. Roll values must be from one to six.",
+      "```c\nstate = (state * 5 + 1) % 97;\nint face = state % 6 + 1;\n```\nTrace the first roll. Which variable feeds the next draw, and which belongs in the sum?",
       "Accumulate rolls across N iterations."
     ],
     "fr": [
-      "Distingue l’état du générateur de la face du dé.",
-      "Actualise l’état avec 5 et 1 modulo 97 puis déduis une face entre 1 et 6.",
+      "Distingue l’état du générateur de la face du dé. Actualise l’état avec 5 et 1 modulo 97 puis déduis une face entre 1 et 6.",
+      "```c\nstate = (state * 5 + 1) % 97;\nint face = state % 6 + 1;\n```\nDéroule le premier lancer. Quelle variable sert au prochain tirage et laquelle entre dans la somme ?",
       "Ajoute la face au total mais réutilise l’état complet au tour suivant."
     ]
   },
   "deterministic-dice-gold": {
     "en": [
-      "Allocate six counters initialized to zero.",
-      "Increase faces[roll-1] for each roll.",
+      "Allocate six counters initialized to zero. Increase faces[roll-1] for each roll.",
+      "```c\nint count[7] = {0};\n++count[face];\n```\nKeep index 0 unused in this version. Adding the counts at indexes 1 through 6 should give N.",
       "The six frequencies must sum to N."
     ],
     "fr": [
-      "Prépare six compteurs initialement nuls.",
-      "La face 1 correspond à la case 0, la face 6 à la case 5.",
+      "Prépare six compteurs initialement nuls. La face 1 correspond à la case 0, la face 6 à la case 5.",
+      "```c\nint count[7] = {0};\n++count[face];\n```\nLaisse l’indice 0 inutilisé avec cette méthode. La somme des effectifs des indices 1 à 6 doit valoir N.",
       "La somme des six effectifs doit valoir N. Conserve aussi la somme des faces."
     ]
   },
   "final-randomness": {
     "en": [
-      "Start from the input seed.",
-      "Update state with %97 before each roll.",
+      "Start from the input seed. Update state with %97 before each roll.",
+      "```c\ntotal += face;\nif (face == 6) ++sixes;\n```\nUse one generated face for both statistics. A second generator update would skip a roll.",
       "Sum all faces and separately count rolls equal to six."
     ],
     "fr": [
-      "La graine est un état initial, pas le premier lancer.",
-      "À chaque tour, actualise l’état modulo 97 puis calcule la face avec le reste par 6 décalé de 1.",
+      "La graine est un état initial, pas le premier lancer. À chaque tour, actualise l’état modulo 97 puis calcule la face avec le reste par 6 décalé de 1.",
+      "```c\ntotal += face;\nif (face == 6) ++sixes;\n```\nUtilise la même face pour les deux statistiques. Une deuxième mise à jour ferait sauter un lancer.",
       "Ajoute chaque face et incrémente le compteur uniquement pour une face égale à 6."
     ]
   },
   "final-randomness-gold": {
     "en": [
-      "Save the first roll when i==0.",
-      "Compare each face with the previous one.",
+      "Save the first roll when i==0. Compare each face with the previous one.",
+      "```c\nrun = face == previous ? run + 1 : 1;\nprevious = face;\n```\nInitialize previous outside the valid range. Keep a separate copy of the first face and the longest run.",
       "Reset the run on a different face and keep the maximum."
     ],
     "fr": [
-      "Sauve la première face produite et distingue-la de la face précédente.",
-      "Si la face se répète, prolonge la série. Sinon, repars à 1.",
+      "Sauve la première face produite et distingue-la de la face précédente. Si la face se répète, prolonge la série. Sinon, repars à 1.",
+      "```c\nrun = face == previous ? run + 1 : 1;\nprevious = face;\n```\nInitialise previous hors des faces possibles. Conserve séparément la première face et la plus longue série.",
       "Mets à jour le maximum après chaque lancer et conserve les compteurs d’origine."
     ]
   }

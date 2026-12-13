@@ -126,6 +126,10 @@ test("every chapter has a unique three-step hint sequence per exercise and langu
         const hints = pack[task.id][language];
         assert.equal(hints.length,3,task.id);
         for (const hint of hints) assert.ok(hint.trim(),task.id);
+        const fragment = /^```c\n([\s\S]+?)\n```\n(.{24,})$/.exec(hints[1]);
+        assert.ok(fragment,task.id + " needs a C fragment and a guiding question");
+        assert.ok(!fragment[1].includes("main("),task.id);
+        assert.equal(fragment[1],pack[task.id].en[1].split("\n```")[0].slice(5),task.id);
         const key = hints.join("\n");
         assert.ok(!sequences.has(key),task.id);
         sequences.add(key);
