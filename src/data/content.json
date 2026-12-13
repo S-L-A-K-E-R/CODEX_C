@@ -413,9 +413,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Your boarding pass.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Sketch one row for each of the three messages.",
+        "End the title and passenger rows with \\n inside the quotes.",
+        "Check the space after each colon and the lowercase words learner and ready."
       ],
       "minutes": 7,
       "base": null,
@@ -450,9 +450,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    int number;\n    if (scanf(\"%d\", &number) != 1) return 1;\n    // TODO: A pass with your number.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Only the passenger line changes with the input.",
+        "Read an int with %d and its address before printing the pass.",
+        "Replace learner with %d and pass the number itself to printf."
       ],
       "minutes": 10,
       "base": "boarding-pass",
@@ -478,9 +478,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Make a tiny banner.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Copy the same border above and below the title.",
+        "Count eight = signs, then start a new line with \\n.",
+        "C and MODE need one space between them. Outer padding is optional."
       ],
       "minutes": 5,
       "base": null,
@@ -631,9 +631,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    double celsius;\n    if (scanf(\"%lf\", &celsius) != 1) return 1;\n    // TODO: Weather station.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "A thermometer can report fractions. Choose double.",
+        "Use %lf for reading and multiply by 1.8 before adding the offset.",
+        "At 0 Celsius expect 32.0 F. Use %.1f and a space before F."
       ],
       "minutes": 12,
       "base": null,
@@ -668,9 +668,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    int seconds;\n    if (scanf(\"%d\", &seconds) != 1) return 1;\n    // TODO: Clockwork II: long journeys.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "A day contains 24 groups of 3600 seconds.",
+        "Divide by 86400 for days. Feed only the remainder to Clockwork.",
+        "At 86400 seconds the hour field should return to zero."
       ],
       "minutes": 12,
       "base": "clockwork",
@@ -705,9 +705,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Split the café bill.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Each of the three prices may contain cents.",
+        "Group the sum in parentheses before dividing by 3.0.",
+        "Try prices 1, 1 and 2. Print the result with %.2f to get 1.33."
       ],
       "minutes": 12,
       "base": null,
@@ -826,9 +826,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    int load;\n    if (scanf(\"%d\", &load) != 1) return 1;\n    // TODO: Can the lift go?.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Test the load against just one limit.",
+        "The cabin may move at exactly 500, so include equality.",
+        "Compare 500 and 501. Only the second should produce WAIT."
       ],
       "minutes": 12,
       "base": null,
@@ -868,9 +868,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: The ticket machine.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Draw age bands with cuts at 6 and 18.",
+        "Handle ages below 6 first. In the next branch you already know the visitor is at least 6.",
+        "Check ages 5, 6, 17 and 18 for prices 0, 5, 5 and 10."
       ],
       "minutes": 12,
       "base": null,
@@ -910,9 +910,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Can the lift go? II.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Decide separately whether the load and headcount are safe.",
+        "Combine the two inclusive upper bounds with &&.",
+        "500 kg with six riders passes. Even 100 kg with seven riders must wait."
       ],
       "minutes": 12,
       "base": "lift-check",
@@ -952,9 +952,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: A leap in time.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Test centuries before ordinary multiples of four.",
+        "Handle multiples of 400 first, then the remaining multiples of 100.",
+        "Use remainder zero for divisibility. Contrast 1900, 2000 and 2024."
       ],
       "minutes": 12,
       "base": null,
@@ -1083,9 +1083,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Launch countdown.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Start your counter at the number entered.",
+        "Print before decrementing, while the counter is positive.",
+        "With 1, print just 1 and then Lift off! outside the loop."
       ],
       "minutes": 12,
       "base": null,
@@ -1120,9 +1120,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: A staircase of steps.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Keep a section number and a separate total.",
+        "Start the total at zero and add each section number once.",
+        "For three sections trace totals 1, 3, 6. Include section n."
       ],
       "minutes": 12,
       "base": null,
@@ -1162,9 +1162,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: A staircase II: even sections.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "The first contributing section is number 2.",
+        "Jump by two each time instead of testing every section.",
+        "A staircase of size 7 ends with the contribution 6. Size 1 contributes nothing."
       ],
       "minutes": 12,
       "base": "step-counter",
@@ -1199,9 +1199,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: How many digits?.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Removing the last decimal digit counts as one step.",
+        "Integer division by 10 turns 4021 into 402, then 40, then 4, then 0.",
+        "A do-while loop counts the first step even when the input is zero."
       ],
       "minutes": 12,
       "base": null,
@@ -1325,9 +1325,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Sensor readings.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "The first number is a length, not a reading.",
+        "Store N readings at indexes 0 through N−1, then start the total at zero.",
+        "Add the value at each index, including negatives. Opposite readings should cancel."
       ],
       "minutes": 12,
       "base": null,
@@ -1362,9 +1362,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Find the missing piece.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Read the target after storing the array.",
+        "Keep −1 until you find a matching index, starting at zero.",
+        "Stop on the first match. In 8 3 9 3 the first 3 has index 1."
       ],
       "minutes": 12,
       "base": null,
@@ -1399,9 +1399,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Sensor readings II: extremes.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Choose a real reading as the initial minimum and maximum.",
+        "Compare each remaining value with both running extremes.",
+        "Try only negative readings. A maximum of zero reveals a bad initial value."
       ],
       "minutes": 12,
       "base": "sensor-sum",
@@ -1436,9 +1436,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Rewind the readings.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Reverse the traversal without moving any values.",
+        "Use a signed index starting at N−1 and finish with index zero.",
+        "Print a separator only when another value follows, that is, while the index is positive."
       ],
       "minutes": 12,
       "base": null,
@@ -1547,9 +1547,9 @@
         "main.c": "#include <stdio.h>\n\nint transform(int x) {\n    // TODO: return the transformed value.\n    return 0;\n}\nint main(void) {\n    int x;\n    if (scanf(\"%d\", &x) != 1) return 1;\n    printf(\"%d\\n\", transform(x));\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Separate the calculation from reading and printing.",
+        "Give transform one integer parameter and an integer return type.",
+        "For input 4, the function returns 14. Print that return value once in main."
       ],
       "minutes": 12,
       "base": null,
@@ -1584,9 +1584,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: A reusable decision.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Which remainder identifies multiples of two?",
+        "In C a comparison already produces an integer 0 or 1.",
+        "Compare the remainder with zero. Returning the remainder directly inverts the answer for 3."
       ],
       "minutes": 12,
       "base": null,
@@ -1621,9 +1621,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: The function machine II.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Draw two transform boxes connected in series.",
+        "Store the first return value and use it as the second argument to be processed.",
+        "Trace 4 to 14 to 44. Print only the last value."
       ],
       "minutes": 12,
       "base": "linear-machine",
@@ -1658,9 +1658,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Common ground.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "The gcd stays unchanged when the pair becomes divisor and remainder.",
+        "Save the remainder before overwriting either operand.",
+        "Trace 48,18 to 18,12 to 12,6 to 6,0. Stop before taking a remainder by zero."
       ],
       "minutes": 12,
       "base": null,
@@ -1779,9 +1779,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Follow the address.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "The pointer and the integer are two different objects.",
+        "Store the integer’s address in the pointer, then dereference it.",
+        "Parenthesize the dereferenced value before incrementing. Moving the pointer would leave the integer unchanged."
       ],
       "minutes": 12,
       "base": null,
@@ -1816,9 +1816,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Trading places.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "swap needs access to both original integers.",
+        "Save the first pointed-to value before copying the second over it.",
+        "Write the saved value through the second pointer. In main pass addresses and print the variables."
       ],
       "minutes": 12,
       "base": null,
@@ -1853,9 +1853,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Trading places II: rotate three.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Trace the destinations of the three old values.",
+        "Save the old third value. Fill the third slot from the second before changing the second.",
+        "Copy the first into the second, then restore the saved third into the first. Trace 1 2 3."
       ],
       "minutes": 12,
       "base": "swap-values",
@@ -1890,9 +1890,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Find the smallest address.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Start with a pointer to the first reading as your best candidate.",
+        "Compare pointed-to values and move the best pointer only for a strictly smaller reading.",
+        "Subtract the start pointer from the best pointer. The difference counts elements and prints with %td."
       ],
       "minutes": 12,
       "base": null,
@@ -2011,9 +2011,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    char word[101];\n    if (scanf(\"%100s\", word) != 1) return 1;\n    // TODO: Measure a word.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "A C word ends with a byte that is not part of its length.",
+        "Start at index zero and advance until the byte equals '\\0'.",
+        "At the terminator the index is already the count. Test a one-letter word."
       ],
       "minutes": 12,
       "base": null,
@@ -2048,9 +2048,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Mirror, mirror.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Pair the first character with the last actual letter.",
+        "Move both indexes inward until they meet or cross.",
+        "One mismatch is enough for NO. Wait until all pairs match before printing YES."
       ],
       "minutes": 12,
       "base": null,
@@ -2085,9 +2085,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Measure a word II: vowels.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Count every letter for length but only selected letters for vowels.",
+        "Normalize ASCII case before testing membership.",
+        "This profile includes y. Try Yy and expect length 2 and vowel count 2."
       ],
       "minutes": 12,
       "base": "word-length",
@@ -2122,9 +2122,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Turn a word around.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Leave the terminator where it is.",
+        "Swap the letters at i and length−1−i using a temporary char.",
+        "Stop halfway. Visiting each pair twice would undo the reversal."
       ],
       "minutes": 12,
       "base": null,
@@ -2243,9 +2243,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Move a point.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Store x and y together but keep the two offsets separate.",
+        "Use the dot operator to update each member with its matching offset.",
+        "A negative dy decreases y. Trace (3,4) moved by (2,−1)."
       ],
       "minutes": 12,
       "base": null,
@@ -2280,9 +2280,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: A rectangle record.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Put width and height in a single Rect.",
+        "Area uses the product. Perimeter follows all four edges.",
+        "For width 5 and height 3, compare 5×3 with 5+3+5+3. Print area first."
       ],
       "minutes": 12,
       "base": null,
@@ -2317,9 +2317,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Move a point II: a route.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Read the starting point just once, before the route length.",
+        "Each pair is a displacement relative to the current point.",
+        "Keep updating both members. Print only after the final translation."
       ],
       "minutes": 12,
       "base": "point-move",
@@ -2354,9 +2354,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Find the top student.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Keep the name and score in the same record.",
+        "Choose the first record as leader, then replace it only on a strictly higher score.",
+        "If two scores tie, keep the earlier name. Copy the full record or remember its index."
       ],
       "minutes": 12,
       "base": null,
@@ -2470,9 +2470,9 @@
         "main.c": "#include <stdio.h>\n#include <stdlib.h>\n\n\nint main(void) {\n    \n    // TODO: Space on demand.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Read the count before deciding how many bytes to request.",
+        "Allocate n times the size of one element and check for NULL before writing.",
+        "Accumulate all n values and release the original pointer once after the last read."
       ],
       "minutes": 12,
       "base": null,
@@ -2507,9 +2507,9 @@
         "main.c": "#include <stdio.h>\n#include <stdlib.h>\n\n\nint main(void) {\n    \n    // TODO: An independent copy.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Two independent arrays require two allocations.",
+        "Copy elements individually. Assigning one pointer to the other would share storage.",
+        "Increase only the second array’s first value. Release both blocks and handle a failed second allocation."
       ],
       "minutes": 12,
       "base": null,
@@ -2544,9 +2544,9 @@
         "main.c": "#include <stdio.h>\n#include <stdlib.h>\n\n\nint main(void) {\n    \n    // TODO: Space on demand II: grow.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "The enlarged buffer needs room for n+1 integers.",
+        "Keep the result of realloc in a temporary pointer. On failure release the original.",
+        "On success use the returned pointer. The new value goes at index n and participates in the sum."
       ],
       "minutes": 12,
       "base": "dynamic-sum",
@@ -2581,9 +2581,9 @@
         "main.c": "#include <stdio.h>\n#include <stdlib.h>\n\n\nint main(void) {\n    \n    // TODO: A flexible average.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Each allocated element must hold a double.",
+        "After checking the allocation, read each element with %lf and its address.",
+        "Divide the floating sum by n, display with %.2f and free the buffer."
       ],
       "minutes": 12,
       "base": null,
@@ -2699,9 +2699,9 @@
         "maths.c": "#include \"maths.h\"\n\n// TODO: define the declared function(s).\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Distinguish the promise in maths.h from the calculation in maths.c.",
+        "Include the header in both C files so the signatures agree.",
+        "End the prototype with a semicolon. Only maths.c contains the body multiplying x by itself."
       ],
       "minutes": 12,
       "base": null,
@@ -2738,9 +2738,9 @@
         "maths.c": "#include \"maths.h\"\n\n// TODO: define the declared function(s).\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Keep the sign decision inside absolute.",
+        "Declare one int parameter in maths.h and include that header in both source files.",
+        "In maths.c negate only a negative input. Check −12 and zero from main."
       ],
       "minutes": 12,
       "base": null,
@@ -2777,9 +2777,9 @@
         "maths.c": "#include \"maths.h\"\n\n// TODO: define the declared function(s).\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Think of a fourth power as a square of a square.",
+        "Declare both functions in maths.h so fourth can reuse square.",
+        "Trace input 3 through 9 to 81. Multiplying the first result by two would give 18."
       ],
       "minutes": 12,
       "base": "split-square",
@@ -2816,9 +2816,9 @@
         "maths.c": "#include \"maths.h\"\n\n// TODO: define the declared function(s).\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "A sign function has three possible results.",
+        "Keep the prototype and definition consistent and test negatives and positives separately.",
+        "If both strict comparisons fail, the value is zero. Print the return value in main."
       ],
       "minutes": 12,
       "base": null,
@@ -2941,9 +2941,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: A predictable first step.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Use the supplied state as the starting value. No call to rand is needed.",
+        "Multiply by 17 and add 43 before applying the remainder.",
+        "The remainder by 100 should leave a result from 0 to 99. A seed of 1 gives 60."
       ],
       "minutes": 12,
       "base": null,
@@ -2978,9 +2978,9 @@
         "main.c": "#include <stdio.h>\n#include <stdlib.h>\n\n\nint main(void) {\n    \n    // TODO: Repeat the experiment.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Think of srand as moving to the start of a sequence.",
+        "Save the first draw, then reset with the exact same seed before drawing again.",
+        "Compare the two first draws. Two consecutive calls with no reset test a different property."
       ],
       "minutes": 12,
       "base": null,
@@ -3015,9 +3015,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: A predictable first step II.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Do not print the seed as the first state.",
+        "Feed each result back into the 17, 43, 100 rule before printing.",
+        "Starting at 1 gives 60 then 63. Repeated 60 means you reused the original seed."
       ],
       "minutes": 12,
       "base": "seed-step",
@@ -3057,9 +3057,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Keep the dice in range.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "List the six possible remainders after dividing by 6.",
+        "They run from zero to five. Shift the whole range by one.",
+        "Check inputs 5 and 6. The face should wrap from 6 back to 1."
       ],
       "minutes": 12,
       "base": null,
@@ -3178,9 +3178,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: A note to the future.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Use value.txt in two separate phases, writing then reading.",
+        "Check each fopen and close the writer before reopening in read mode.",
+        "Read into a different integer with fscanf and print that recovered value after a successful conversion."
       ],
       "minutes": 12,
       "base": null,
@@ -3215,9 +3215,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Count the file’s characters.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "A trailing newline would count as one extra byte in word.txt.",
+        "Close the writer and reopen the same file. Store each fgetc result in int.",
+        "Compare with EOF before incrementing. The C string terminator is not written by fputs."
       ],
       "minutes": 12,
       "base": null,
@@ -3252,9 +3252,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: A note II: a whole collection.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Open values.txt for writing once, before the loop.",
+        "Separate the n numbers with newlines and close before reopening.",
+        "Add a number only when fscanf reports one successful conversion. A failed final read must not duplicate it."
       ],
       "minutes": 12,
       "base": "file-roundtrip",
@@ -3289,9 +3289,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Add a second entry.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Plan three openings of journal.txt in order.",
+        "Use w for the first line and a for the second. Reusing w would erase the first word.",
+        "Close between phases. In read mode, fgets keeps a newline, so avoid adding another when displaying."
       ],
       "minutes": 12,
       "base": null,
@@ -3410,9 +3410,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Down to the base case.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Start with the smallest factorial you know directly.",
+        "Return 1 at zero before making any recursive call.",
+        "Each unfinished call multiplies by its own n as calls return. Trace 3 down to 0 and back."
       ],
       "minutes": 12,
       "base": null,
@@ -3447,9 +3447,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Peel away a digit.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Split 4021 into a final 1 and a remaining 402.",
+        "The remainder by 10 gives one digit. Recurse on the integer quotient.",
+        "Return zero for zero, then add each saved digit while unwinding."
       ],
       "minutes": 12,
       "base": null,
@@ -3484,9 +3484,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Down to the base case II.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Use one loop to select the factorials and recursion to compute each one.",
+        "Start at index zero because 0! contributes 1.",
+        "For n=3, verify 1+1+2+6. Add each returned factorial once."
       ],
       "minutes": 12,
       "base": "recursive-factorial",
@@ -3521,9 +3521,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: Find it faster.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Maintain an inclusive interval from 0 to N−1.",
+        "Compare the middle value with the target. Exclude the tested middle from the next interval.",
+        "If the lower bound passes the upper, return −1. Try a target between two adjacent values."
       ],
       "minutes": 12,
       "base": null,
@@ -3652,9 +3652,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: An undo stack.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Treat the stack size as the index of the next free slot.",
+        "Store each value before increasing the size.",
+        "Decrease size before reading a pop. The last inserted value is printed first."
       ],
       "minutes": 12,
       "base": null,
@@ -3689,9 +3689,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: First come, first served.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "The first ticket to arrive must leave first.",
+        "Keep a head index at zero while filling the queue.",
+        "Print the current head before advancing it. Stop when the head reaches the number of tickets."
       ],
       "minutes": 12,
       "base": null,
@@ -3726,9 +3726,9 @@
         "main.c": "#include <stdio.h>\n\n\nint main(void) {\n    \n    // TODO: An undo stack II: commands.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Read the command word first. Only push consumes an integer.",
+        "Compare command strings with strcmp and track the number of occupied slots.",
+        "On an empty pop print EMPTY without decrementing. Otherwise decrement before reading the top."
       ],
       "minutes": 12,
       "base": "stack-undo",
@@ -3763,9 +3763,9 @@
         "main.c": "#include <stdio.h>\n#include <stdlib.h>\n\n\nint main(void) {\n    \n    // TODO: Build a linked chain.\n    return 0;\n}\n"
       },
       "hints": [
-        "Write the steps in plain words before writing C.",
-        "Trace your variables with the example input, one statement at a time.",
-        "Check the boundary cases shown in the examples. Match the requested output exactly."
+        "Keep a pointer to the current head, initially NULL.",
+        "Link a checked new node to the old head before updating the head.",
+        "Save the next pointer before freeing each node. Also clean up the existing chain on allocation failure."
       ],
       "minutes": 20,
       "base": null,

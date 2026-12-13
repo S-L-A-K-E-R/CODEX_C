@@ -5,20 +5,20 @@
     "input": "Trois entiers : heure (0–23), minute (0–59), durée (0–3000).",
     "output": "arrival=HH:MM, sur deux chiffres pour heure et minute.",
     "hints": [
-      "Convert the departure time into total minutes.",
-      "Add the duration and take remainder modulo 1440.",
-      "Use /60, %60, and printf %02d to format HH:MM."
+      "Convertis l’heure de départ en minutes depuis minuit.",
+      "Ajoute le trajet puis ramène le résultat entre 0 et 1439 par le reste modulo 1440.",
+      "Utilise /60 et %60 puis %02d pour chaque champ de l’heure."
     ]
   },
   "itinerary-clock-gold": {
     "title": "L'itinéraire : jours écoulés",
-    "brief": "Conserve l'heure d'arrivée et indique aussi le nombre de jours complets écoulés depuis le départ.",
+    "brief": "Conserve l'heure d'arrivée et indique aussi le nombre de passages à minuit depuis le départ.",
     "input": "Les mêmes trois entiers.",
     "output": "arrival=HH:MM days=D, avec D égal au nombre de passages à minuit.",
     "hints": [
-      "Keep the complete minute total before taking its remainder.",
-      "Whole days equal total / 1440.",
-      "Print days after the existing arrival time."
+      "Compte les passages à minuit, même si le trajet dure moins de 24 heures.",
+      "Conserve le total avant le calcul du reste modulo 1440.",
+      "Le quotient par 1440 donne days. Teste 23 h 50 plus 25 minutes."
     ]
   },
   "collatz-trail": {
@@ -27,9 +27,9 @@
     "input": "Un entier N de 1 à 1000.",
     "output": "steps=S.",
     "hints": [
-      "Use a while loop that stops when value == 1.",
-      "Test parity with value % 2.",
-      "Increment steps after each transformation."
+      "Commence sans opération effectuée.",
+      "Choisis une seule branche selon le reste par 2, puis compte une étape.",
+      "Teste la fin avant la transformation pour que 1 donne zéro étape."
     ]
   },
   "collatz-trail-gold": {
@@ -38,9 +38,9 @@
     "input": "Le même entier N.",
     "output": "steps=S peak=P.",
     "hints": [
-      "Initialise peak to the starting number.",
-      "After each update, compare the new value against peak.",
-      "Print peak after the existing step count."
+      "Le nombre de départ est déjà un candidat au maximum.",
+      "Compare chaque nouveau terme au pic précédent après la transformation.",
+      "Avec 3, tu passes par 10 puis 5. Conserve 10 jusqu’à rencontrer plus grand."
     ]
   },
   "text-tile": {
@@ -49,9 +49,9 @@
     "input": "Deux entiers W et H entre 1 et 8.",
     "output": "Exactement H lignes de W caractères '#'.",
     "hints": [
-      "The outer loop controls the rows.",
-      "The inner loop prints W characters on each row.",
-      "Print a newline after each row."
+      "La hauteur fixe le nombre de lignes.",
+      "Pour chaque ligne, repars à zéro et imprime W dièses.",
+      "Le retour à la ligne vient après la boucle intérieure."
     ]
   },
   "text-tile-gold": {
@@ -60,9 +60,9 @@
     "input": "Les mêmes dimensions.",
     "output": "Exactement H lignes : '#' sur le bord, '.' à l'intérieur.",
     "hints": [
-      "Keep both loops and the newline.",
-      "A cell is on the border if row==0, col==0, row==H-1, or col==W-1.",
-      "Print '.' only when all four border conditions are false."
+      "Un bord dépend de la ligne ou de la colonne.",
+      "Avec des indices partant de zéro, les derniers sont H−1 et W−1.",
+      "Affiche un point uniquement si aucune des quatre limites n’est atteinte."
     ]
   },
   "adjacent-readings": {
@@ -71,9 +71,9 @@
     "input": "N (1–20), puis N entiers de -100 à 100.",
     "output": "pairs=P.",
     "hints": [
-      "Read N values into an array.",
-      "Compare each cell i with the previous one, starting at i=1.",
-      "Increment a counter when a[i] == a[i-1]."
+      "Compare deux voisins à la fois.",
+      "Pars de l’indice 1 pour que le voisin précédent existe.",
+      "Avance d’une seule case après une égalité. Trois valeurs identiques donnent deux paires."
     ]
   },
   "adjacent-readings-gold": {
@@ -82,9 +82,9 @@
     "input": "Les mêmes N mesures.",
     "output": "pairs=P streak=S.",
     "hints": [
-      "Use a current run length starting at 1.",
-      "On equality, increment the run; otherwise reset it to 1.",
-      "Keep the maximum run encountered."
+      "Une mesure seule forme déjà une série de longueur 1.",
+      "Prolonge la série si les voisins sont égaux, sinon repars à 1.",
+      "Compare la longueur au record après chaque paire, sans remettre le total des paires à zéro."
     ]
   },
   "case-swaps": {
@@ -93,9 +93,9 @@
     "input": "Un mot ASCII alphanumérique non vide de 1 à 30 caractères.",
     "output": "text=TRANSFORMED (lettres en majuscules).",
     "hints": [
-      "Use char text[31] and scanf(\"%30s\", text).",
-      "Walk through the string until '\\0'.",
-      "For 'a'..'z', subtract 'a' and add 'A'."
+      "Prévois une case de plus que les 30 caractères possibles.",
+      "Ne transforme que les caractères entre 'a' et 'z'.",
+      "Le décalage de 'a' à 'A' fonctionne pour chaque minuscule ASCII. Vérifie que 123 reste intact."
     ]
   },
   "case-swaps-gold": {
@@ -104,9 +104,9 @@
     "input": "Le même mot.",
     "output": "text=TRANSFORMED (casse inversée).",
     "hints": [
-      "Keep the lowercase conversion.",
-      "Also detect 'A'..'Z' and convert them to lowercase.",
-      "Use mutually exclusive if/else if cases so a converted letter is not converted again."
+      "Décide de la transformation à partir du caractère initial.",
+      "Utilise deux branches exclusives pour éviter de convertir deux fois la même lettre.",
+      "Inverse le décalage pour les majuscules et laisse les chiffres inchangés."
     ]
   }
 }

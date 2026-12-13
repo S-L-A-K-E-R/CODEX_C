@@ -97,3 +97,7 @@ Run `npm test`, `npm run test:curriculum`, `npm run test:runtime`, and `npm run 
 For the full classroom edition, grow each major chapter toward a balanced set of prediction, tracing, completion, repair, independent construction and transfer tasks. Prioritise conditionals and loops, where beginners commonly lose confidence. Aim for roughly 8–12 carefully reviewed tasks per major chapter before adding large advanced topic counts. This is a curriculum target, not an implemented count or a time estimate.
 
 Future material includes searching/sorting, linked lists, robust strings, ownership, queues/stacks, testing, debugging, file formats and larger modular projects. Native-only extensions should clearly tell students when to move into their desktop IDE.
+
+## Progressive hints
+
+Give every exercise, including gold and finales, three hints in both catalogues. Start with a useful observation about this task, suggest an operation or representation, then trace a tricky input or output detail. Check that the advice matches the actual comparator. The test suite rejects a missing translation or a duplicated sequence. There is no default hint fallback.

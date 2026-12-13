@@ -322,19 +322,34 @@
       "title": "Ta carte d’embarquement",
       "brief": "Un terminal doit imprimer une carte sur trois lignes. Affiche CODEX C, puis Passenger: learner et enfin Status: ready. Respecte la ponctuation.",
       "input": "Aucune entrée.",
-      "output": "Les trois lignes de l’exemple, dans le même ordre."
+      "output": "Les trois lignes de l’exemple, dans le même ordre.",
+      "hints": [
+        "Prévois une ligne par message, donc trois lignes.",
+        "Termine le titre et la ligne du passager par \\n dans les guillemets.",
+        "Vérifie l’espace après chaque deux-points et les minuscules de learner et ready."
+      ]
     },
     "personal-pass": {
       "title": "Une carte à ton numéro",
       "brief": "Lis le numéro du passager et reprends la carte d’embarquement. Remplace learner par le numéro lu sur la deuxième ligne.",
       "input": "Un entier de 1 à 9999.",
-      "output": "CODEX C, Passenger: N et Status: ready, chacun sur sa ligne."
+      "output": "CODEX C, Passenger: N et Status: ready, chacun sur sa ligne.",
+      "hints": [
+        "Seule la ligne du passager dépend de la saisie.",
+        "Lis un int avec %d et son adresse avant d’afficher le billet.",
+        "Remplace learner par %d et passe le nombre lui-même à printf."
+      ]
     },
     "tiny-banner": {
       "title": "Une bannière miniature",
       "brief": "Dessine la bannière de l’exemple avec du texte et des retours à la ligne. La première et la dernière ligne contiennent huit signes égal.",
       "input": "Aucune entrée.",
-      "output": "La bannière de trois lignes de l’exemple. Les espaces et tabulations en début ou en fin de ligne sont facultatifs."
+      "output": "La bannière de trois lignes de l’exemple. Les espaces et tabulations en début ou en fin de ligne sont facultatifs.",
+      "hints": [
+        "Reprends la même bordure en haut et en bas.",
+        "Compte huit signes = puis passe à la ligne avec \\n.",
+        "Garde une espace entre C et MODE. Les espaces aux bords sont facultatives."
+      ]
     },
     "clockwork": {
       "title": "À la seconde près",
@@ -351,331 +366,606 @@
       "title": "Station météo",
       "brief": "Un capteur donne la température en degrés Celsius. Convertis-la en degrés Fahrenheit avec F = 1,8 × C + 32.",
       "input": "Un réel de -100 à 100.",
-      "output": "La valeur avec un chiffre après le point, suivie d’une espace et de F."
+      "output": "La valeur avec un chiffre après le point, suivie d’une espace et de F.",
+      "hints": [
+        "Un thermomètre peut donner des décimales. Choisis double.",
+        "Lis avec %lf puis multiplie par 1.8 avant d’ajouter le décalage.",
+        "À 0 °C, attends 32.0 F. Utilise %.1f et une espace avant F."
+      ]
     },
     "clockwork-days": {
       "title": "À la seconde près II : les longs trajets",
       "brief": "Adapte le chronomètre pour les longs trajets. Extrais les jours entiers, puis les heures restantes (0 à 23), les minutes et les secondes.",
       "input": "Un entier de 0 à 10 000 000.",
-      "output": "D d H h M min S sec."
+      "output": "D d H h M min S sec.",
+      "hints": [
+        "Une journée contient 24 groupes de 3 600 secondes.",
+        "Divise par 86400 pour les jours. Applique la conversion précédente au reste uniquement.",
+        "À 86400 secondes, le champ des heures doit revenir à zéro."
+      ]
     },
     "cafe-bill": {
       "title": "Partager l’addition",
       "brief": "Trois amis commandent chacun un repas. Lis les trois prix, puis calcule le coût moyen par personne en conservant les décimales.",
       "input": "Trois prix réels compris entre 0 et 1000.",
-      "output": "La moyenne avec deux chiffres après le point."
+      "output": "La moyenne avec deux chiffres après le point.",
+      "hints": [
+        "Chacun des trois prix peut avoir des centimes.",
+        "Mets la somme entre parenthèses avant de diviser par 3.0.",
+        "Essaie 1, 1 et 2. Affiche le résultat avec %.2f pour obtenir 1.33."
+      ]
     },
     "lift-check": {
       "title": "L’ascenseur peut-il partir ?",
       "brief": "L’ascenseur peut transporter jusqu’à 500 kg inclus. Lis la charge et indique si le départ est autorisé.",
       "input": "Une charge entière de 0 à 1000 kg.",
-      "output": "GO jusqu’à 500 kg inclus, sinon WAIT."
+      "output": "GO jusqu’à 500 kg inclus, sinon WAIT.",
+      "hints": [
+        "Compare la charge à une seule limite.",
+        "À 500 exactement, le départ est autorisé. Inclus l’égalité.",
+        "Compare 500 et 501. Seul le second cas doit produire WAIT."
+      ]
     },
     "ticket-machine": {
       "title": "Le guichet du musée",
       "brief": "L’entrée au musée est gratuite avant 6 ans, coûte 5 euros de 6 à 17 ans inclus et 10 euros à partir de 18 ans.",
       "input": "Un âge entier de 0 à 120.",
-      "output": "Le prix entier, sans symbole monétaire."
+      "output": "Le prix entier, sans symbole monétaire.",
+      "hints": [
+        "Découpe les âges autour de 6 et de 18 ans.",
+        "Traite les moins de 6 ans en premier. Dans la suite, le visiteur a déjà au moins 6 ans.",
+        "Vérifie que 5, 6, 17 et 18 ans donnent 0, 5, 5 et 10."
+      ]
     },
     "lift-check-sensors": {
       "title": "Deux capteurs pour l’ascenseur",
       "brief": "Le départ exige maintenant deux conditions : une charge maximale de 500 kg et un maximum de six personnes.",
       "input": "Deux entiers : la charge (0 à 1000), puis le nombre de personnes (0 à 20).",
-      "output": "GO si les deux limites sont respectées, sinon WAIT."
+      "output": "GO si les deux limites sont respectées, sinon WAIT.",
+      "hints": [
+        "Vérifie séparément le poids et le nombre de personnes.",
+        "Relie les deux plafonds inclusifs avec &&.",
+        "500 kg et six personnes passent. Même à 100 kg, sept personnes attendent."
+      ]
     },
     "calendar-check": {
       "title": "Une année particulière",
       "brief": "Détermine si l’année est bissextile. Les multiples de 400 le sont. Parmi les autres années, les multiples de 4 le sont, sauf les multiples de 100.",
       "input": "Une année de 1 à 9999.",
-      "output": "LEAP pour une année bissextile, sinon COMMON."
+      "output": "LEAP pour une année bissextile, sinon COMMON.",
+      "hints": [
+        "Traite les siècles avant les multiples ordinaires de quatre.",
+        "Teste les multiples de 400 puis les autres multiples de 100.",
+        "Un reste nul indique la divisibilité. Compare 1900, 2000 et 2024."
+      ]
     },
     "countdown": {
       "title": "Compte à rebours",
       "brief": "Lis un entier positif. Compte à rebours jusqu’à 1, en affichant un nombre par ligne, puis affiche Lift off!",
       "input": "Un entier de 1 à 20.",
-      "output": "Les nombres décroissants, puis Lift off! sur la dernière ligne."
+      "output": "Les nombres décroissants, puis Lift off! sur la dernière ligne.",
+      "hints": [
+        "Pars du nombre saisi.",
+        "Affiche avant de décrémenter tant que le compteur est positif.",
+        "Avec 1, affiche seulement 1 puis Lift off! en dehors de la boucle."
+      ]
     },
     "step-counter": {
       "title": "Un escalier par sections",
       "brief": "La section 1 a une marche, la section 2 en a deux et ainsi de suite. Calcule le nombre total de marches des n sections avec une boucle.",
       "input": "Un entier n de 0 à 1000.",
-      "output": "Le nombre total de marches."
+      "output": "Le nombre total de marches.",
+      "hints": [
+        "Sépare le numéro de section du total.",
+        "Pars de zéro et ajoute chaque numéro de section une seule fois.",
+        "Pour trois sections, suis les totaux 1, 3 et 6. Inclus la section n."
+      ]
     },
     "step-counter-even": {
       "title": "L’escalier II : sections paires",
       "brief": "Reprends l’escalier en comptant uniquement les sections paires. Additionne 2 + 4 + … jusqu’à n à l’aide d’une boucle.",
       "input": "Un entier n de 0 à 1000.",
-      "output": "La somme des numéros de section pairs."
+      "output": "La somme des numéros de section pairs.",
+      "hints": [
+        "La première section utile porte le numéro 2.",
+        "Avance de deux en deux au lieu de tester chaque section.",
+        "Pour 7, le dernier ajout vaut 6. Pour 1, la somme reste nulle."
+      ]
     },
     "digit-counter": {
       "title": "Combien de chiffres ?",
       "brief": "Compte les chiffres d’un entier positif ou nul en le divisant successivement par 10. Zéro s’écrit avec un chiffre.",
       "input": "Un entier de 0 à 1 000 000 000.",
-      "output": "Le nombre de chiffres."
+      "output": "Le nombre de chiffres.",
+      "hints": [
+        "Retirer le dernier chiffre décimal compte pour une étape.",
+        "La division entière par 10 transforme 4021 en 402, puis 40, puis 4, puis 0.",
+        "Une boucle do-while compte la première étape même si la saisie vaut zéro."
+      ]
     },
     "sensor-sum": {
       "title": "Relevés de capteurs",
       "brief": "Range les relevés dans un tableau, puis calcule leur somme. Certains relevés peuvent être négatifs.",
       "input": "n (1 à 100), puis n entiers entre -1000 et 1000.",
-      "output": "La somme."
+      "output": "La somme.",
+      "hints": [
+        "Le premier nombre est une taille, pas une mesure.",
+        "Range les N mesures aux indices 0 à N−1 puis pars d’un total nul.",
+        "Ajoute la valeur à chaque indice, même négative. Deux mesures opposées s’annulent."
+      ]
     },
     "lost-value": {
       "title": "À la recherche d’une valeur",
       "brief": "Cherche une cible dans un tableau. Affiche l’indice de sa première occurrence ou -1 si elle est absente.",
       "input": "n (1 à 100), n entiers entre -1000 et 1000, puis la cible.",
-      "output": "L’indice à partir de 0, ou -1."
+      "output": "L’indice à partir de 0, ou -1.",
+      "hints": [
+        "Lis la cible après avoir rempli le tableau.",
+        "Garde −1 tant que la recherche depuis l’indice zéro ne trouve rien.",
+        "Arrête-toi à la première égalité. Dans 8 3 9 3, le premier 3 a l’indice 1."
+      ]
     },
     "sensor-range": {
       "title": "Relevés de capteurs II : les extrêmes",
       "brief": "Reprends les relevés et détermine le minimum et le maximum en un seul parcours.",
       "input": "n (1 à 100), puis n entiers entre -1000 et 1000.",
-      "output": "Le minimum et le maximum séparés par une espace."
+      "output": "Le minimum et le maximum séparés par une espace.",
+      "hints": [
+        "Choisis une mesure réelle comme minimum et maximum initiaux.",
+        "Compare chaque autre valeur aux deux extrêmes courants.",
+        "Essaie des mesures toutes négatives. Un maximum nul révèle une mauvaise initialisation."
+      ]
     },
     "reverse-readings": {
       "title": "Rebobiner les relevés",
       "brief": "Lis un tableau, puis affiche ses valeurs dans l’ordre inverse. Sépare-les par une seule espace, sans espace finale.",
       "input": "n (1 à 100), puis n entiers.",
-      "output": "Le tableau en ordre inverse."
+      "output": "Le tableau en ordre inverse.",
+      "hints": [
+        "Inverse le parcours sans déplacer les valeurs.",
+        "Utilise un indice signé de N−1 à zéro inclus.",
+        "Ajoute un séparateur seulement si une autre valeur suit, donc si l’indice est positif."
+      ]
     },
     "linear-machine": {
       "title": "La machine à fonctions",
       "brief": "Écris int transform(int x), qui renvoie 3*x + 2. Dans main, lis x, appelle la fonction et affiche son résultat.",
       "input": "Un entier de -1000 à 1000.",
-      "output": "L’entier transformé."
+      "output": "L’entier transformé.",
+      "hints": [
+        "Sépare le calcul des entrées et sorties.",
+        "Donne à transform un paramètre entier et un retour entier.",
+        "Pour 4, la fonction renvoie 14. Affiche ce retour une fois dans main."
+      ]
     },
     "even-predicate": {
       "title": "Une décision réutilisable",
       "brief": "Écris int is_even(int n). Elle renvoie 1 si n est pair et 0 sinon. Appelle-la depuis main.",
       "input": "Un entier de -1000 à 1000.",
-      "output": "1 pour un entier pair, 0 pour un entier impair."
+      "output": "1 pour un entier pair, 0 pour un entier impair.",
+      "hints": [
+        "Quel reste caractérise les multiples de deux ?",
+        "En C, une comparaison produit déjà un entier 0 ou 1.",
+        "Compare le reste à zéro. Renvoyer le reste directement inverse le résultat pour 3."
+      ]
     },
     "linear-pipeline": {
       "title": "La machine à fonctions II",
       "brief": "Applique deux fois transform(x) = 3*x + 2. Le résultat du premier appel devient l’argument du second.",
       "input": "Un entier de -1000 à 1000.",
-      "output": "La valeur de transform(transform(x))."
+      "output": "La valeur de transform(transform(x)).",
+      "hints": [
+        "Dessine deux boîtes transform en série.",
+        "Mémorise le premier retour et donne-le en entrée au deuxième appel.",
+        "Suis 4, puis 14, puis 44. Affiche uniquement le dernier résultat."
+      ]
     },
     "greatest-common": {
       "title": "Un diviseur en commun",
       "brief": "Écris une fonction gcd qui calcule le PGCD avec l’algorithme d’Euclide. Remplace (a,b) par (b,a%b) jusqu’à ce que b soit nul.",
       "input": "Deux entiers de 1 à 1 000 000.",
-      "output": "Leur plus grand commun diviseur."
+      "output": "Leur plus grand commun diviseur.",
+      "hints": [
+        "Le PGCD reste le même si le couple devient diviseur et reste.",
+        "Garde le reste avant de modifier les deux opérandes.",
+        "Suis (48,18), (18,12), (12,6), (6,0). Arrête avant un modulo par zéro."
+      ]
     },
     "pointer-boost": {
       "title": "Suivre l’adresse",
       "brief": "Lis un entier et fais pointer un int * vers lui. Ajoute 1 à cet entier en passant par le pointeur, puis affiche la nouvelle valeur.",
       "input": "Un entier de -1000 à 1000.",
-      "output": "La valeur mise à jour."
+      "output": "La valeur mise à jour.",
+      "hints": [
+        "Distingue le pointeur de l’entier.",
+        "Conserve l’adresse de l’entier dans le pointeur puis déréférence-le.",
+        "Entoure la valeur déréférencée de parenthèses avant l’incrément. Avancer le pointeur laisserait l’entier inchangé."
+      ]
     },
     "swap-values": {
       "title": "Échange de places",
       "brief": "Implémente void swap(int *a, int *b) avec un entier temporaire. Passe les adresses de deux variables et affiche leurs nouvelles valeurs.",
       "input": "Deux entiers de -1000 à 1000.",
-      "output": "Les valeurs échangées, séparées par une espace."
+      "output": "Les valeurs échangées, séparées par une espace.",
+      "hints": [
+        "swap doit accéder aux deux entiers d’origine.",
+        "Sauve la première valeur pointée avant de la remplacer par la seconde.",
+        "Écris la sauvegarde via le second pointeur. Dans main, passe les adresses et affiche les variables."
+      ]
     },
     "rotate-values": {
       "title": "Échange de places II : à trois",
       "brief": "Écris rotate(int *a, int *b, int *c). Place l’ancien c dans a, l’ancien a dans b et l’ancien b dans c.",
       "input": "Trois entiers de -1000 à 1000.",
-      "output": "Les trois valeurs après rotation, séparées par des espaces."
+      "output": "Les trois valeurs après rotation, séparées par des espaces.",
+      "hints": [
+        "Trace la destination des trois anciennes valeurs.",
+        "Sauve la troisième. Remplis la troisième case avec la deuxième avant de modifier celle-ci.",
+        "Copie la première dans la deuxième puis la sauvegarde dans la première. Vérifie sur 1 2 3."
+      ]
     },
     "pointer-distance": {
       "title": "L’adresse du premier minimum",
       "brief": "Lis un tableau et trouve un pointeur vers la première occurrence de son minimum. Soustrais l’adresse du premier élément pour obtenir l’indice.",
       "input": "n (1 à 100), puis n entiers de -1000 à 1000.",
-      "output": "L’indice du premier minimum."
+      "output": "L’indice du premier minimum.",
+      "hints": [
+        "Pars d’un pointeur candidat sur la première mesure.",
+        "Compare les valeurs pointées et déplace le candidat uniquement si la suivante est strictement plus petite.",
+        "Soustrais le début du tableau au pointeur retenu. L’écart compte des éléments et s’affiche avec %td."
+      ]
     },
     "word-length": {
       "title": "Mesurer un mot",
       "brief": "Calcule la longueur d’un mot sans strlen. Compte les caractères jusqu’au caractère nul.",
       "input": "Un mot ASCII de 1 à 100 caractères, sans espaces.",
-      "output": "La longueur du mot."
+      "output": "La longueur du mot.",
+      "hints": [
+        "Un mot en C se termine par un octet exclu de sa longueur.",
+        "Pars de l’indice zéro et avance jusqu’à l’octet '\\0'.",
+        "À la fin, l’indice du terminateur est déjà la longueur. Teste un mot d’une lettre."
+      ]
     },
     "mirror-word": {
       "title": "Miroir, miroir",
       "brief": "Compare les caractères des deux extrémités d’un mot en minuscules pour savoir s’il se lit pareil dans les deux sens.",
       "input": "Un mot de 1 à 100 lettres minuscules ASCII.",
-      "output": "YES pour un palindrome, sinon NO."
+      "output": "YES pour un palindrome, sinon NO.",
+      "hints": [
+        "Associe la première lettre à la dernière lettre réelle.",
+        "Rapproche les deux indices jusqu’à leur rencontre ou leur croisement.",
+        "Une seule différence suffit pour NO. Attends la fin des comparaisons pour afficher YES."
+      ]
     },
     "word-profile": {
       "title": "Mesurer un mot II : les voyelles",
       "brief": "Compte les caractères du mot, puis ses voyelles (a, e, i, o, u, y). Les majuscules et les minuscules comptent de la même façon.",
       "input": "Un mot ASCII de 1 à 100 caractères.",
-      "output": "La longueur et le nombre de voyelles, séparés par une espace."
+      "output": "La longueur et le nombre de voyelles, séparés par une espace.",
+      "hints": [
+        "Chaque lettre augmente la longueur, seules certaines augmentent le nombre de voyelles.",
+        "Ramène les lettres à la même casse avant le test.",
+        "Ici, y compte. Pour Yy, attends une longueur de 2 et deux voyelles."
+      ]
     },
     "reverse-word": {
       "title": "Retourner un mot",
       "brief": "Inverse un mot sur place en échangeant successivement les caractères de ses deux extrémités.",
       "input": "Un mot ASCII de 1 à 100 caractères.",
-      "output": "Le mot inversé."
+      "output": "Le mot inversé.",
+      "hints": [
+        "Laisse le terminateur à sa place.",
+        "Échange les lettres en i et longueur−1−i avec un char temporaire.",
+        "Arrête à mi-chemin. Un deuxième échange de chaque paire annulerait le premier."
+      ]
     },
     "point-move": {
       "title": "Déplacer un point",
       "brief": "Représente un point par ses champs x et y. Lis sa position et une translation (dx,dy), déplace le point puis affiche sa position.",
       "input": "Quatre entiers x y dx dy de -1000 à 1000.",
-      "output": "Les nouvelles coordonnées x et y."
+      "output": "Les nouvelles coordonnées x et y.",
+      "hints": [
+        "Regroupe x et y et garde les deux déplacements à part.",
+        "Modifie chaque membre avec le point et le déplacement de son axe.",
+        "Un dy négatif réduit y. Déplace (3,4) de (2,−1)."
+      ]
     },
     "rectangle-record": {
       "title": "La fiche d’un rectangle",
       "brief": "Définis une structure Rect contenant une largeur et une hauteur entières. Calcule son aire et son périmètre.",
       "input": "Une largeur et une hauteur entières de 1 à 1000.",
-      "output": "L’aire et le périmètre séparés par une espace."
+      "output": "L’aire et le périmètre séparés par une espace.",
+      "hints": [
+        "Regroupe largeur et hauteur dans un Rect.",
+        "L’aire utilise le produit. Le périmètre suit les quatre côtés.",
+        "Pour 5 et 3, compare 5×3 à 5+3+5+3. Affiche l’aire en premier."
+      ]
     },
     "point-route": {
       "title": "Déplacer un point II : l’itinéraire",
       "brief": "Fais suivre un itinéraire à ton point. Lis la position initiale, puis n translations, et applique-les dans l’ordre.",
       "input": "x y, puis n (0 à 100), puis n couples dx dy. Chaque coordonnée et déplacement est compris entre -1000 et 1000.",
-      "output": "Les coordonnées finales x et y."
+      "output": "Les coordonnées finales x et y.",
+      "hints": [
+        "Lis le point de départ une fois avant la longueur du parcours.",
+        "Chaque paire est un déplacement relatif au point courant.",
+        "Actualise les deux membres à chaque étape et affiche uniquement la position finale."
+      ]
     },
     "top-student": {
       "title": "En tête de classe",
       "brief": "Stocke le nom et la note de chaque élève dans une structure. Affiche l’élève qui a la meilleure note. En cas d’égalité, garde le premier.",
       "input": "n (1 à 30), puis n couples : un nom de 1 à 31 lettres ASCII et une note de 0 à 20.",
-      "output": "Le nom et la note de l’élève retenu."
+      "output": "Le nom et la note de l’élève retenu.",
+      "hints": [
+        "Garde le nom et la note dans la même fiche.",
+        "Prends la première fiche comme référence et remplace-la uniquement pour une note supérieure.",
+        "À égalité, garde le premier nom. Copie toute la fiche ou mémorise son indice."
+      ]
     },
     "dynamic-sum": {
       "title": "De la place à la demande",
       "brief": "Alloue un tableau de la taille demandée, lis les valeurs, calcule leur somme et libère la mémoire. Traite les échecs d’allocation.",
       "input": "n (1 à 1000), puis n entiers de -1000 à 1000.",
-      "output": "La somme."
+      "output": "La somme.",
+      "hints": [
+        "Lis le nombre de valeurs avant de calculer la taille en octets.",
+        "Alloue n fois la taille d’un élément et vérifie NULL avant d’écrire.",
+        "Additionne les n valeurs puis libère une fois le pointeur d’origine après la dernière lecture."
+      ]
     },
     "dynamic-copy": {
       "title": "Une copie indépendante",
       "brief": "Alloue deux tableaux. Lis n valeurs dans le premier et copie-les dans le second. Incrémente uniquement le premier élément de la copie. Affiche les deux premiers éléments et libère les tableaux.",
       "input": "n (1 à 1000), puis n entiers de -1000 à 1000.",
-      "output": "Le premier élément de l’original, puis celui de la copie."
+      "output": "Le premier élément de l’original, puis celui de la copie.",
+      "hints": [
+        "Deux tableaux indépendants demandent deux allocations.",
+        "Copie les éléments un à un. Une affectation entre pointeurs partagerait le bloc.",
+        "Incrémente uniquement la première case de la copie. Libère les deux blocs et traite l’échec de la seconde allocation."
+      ]
     },
     "dynamic-append": {
       "title": "De la place à la demande II : agrandir",
       "brief": "Agrandis le tableau d’un élément avec realloc. Ajoute la dernière valeur et affiche la nouvelle somme. Utilise un pointeur temporaire, puis libère la mémoire.",
       "input": "n (1 à 1000), n entiers de -1000 à 1000, puis un entier supplémentaire dans le même intervalle.",
-      "output": "La somme après l’ajout."
+      "output": "La somme après l’ajout.",
+      "hints": [
+        "Le bloc agrandi doit contenir n+1 entiers.",
+        "Garde le retour de realloc dans un pointeur temporaire. En cas d’échec, libère le bloc initial.",
+        "En cas de succès, utilise le pointeur renvoyé. Ajoute la nouvelle valeur en n et inclus-la dans la somme."
+      ]
     },
     "dynamic-average": {
       "title": "Une moyenne à la demande",
       "brief": "Alloue un tableau de n double, lis les relevés, affiche leur moyenne avec deux décimales, puis libère la mémoire.",
       "input": "n (1 à 1000), puis n réels entre -1000 et 1000.",
-      "output": "La moyenne avec deux chiffres après le point."
+      "output": "La moyenne avec deux chiffres après le point.",
+      "hints": [
+        "Chaque élément alloué doit contenir un double.",
+        "Après vérification de l’allocation, lis chaque élément avec %lf et son adresse.",
+        "Divise la somme réelle par n, affiche avec %.2f puis libère le tableau."
+      ]
     },
     "split-square": {
       "title": "Ton premier module",
       "brief": "Place square(x) dans maths.c et sa déclaration dans maths.h. Dans main.c, lis x et affiche son carré.",
       "input": "Un entier de -20 à 20.",
-      "output": "Le résultat de la fonction."
+      "output": "Le résultat de la fonction.",
+      "hints": [
+        "Sépare la déclaration de maths.h du calcul de maths.c.",
+        "Inclus l’en-tête dans les deux fichiers C pour vérifier les signatures.",
+        "Termine le prototype par un point-virgule. Seul maths.c contient le corps qui multiplie x par lui-même."
+      ]
     },
     "split-absolute": {
       "title": "Un outil pour la valeur absolue",
       "brief": "Implémente absolute(x) dans maths.c et son prototype dans maths.h. Garde les entrées et les sorties dans main.c.",
       "input": "Un entier de -20 à 20.",
-      "output": "Le résultat de la fonction."
+      "output": "Le résultat de la fonction.",
+      "hints": [
+        "Garde la décision sur le signe dans absolute.",
+        "Déclare un paramètre int dans maths.h et inclus cet en-tête dans les deux sources.",
+        "Dans maths.c, change le signe uniquement pour une entrée négative. Teste −12 et zéro depuis main."
+      ]
     },
     "split-fourth": {
       "title": "Ton premier module II",
       "brief": "Ajoute fourth(x) au module. Appelle square deux fois pour calculer la puissance quatrième et déclare les deux fonctions dans l’en-tête.",
       "input": "Un entier de -20 à 20.",
-      "output": "Le résultat de la fonction."
+      "output": "Le résultat de la fonction.",
+      "hints": [
+        "Une puissance quatre est le carré d’un carré.",
+        "Déclare les deux fonctions dans maths.h pour que fourth réutilise square.",
+        "Suis 3, puis 9, puis 81. Doubler le premier résultat donnerait 18."
+      ]
     },
     "split-sign": {
       "title": "Le module de signe",
       "brief": "Crée un module qui renvoie -1 pour un entier négatif, 0 pour zéro et 1 pour un entier positif.",
       "input": "Un entier de -20 à 20.",
-      "output": "Le résultat de la fonction."
+      "output": "Le résultat de la fonction.",
+      "hints": [
+        "Une fonction signe possède trois résultats possibles.",
+        "Aligne prototype et définition puis teste séparément les négatifs et les positifs.",
+        "Si les deux comparaisons strictes échouent, la valeur est nulle. Affiche le retour dans main."
+      ]
     },
     "seed-step": {
       "title": "Un premier tirage prévisible",
       "brief": "Calcule une étape du générateur pédagogique avec next = (17*state + 43) % 100. Observe comment l’état change après le calcul.",
       "input": "Un état entier de 0 à 99.",
-      "output": "L’état suivant."
+      "output": "L’état suivant.",
+      "hints": [
+        "Pars de l’état fourni, sans appeler rand.",
+        "Multiplie par 17 et ajoute 43 avant de prendre le reste.",
+        "Le reste par 100 doit être entre 0 et 99. Une graine de 1 donne 60."
+      ]
     },
     "rand-repeat": {
       "title": "Rejouer l’expérience",
       "brief": "Lis une graine, appelle srand(seed) et mémorise le premier rand(). Réinitialise avec la même graine et compare le nouveau tirage au premier.",
       "input": "Une graine entière de 0 à 10 000.",
-      "output": "SAME si les tirages coïncident, sinon DIFFERENT."
+      "output": "SAME si les tirages coïncident, sinon DIFFERENT.",
+      "hints": [
+        "srand te replace au début d’une séquence.",
+        "Garde le premier tirage puis réinitialise avec exactement la même graine avant le suivant.",
+        "Compare les deux premiers tirages. Deux appels successifs sans réinitialisation testent autre chose."
+      ]
     },
     "seed-sequence": {
       "title": "Un premier tirage prévisible II",
       "brief": "Produis n états du générateur. À chaque étape, mets l’état à jour, puis affiche-le.",
       "input": "L’état initial (0 à 99) puis n (1 à 20).",
-      "output": "Un état produit par ligne."
+      "output": "Un état produit par ligne.",
+      "hints": [
+        "La graine ne fait pas partie des états à afficher.",
+        "Réinjecte chaque résultat dans la règle 17, 43, 100 avant l’affichage suivant.",
+        "Depuis 1, tu obtiens 60 puis 63. Si 60 se répète, vérifie que l’état change."
+      ]
     },
     "dice-range": {
       "title": "Un dé à six faces",
       "brief": "Transforme un entier positif ou nul en face de dé avec un reste de division. Cet exercice porte sur le calcul d’intervalle.",
       "input": "Un entier de 0 à 1 000 000.",
-      "output": "Une valeur de 1 à 6."
+      "output": "Une valeur de 1 à 6.",
+      "hints": [
+        "Liste les six restes possibles d’une division par 6.",
+        "Ils vont de zéro à cinq. Décale toute la plage d’une unité.",
+        "Teste 5 et 6. La face doit passer de 6 à 1."
+      ]
     },
     "file-roundtrip": {
       "title": "Une note pour plus tard",
       "brief": "Lis un entier, écris-le dans value.txt, ferme le fichier, puis rouvre-le en lecture et affiche la valeur relue. Vérifie les deux appels à fopen.",
       "input": "Un entier de -1000 à 1000.",
-      "output": "La valeur relue dans value.txt."
+      "output": "La valeur relue dans value.txt.",
+      "hints": [
+        "Utilise value.txt en deux phases, écriture puis lecture.",
+        "Vérifie chaque fopen et ferme le fichier avant de le rouvrir en lecture.",
+        "Relis dans un autre entier avec fscanf et affiche la valeur récupérée après une conversion réussie."
+      ]
     },
     "file-count": {
       "title": "Compter les caractères d’un fichier",
       "brief": "Lis un mot, écris-le dans word.txt sans retour à la ligne, puis rouvre le fichier et compte ses octets avec fgetc jusqu’à EOF.",
       "input": "Un mot ASCII de 1 à 100 caractères.",
-      "output": "Le nombre de caractères."
+      "output": "Le nombre de caractères.",
+      "hints": [
+        "Un saut de ligne final ajouterait un octet à word.txt.",
+        "Ferme puis rouvre le même fichier. Garde chaque retour de fgetc dans un int.",
+        "Compare à EOF avant d’incrémenter. fputs n’écrit pas le terminateur de chaîne."
+      ]
     },
     "file-roundtrip-many": {
       "title": "Une note II : toute une collection",
       "brief": "Écris n entiers dans values.txt, un par ligne. Ferme le fichier et rouvre-le pour calculer la somme à partir des valeurs relues.",
       "input": "n (1 à 100), puis n entiers de -1000 à 1000.",
-      "output": "La somme des valeurs relues."
+      "output": "La somme des valeurs relues.",
+      "hints": [
+        "Ouvre values.txt une fois en écriture avant la boucle.",
+        "Sépare les n nombres par des retours à la ligne et ferme avant la réouverture.",
+        "Ajoute un nombre seulement si fscanf réussit une conversion. La dernière lecture échouée ne doit rien doubler."
+      ]
     },
     "file-append": {
       "title": "Ajouter une ligne au journal",
       "brief": "Ouvre journal.txt en écriture et inscris le premier mot suivi d’un retour à la ligne. Ferme le fichier, rouvre-le en ajout et inscris le deuxième mot de la même manière. Relis et affiche les deux lignes.",
       "input": "Deux mots ASCII de 1 à 100 caractères chacun.",
-      "output": "Les deux mots, chacun sur sa ligne."
+      "output": "Les deux mots, chacun sur sa ligne.",
+      "hints": [
+        "Prévois trois ouvertures de journal.txt dans l’ordre.",
+        "Utilise w pour la première ligne et a pour la seconde. Réutiliser w effacerait le premier mot.",
+        "Ferme entre les phases. En lecture, fgets garde le retour à la ligne. Évite de le doubler à l’affichage."
+      ]
     },
     "recursive-factorial": {
       "title": "Jusqu’au cas de base",
       "brief": "Écris une fonction factorielle récursive. Pose factorial(0) = 1. Pour n positif, multiplie n par factorial(n-1).",
       "input": "Un entier n de 0 à 12.",
-      "output": "La valeur entière de n!."
+      "output": "La valeur entière de n!.",
+      "hints": [
+        "Pars de la plus petite factorielle connue directement.",
+        "Renvoie 1 pour zéro avant tout appel récursif.",
+        "À la remontée, chaque appel multiplie par son propre n. Suis 3 jusqu’à 0 puis remonte."
+      ]
     },
     "recursive-digits": {
       "title": "Retirer un chiffre",
       "brief": "Additionne les chiffres décimaux d’un entier par récursivité. Arrête les appels lorsque l’entier vaut zéro.",
       "input": "Un entier de 0 à 1 000 000 000.",
-      "output": "La somme de ses chiffres."
+      "output": "La somme de ses chiffres.",
+      "hints": [
+        "Décompose 4021 en un dernier chiffre 1 et un reste à traiter 402.",
+        "Le modulo 10 isole un chiffre. Rappelle la fonction sur le quotient entier.",
+        "Renvoie zéro pour zéro puis ajoute chaque chiffre à la remontée."
+      ]
     },
     "factorial-series": {
       "title": "Jusqu’au cas de base II",
       "brief": "Réutilise la factorielle récursive pour calculer 0! + 1! + … + n!. Écris une boucle pour la somme et garde la récursivité dans factorial.",
       "input": "Un entier n de 0 à 10.",
-      "output": "La somme des factorielles."
+      "output": "La somme des factorielles.",
+      "hints": [
+        "Une boucle choisit les factorielles, la récursion calcule chacune.",
+        "Commence à l’indice zéro car 0! apporte 1.",
+        "Pour n=3, vérifie 1+1+2+6. Ajoute une seule fois chaque factorielle renvoyée."
+      ]
     },
     "binary-search": {
       "title": "Retrouver plus vite",
       "brief": "Cherche une cible par dichotomie dans un tableau strictement croissant. Compare la valeur centrale et élimine la moitié restante qui ne peut pas contenir la cible.",
       "input": "n (1 à 100), n entiers strictement croissants de -1000 à 1000, puis une cible.",
-      "output": "L’indice de la cible à partir de 0, ou -1."
+      "output": "L’indice de la cible à partir de 0, ou -1.",
+      "hints": [
+        "Garde un intervalle inclusif de 0 à N−1.",
+        "Compare la valeur centrale à la cible. Exclus la position testée du prochain intervalle.",
+        "Si la borne basse dépasse la borne haute, renvoie −1. Essaie une cible entre deux voisins."
+      ]
     },
     "stack-undo": {
       "title": "Une pile pour annuler",
       "brief": "Implémente une pile avec un tableau. Empile les n valeurs lues, puis dépile-les et affiche chacune sur sa propre ligne.",
       "input": "n (0 à 100), puis n entiers.",
-      "output": "Les valeurs de la dernière empilée à la première. Aucune sortie si n vaut zéro."
+      "output": "Les valeurs de la dernière empilée à la première. Aucune sortie si n vaut zéro.",
+      "hints": [
+        "La taille de la pile indique la prochaine case libre.",
+        "Écris chaque valeur avant d’incrémenter la taille.",
+        "Décrémente la taille avant de lire en dépilant. La dernière valeur entrée sort en premier."
+      ]
     },
     "queue-service": {
       "title": "Premier arrivé, premier servi",
       "brief": "Modélise une file avec un tableau. Enfile les n tickets, puis défile-les et affiche-les dans l’ordre d’arrivée. Garde un indice de tête.",
       "input": "n (0 à 100), puis n numéros de ticket.",
-      "output": "Un ticket par ligne dans l’ordre d’arrivée."
+      "output": "Un ticket par ligne dans l’ordre d’arrivée.",
+      "hints": [
+        "Le premier ticket arrivé sort en premier.",
+        "Garde un indice de tête à zéro pendant le remplissage.",
+        "Affiche la tête avant de l’avancer. Arrête quand elle atteint le nombre de tickets."
+      ]
     },
     "stack-commands": {
       "title": "Une pile pour annuler II : les commandes",
       "brief": "Traite les commandes d’une pile. push X ajoute X. pop retire et affiche la valeur la plus récente, ou affiche EMPTY si la pile est vide. Il y a au plus 100 ajouts.",
       "input": "q (1 à 100), puis q commandes push X ou pop. X est entier.",
-      "output": "Une ligne pour chaque commande pop."
+      "output": "Une ligne pour chaque commande pop.",
+      "hints": [
+        "Lis la commande d’abord. Seule push consomme un entier.",
+        "Compare les mots avec strcmp et garde le nombre de cases occupées.",
+        "Sur une pile vide, affiche EMPTY sans décrémenter. Sinon, décrémente avant de lire le sommet."
+      ]
     },
     "linked-chain": {
       "title": "Construire une liste chaînée",
       "brief": "Alloue un maillon pour chaque entier et insère-le en tête. Parcours la liste pour afficher une valeur par ligne, puis libère tous les maillons. En cas d’échec d’allocation, libère aussi les maillons déjà créés.",
       "input": "n (0 à 100), puis n entiers.",
-      "output": "La liste de la tête à la fin, dans l’ordre inverse de la saisie."
+      "output": "La liste de la tête à la fin, dans l’ordre inverse de la saisie.",
+      "hints": [
+        "Garde un pointeur de tête initialement NULL.",
+        "Après vérification, relie le nouveau nœud à l’ancienne tête avant de remplacer celle-ci.",
+        "Sauvegarde le suivant avant chaque libération. En cas d’échec d’allocation, libère aussi la chaîne existante."
+      ]
     },
     "hello-guests": {
       "title": "Deux invités à saluer",
@@ -1008,11 +1298,6 @@
       ]
     }
   },
-  "defaultHints": [
-    "Décris les étapes avec tes propres mots avant d’écrire le code C.",
-    "Suis les variables avec les données de l’exemple, une instruction à la fois.",
-    "Vérifie les cas limites des exemples. Compare ta sortie au résultat demandé, caractère par caractère."
-  ],
   "projects": {
     "clock-tower": {
       "title": "La tour de l’horloge",
