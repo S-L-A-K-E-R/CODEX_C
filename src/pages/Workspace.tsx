@@ -47,7 +47,7 @@ import { lazy, Suspense } from "react";
 import { markComplete, recordComparison, now } from "../state/progress.ts";
 import { TerminalPrompt } from "../components/TerminalPrompt.tsx";
 import type { Prompt } from "../runtime/client.ts";
-import { runProgram, stopProgram } from "../runtime/client.ts";
+import { leaveWorkspace, runProgram, stopProgram } from "../runtime/client.ts";
 import {
   matchesOutput,
   type DownloadProgress,
@@ -132,7 +132,7 @@ export function Workspace({ id }: { id: string }) {
     document.addEventListener("visibilitychange", hidden);
     return () => {
       alive.current = false;
-      stopProgram();
+      leaveWorkspace();
       flush();
       window.removeEventListener("pagehide", flush);
       document.removeEventListener("visibilitychange", hidden);

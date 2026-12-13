@@ -38,7 +38,7 @@ npm run runtime:fetch
 npm run dev
 ```
 
-`runtime:fetch` downloads three pinned assets (about 53 MB total) and checks their SHA-256 hashes. They are ignored by Git and included in the static build. They are served from your site; student code is never sent to a remote compiler.
+`runtime:fetch` downloads three pinned assets (about 53 MB total) and checks their SHA-256 hashes. The build also prepares gzip modules so a student’s first run loads about 19 MB. Both versions are ignored by Git and included in the static build. They are served from your site; student code is never sent to a remote compiler.
 
 ```sh
 npm test

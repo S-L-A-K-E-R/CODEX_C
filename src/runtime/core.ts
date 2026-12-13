@@ -14,7 +14,7 @@ import type {
   RunResponse,
 } from "./types.ts";
 import { limitVirtualFiles } from "./limits.ts";
-import { COMPILER_ASSET_BYTES, COMPILER_TOTAL_BYTES } from "./assets.ts";
+import { COMPILER_ASSET_BYTES, transfers } from "./assets.ts";
 
 export const OUTPUT_LIMIT = 64 * 1024;
 const timestamps = {
@@ -97,41 +97,42 @@ export class CEngine {
     if (!this.assets) {
       progress("Checking cached C compiler");
       const names = Object.keys(COMPILER_ASSET_BYTES);
+      const totals = new Map(
+        Object.entries(COMPILER_ASSET_BYTES).map(([name, size]) => [
+          name,
+          transfers[name]?.size ?? size,
+        ]),
+      );
       const received = new Map<string, number>();
       let lastReport = 0;
-      const report = (name: string, loaded: number) => {
-        received.set(
-          name,
-          Math.min(
-            loaded,
-            COMPILER_ASSET_BYTES[name as keyof typeof COMPILER_ASSET_BYTES],
-          ),
-        );
-        // The fixed total is known even when servers omit Content-Length.
-        // Count actual streamed bytes, not elapsed time or estimated progress.
+      const report = (
+        name: string,
+        loaded: number,
+        size = totals.get(name)!,
+      ) => {
+        totals.set(name, size);
+        received.set(name, Math.min(loaded, size));
         const now = performance.now();
-        if (
-          now - lastReport < 100 &&
-          loaded <
-            COMPILER_ASSET_BYTES[name as keyof typeof COMPILER_ASSET_BYTES]
-        )
-          return;
+        if (now - lastReport < 100 && loaded < size) return;
         lastReport = now;
         onDownload({
           loadedBytes: [...received.values()].reduce((a, b) => a + b, 0),
-          totalBytes: COMPILER_TOTAL_BYTES,
+          totalBytes: [...totals.values()].reduce((a, b) => a + b, 0),
         });
       };
       this.assets = Promise.all(
-        names.map((name) => this.load(name, (loaded) => report(name, loaded))),
+        names.map((name) =>
+          this.load(name, (loaded, total) => report(name, loaded, total)),
+        ),
       )
         .then(async ([c, l, f]) => {
           progress("Preparing C compiler");
-          return {
-            clang: await WebAssembly.compile(c as Uint8Array<ArrayBuffer>),
-            linker: await WebAssembly.compile(l as Uint8Array<ArrayBuffer>),
-            fs: unpackSysroot(f),
-          };
+          const [clang, linker, fs] = await Promise.all([
+            WebAssembly.compile(c as Uint8Array<ArrayBuffer>),
+            WebAssembly.compile(l as Uint8Array<ArrayBuffer>),
+            unpackSysroot(f),
+          ]);
+          return { clang, linker, fs };
         })
         .catch((error) => {
           this.assets = undefined;
@@ -274,7 +275,10 @@ export class CEngine {
     append("stdout", decoders[0].decode());
     append("stderr", decoders[1].decode());
     if (result.exitCode === 134 && !stderr)
-      append("stderr", "The program trapped (for example, an invalid memory access or exhausted stack).\n");
+      append(
+        "stderr",
+        "The program trapped (for example, an invalid memory access or exhausted stack).\n",
+      );
     terminal?.write?.(transcript);
     return { ...result, stdout, stderr, durationMs };
   }

@@ -37,7 +37,7 @@ test("compiler download tracks real streamed bytes and reuses persistent cache",
       }));
     };
     const progress = (loaded: number, total: number) => {
-      assert.equal(total, content.length);
+      assert.equal(total, store.has(url) ? 0 : content.length);
       reported.push(loaded);
     };
     const first = await loadCachedCompilerAsset(url, content.length, progress, () => { started++; });
@@ -49,7 +49,7 @@ test("compiler download tracks real streamed bytes and reuses persistent cache",
     reported.length = 0;
     const again = await loadCachedCompilerAsset(url, content.length, progress, () => { started++; });
     assert.deepEqual(again, content);
-    assert.deepEqual(reported, [6]);
+    assert.deepEqual(reported, [0]);
     assert.equal(fetches, 1, "cached assets must not be re-downloaded");
     assert.equal(started, 1, "cache hits must not show a download bar");
 

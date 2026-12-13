@@ -385,7 +385,7 @@ export function Settings() {
         <h2>{t("About this classroom edition")}</h2>
         <p>
           {t(
-            "CODEX C 0.1 uses a real C17 compiler in your browser. The first run downloads about 53 MB of compiler assets. Programs have a 3-second execution limit per case, bounded output, and a virtual filesystem.",
+            "CODEX C 0.1 uses a real C17 compiler in your browser. The first run downloads about 19 MB of compiler assets. Programs have a 3-second execution limit per case, bounded output, and a virtual filesystem.",
           )}
         </p>
         <p>
