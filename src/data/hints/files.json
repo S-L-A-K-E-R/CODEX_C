@@ -1,0 +1,146 @@
+{
+  "file-roundtrip": {
+    "en": [
+      "Use value.txt in two separate phases, writing then reading.",
+      "Check each fopen and close the writer before reopening in read mode.",
+      "Read into a different integer with fscanf and print that recovered value after a successful conversion."
+    ],
+    "fr": [
+      "Utilise value.txt en deux phases, écriture puis lecture.",
+      "Vérifie chaque fopen et ferme le fichier avant de le rouvrir en lecture.",
+      "Relis dans un autre entier avec fscanf et affiche la valeur récupérée après une conversion réussie."
+    ]
+  },
+  "file-count": {
+    "en": [
+      "A trailing newline would count as one extra byte in word.txt.",
+      "Close the writer and reopen the same file. Store each fgetc result in int.",
+      "Compare with EOF before incrementing. The C string terminator is not written by fputs."
+    ],
+    "fr": [
+      "Un saut de ligne final ajouterait un octet à word.txt.",
+      "Ferme puis rouvre le même fichier. Garde chaque retour de fgetc dans un int.",
+      "Compare à EOF avant d’incrémenter. fputs n’écrit pas le terminateur de chaîne."
+    ]
+  },
+  "file-roundtrip-many": {
+    "en": [
+      "Open values.txt for writing once, before the loop.",
+      "Separate the n numbers with newlines and close before reopening.",
+      "Add a number only when fscanf reports one successful conversion. A failed final read must not duplicate it."
+    ],
+    "fr": [
+      "Ouvre values.txt une fois en écriture avant la boucle.",
+      "Sépare les n nombres par des retours à la ligne et ferme avant la réouverture.",
+      "Ajoute un nombre seulement si fscanf réussit une conversion. La dernière lecture échouée ne doit rien doubler."
+    ]
+  },
+  "file-append": {
+    "en": [
+      "Plan three openings of journal.txt in order.",
+      "Use w for the first line and a for the second. Reusing w would erase the first word.",
+      "Close between phases. In read mode, fgets keeps a newline, so avoid adding another when displaying."
+    ],
+    "fr": [
+      "Prévois trois ouvertures de journal.txt dans l’ordre.",
+      "Utilise w pour la première ligne et a pour la seconde. Réutiliser w effacerait le premier mot.",
+      "Ferme entre les phases. En lecture, fgets garde le retour à la ligne. Évite de le doubler à l’affichage."
+    ]
+  },
+  "file-word-count": {
+    "en": [
+      "Use fgets so leading and repeated spaces survive.",
+      "Read one byte at a time from the reopened file.",
+      "Count a word when a letter follows a space or starts the file."
+    ],
+    "fr": [
+      "Utilise fgets pour conserver tous les espaces.",
+      "Relis le fichier octet par octet après l’avoir rouvert.",
+      "Compte un mot quand une lettre débute le fichier ou suit une espace."
+    ]
+  },
+  "journal-tail": {
+    "en": [
+      "Use write mode once and append mode for the remaining entries.",
+      "The first selected zero-based index is the larger of 0 and n-k.",
+      "Read the reopened file from the beginning, skipping earlier entries."
+    ],
+    "fr": [
+      "Utilise le mode écriture pour la première entrée puis le mode ajout.",
+      "Le premier indice retenu est le plus grand entre 0 et n-k.",
+      "Relis le fichier depuis le début en sautant les entrées précédentes."
+    ]
+  },
+  "file-first-last": {
+    "en": [
+      "Open with mode w, check fopen, and save one number per line.",
+      "Close and reopen in mode r.",
+      "Read back to EOF, remembering first and last."
+    ],
+    "fr": [
+      "Sauvegarde les mesures puis rouvre readings.txt en lecture.",
+      "La première conversion réussie initialise les deux extrêmes de position.",
+      "Actualise uniquement la dernière valeur ensuite. Une seule mesure doit apparaître deux fois."
+    ]
+  },
+  "file-first-last-gold": {
+    "en": [
+      "Write and close the initial file first.",
+      "Use a new fopen with append mode to preserve existing lines.",
+      "Count all values during the final read."
+    ],
+    "fr": [
+      "Ouvre readings.txt en mode a pour préserver le premier lot.",
+      "Ferme le second lot avant de relire depuis le début.",
+      "Compte les lectures réussies sur les deux lots et actualise la dernière valeur à chaque fois."
+    ]
+  },
+  "file-positive-count": {
+    "en": [
+      "Write one integer per line to values.txt.",
+      "Close and reopen for reading.",
+      "Count positive values while fscanf succeeds."
+    ],
+    "fr": [
+      "Ferme values.txt après l’écriture des N nombres.",
+      "Rouvre le fichier en lecture et contrôle le retour de fscanf.",
+      "Incrémente uniquement pour une valeur strictement positive. Zéro est exclu."
+    ]
+  },
+  "file-positive-count-gold": {
+    "en": [
+      "Reopen values.txt after writing it.",
+      "Write positive entries to a separate file, then close both.",
+      "Read filtered.txt back to compute its sum."
+    ],
+    "fr": [
+      "Ouvre values.txt en lecture et filtered.txt en écriture.",
+      "Seuls les nombres strictement positifs passent dans le second fichier.",
+      "Après fermeture, relis filtered.txt pour la somme. Un fichier vide donne zéro."
+    ]
+  },
+  "final-files": {
+    "en": [
+      "Open numbers.txt with fopen(...,\"w\") and write N lines.",
+      "Close the write handle before opening for reading.",
+      "Use fscanf on the file, not on stdin, to build the report."
+    ],
+    "fr": [
+      "Écris un entier par ligne dans numbers.txt avant le calcul.",
+      "Après réouverture, additionne chaque valeur relue, y compris les négatives.",
+      "Seul le compteur de positifs dépend du signe. Teste un lot entièrement négatif."
+    ]
+  },
+  "final-files-gold": {
+    "en": [
+      "Create positives.txt while reading numbers.txt.",
+      "Only copy values > 0; close both files.",
+      "Reopen positives.txt and sum its values with fscanf."
+    ],
+    "fr": [
+      "Pendant la lecture de numbers.txt, garde le total initial et filtre en parallèle.",
+      "Écris dans positives.txt uniquement les valeurs qui augmentent le compteur.",
+      "Ferme puis rouvre ce fichier pour calculer positive_sum indépendamment du total."
+    ]
+  }
+}

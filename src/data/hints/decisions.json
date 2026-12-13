@@ -1,0 +1,146 @@
+{
+  "lift-check": {
+    "en": [
+      "Test the load against just one limit.",
+      "The cabin may move at exactly 500, so include equality.",
+      "Compare 500 and 501. Only the second should produce WAIT."
+    ],
+    "fr": [
+      "Compare la charge à une seule limite.",
+      "À 500 exactement, le départ est autorisé. Inclus l’égalité.",
+      "Compare 500 et 501. Seul le second cas doit produire WAIT."
+    ]
+  },
+  "ticket-machine": {
+    "en": [
+      "Draw age bands with cuts at 6 and 18.",
+      "Handle ages below 6 first. In the next branch you already know the visitor is at least 6.",
+      "Check ages 5, 6, 17 and 18 for prices 0, 5, 5 and 10."
+    ],
+    "fr": [
+      "Découpe les âges autour de 6 et de 18 ans.",
+      "Traite les moins de 6 ans en premier. Dans la suite, le visiteur a déjà au moins 6 ans.",
+      "Vérifie que 5, 6, 17 et 18 ans donnent 0, 5, 5 et 10."
+    ]
+  },
+  "lift-check-sensors": {
+    "en": [
+      "Decide separately whether the load and headcount are safe.",
+      "Combine the two inclusive upper bounds with &&.",
+      "500 kg with six riders passes. Even 100 kg with seven riders must wait."
+    ],
+    "fr": [
+      "Vérifie séparément le poids et le nombre de personnes.",
+      "Relie les deux plafonds inclusifs avec &&.",
+      "500 kg et six personnes passent. Même à 100 kg, sept personnes attendent."
+    ]
+  },
+  "calendar-check": {
+    "en": [
+      "Test centuries before ordinary multiples of four.",
+      "Handle multiples of 400 first, then the remaining multiples of 100.",
+      "Use remainder zero for divisibility. Contrast 1900, 2000 and 2024."
+    ],
+    "fr": [
+      "Traite les siècles avant les multiples ordinaires de quatre.",
+      "Teste les multiples de 400 puis les autres multiples de 100.",
+      "Un reste nul indique la divisibilité. Compare 1900, 2000 et 2024."
+    ]
+  },
+  "ticket-pair": {
+    "en": [
+      "Determine each visitor’s fare separately.",
+      "Both fares must be greater than zero for the discount.",
+      "Test ages 5, 6, 17 and 18."
+    ],
+    "fr": [
+      "Détermine le tarif de chaque visiteur séparément.",
+      "Les deux tarifs doivent être strictement positifs pour la réduction.",
+      "Teste les âges 5, 6, 17 et 18."
+    ]
+  },
+  "february-date": {
+    "en": [
+      "First decide whether the year is leap.",
+      "Use that result to choose the last day.",
+      "Check the lower bound even when the year is leap."
+    ],
+    "fr": [
+      "Commence par déterminer si l’année est bissextile.",
+      "Utilise ce résultat pour obtenir le dernier jour.",
+      "Vérifie la borne inférieure même si l’année est bissextile."
+    ]
+  },
+  "parking-fee": {
+    "en": [
+      "Check the 30- and 120-minute boundaries.",
+      "For extra time, count started hours.",
+      "For positive x, (x+59)/60 rounds up."
+    ],
+    "fr": [
+      "Découpe le tarif aux minutes 30 et 120.",
+      "Après 120, seules les minutes supplémentaires se paient par heure entamée.",
+      "Pour arrondir un excédent positif à l’heure supérieure, ajoute 59 avant la division par 60."
+    ]
+  },
+  "parking-fee-gold": {
+    "en": [
+      "Calculate the ordinary price first.",
+      "Apply the reduction only if loyalty is one.",
+      "Clamp a negative fee to zero."
+    ],
+    "fr": [
+      "Détermine le tarif normal avant d’appliquer la fidélité.",
+      "Si le drapeau vaut 1, réduis le total de deux euros.",
+      "Teste un stationnement gratuit avec remise. Le montant reste nul."
+    ]
+  },
+  "triangle-check": {
+    "en": [
+      "All sides must be strictly positive.",
+      "The sum of any two must exceed the third.",
+      "Equality does not form a proper triangle."
+    ],
+    "fr": [
+      "Écarte d’abord les longueurs nulles ou négatives.",
+      "Compare chaque côté à la somme des deux autres.",
+      "Les trois inégalités doivent être strictes. 1, 2 et 3 forment une ligne."
+    ]
+  },
+  "triangle-check-gold": {
+    "en": [
+      "Validate sides before classifying.",
+      "Three equal sides are equilateral.",
+      "Two equal sides are isosceles; otherwise scalene."
+    ],
+    "fr": [
+      "Vérifie la validité avant d’étudier les égalités.",
+      "Teste les trois côtés égaux avant une simple paire.",
+      "Pour le cas isocèle, pense aussi au premier et au troisième côté égaux."
+    ]
+  },
+  "final-decisions": {
+    "en": [
+      "Combine badge, age and opening hours with &&.",
+      "Use if/else to choose the access branch.",
+      "Select the fee only after granting access."
+    ],
+    "fr": [
+      "Distingue la permission d’entrer du prix à payer.",
+      "Combine badge, âge minimal et horaire de 8 inclus à 20 exclu.",
+      "Le tarif réduit concerne les visiteurs admis de 16 et 17 ans. Un refus coûte zéro."
+    ]
+  },
+  "final-decisions-gold": {
+    "en": [
+      "Add weekday <= 5 to the opening condition.",
+      "Keep the original fee decisions.",
+      "Use CLOSED when denied; otherwise choose the category from age."
+    ],
+    "fr": [
+      "Ajoute le jour à la condition d’admission.",
+      "Les jours 6 et 7 ferment le guichet même avec un badge.",
+      "Choisis CLOSED pour tout refus. Sinon, sépare YOUTH et ADULT à 18 ans."
+    ]
+  }
+}

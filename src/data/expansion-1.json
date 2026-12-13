@@ -17,11 +17,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Terminal help screen\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use printf with escape sequences.",
-      "\\t creates a tab and \\n a new line.",
-      "\\\" inserts a literal double quote."
-    ],
     "minutes": 12,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -54,11 +49,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: A help screen with a mode\n    return 0;\n}\n"
     },
-    "hints": [
-      "Keep the original escaped literals.",
-      "Read one char with scanf and %c.",
-      "Use %c in the final line."
-    ],
     "minutes": 18,
     "base": "terminal-help",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -82,11 +72,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Print a tiny receipt\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use fixed text with printf.",
-      "Use spaces or a tab between the item label and quantity; keep both digits together.",
-      "Place a newline after each row."
-    ],
     "minutes": 12,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -122,11 +107,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Receipt with live quantities\n    return 0;\n}\n"
     },
-    "hints": [
-      "Keep the labels and separate the columns with spaces or tabs.",
-      "Read two integers with scanf.",
-      "Use %02d to pad with zeroes."
-    ],
     "minutes": 18,
     "base": "terminal-receipt",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -164,11 +144,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Euros and cents\n    return 0;\n}\n"
     },
-    "hints": [
-      "One euro contains 100 cents.",
-      "Use integer division by 100 for euros.",
-      "Use remainder modulo 100 for cents."
-    ],
     "minutes": 12,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -206,11 +181,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Make change with coins\n    return 0;\n}\n"
     },
-    "hints": [
-      "Start with cents modulo 100.",
-      "At each denomination take quotient and remainder.",
-      "Work from largest to smallest coin."
-    ],
     "minutes": 18,
     "base": "coin-change",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -243,11 +213,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Two lab measurements\n    return 0;\n}\n"
     },
-    "hints": [
-      "The mean is the sum divided by two.",
-      "Avoid truncating with integer division.",
-      "Use %.2f to print two decimal places."
-    ],
     "minutes": 12,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -285,11 +250,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Weighted lab measurements\n    return 0;\n}\n"
     },
-    "hints": [
-      "Multiply each reading by its weight.",
-      "The total weight is ten.",
-      "Divide by 10.0 and use %.2f."
-    ],
     "minutes": 18,
     "base": "lab-mean",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -337,11 +297,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Parking fee tiers\n    return 0;\n}\n"
     },
-    "hints": [
-      "Check the 30- and 120-minute boundaries.",
-      "For extra time, count started hours.",
-      "For positive x, (x+59)/60 rounds up."
-    ],
     "minutes": 12,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -384,11 +339,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Parking with a loyalty card\n    return 0;\n}\n"
     },
-    "hints": [
-      "Calculate the ordinary price first.",
-      "Apply the reduction only if loyalty is one.",
-      "Clamp a negative fee to zero."
-    ],
     "minutes": 18,
     "base": "parking-fee",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -426,11 +376,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Can these sides form a triangle?\n    return 0;\n}\n"
     },
-    "hints": [
-      "All sides must be strictly positive.",
-      "The sum of any two must exceed the third.",
-      "Equality does not form a proper triangle."
-    ],
     "minutes": 12,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -478,11 +423,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Classify the triangle\n    return 0;\n}\n"
     },
-    "hints": [
-      "Validate sides before classifying.",
-      "Three equal sides are equilateral.",
-      "Two equal sides are isosceles; otherwise scalene."
-    ],
     "minutes": 18,
     "base": "triangle-check",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -515,11 +455,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: The first five multiples\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use a for loop from 1 through 5.",
-      "Calculate n times i on each iteration.",
-      "Print each result with a newline."
-    ],
     "minutes": 12,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -552,11 +487,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Custom multiplication table\n    return 0;\n}\n"
     },
-    "hints": [
-      "K replaces the fixed limit five.",
-      "Accumulate n*i each iteration.",
-      "Print total after the loop."
-    ],
     "minutes": 18,
     "base": "times-table",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -594,11 +524,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Add until zero\n    return 0;\n}\n"
     },
-    "hints": [
-      "Read values in a while loop.",
-      "Do not add or count zero.",
-      "Keep sum and count accumulators."
-    ],
     "minutes": 12,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -631,11 +556,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Track positive and negative readings\n    return 0;\n}\n"
     },
-    "hints": [
-      "Reuse the sentinel loop.",
-      "Every nonzero value is positive or negative.",
-      "Maintain two more counters."
-    ],
     "minutes": 18,
     "base": "sentinel-total",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -668,11 +588,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: First reading over a threshold\n    return 0;\n}\n"
     },
-    "hints": [
-      "Read the array before T.",
-      "Scan from the start.",
-      "Initialize the answer to -1."
-    ],
     "minutes": 12,
     "base": null,
     "reference": "https://www.w3resource.com/c-programming-exercises/array/"
@@ -710,11 +625,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Full threshold report\n    return 0;\n}\n"
     },
-    "hints": [
-      "Continue scanning after the first match.",
-      "Set first only once, update last each time.",
-      "Increment count for each qualifying reading."
-    ],
     "minutes": 18,
     "base": "first-threshold",
     "reference": "https://www.w3resource.com/c-programming-exercises/array/"
@@ -747,11 +657,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Rotate readings once\n    return 0;\n}\n"
     },
-    "hints": [
-      "The last input becomes first.",
-      "Then print positions 0 to N-2.",
-      "Avoid a trailing space."
-    ],
     "minutes": 12,
     "base": null,
     "reference": "https://www.w3resource.com/c-programming-exercises/array/"
@@ -789,11 +694,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Rotate by K steps\n    return 0;\n}\n"
     },
-    "hints": [
-      "Only K % N shifts matter.",
-      "Output position i reads (i-K+N)%N.",
-      "Keep the original printing rules."
-    ],
     "minutes": 18,
     "base": "rotate-right",
     "reference": "https://www.w3resource.com/c-programming-exercises/array/"

@@ -29,11 +29,6 @@
       "calc.h": "#ifndef CALC_H\n#define CALC_H\nint square(int x);\n#endif\n",
       "calc.c": "#include \"calc.h\"\nint square(int x) {\n    // TODO: return x squared.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Put a prototype inside an include guard.",
-      "Define square in calc.c, including the header.",
-      "Compile main.c and calc.c together."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -73,11 +68,6 @@
       "calc.h": "#ifndef CALC_H\n#define CALC_H\nint square(int x);\nint cube(int x);\n#endif\n",
       "calc.c": "#include \"calc.h\"\nint square(int x){return x*x;}\nint cube(int x){/* TODO */return 0;}\n"
     },
-    "hints": [
-      "Expose both function prototypes in the guarded header.",
-      "Implement cube in the source file, not in the header.",
-      "Call the two exported functions from main."
-    ],
     "minutes": 22,
     "base": "square-module",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -120,11 +110,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: A reproducible number stream\n    return 0;\n}\n"
     },
-    "hints": [
-      "Initialize state with the supplied seed.",
-      "Update state exactly N times.",
-      "Modulo 97 keeps state inside [0,96]."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://www.w3resource.com/c-programming-exercises/"
@@ -167,11 +152,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Count even and odd generator states\n    return 0;\n}\n"
     },
-    "hints": [
-      "Preserve the original state update.",
-      "Inspect state modulo two after each update.",
-      "even + odd must equal N."
-    ],
     "minutes": 22,
     "base": "lcg-checkpoint",
     "reference": "https://www.w3resource.com/c-programming-exercises/"
@@ -204,11 +184,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Save then inspect measurements\n    return 0;\n}\n"
     },
-    "hints": [
-      "Open with mode w, check fopen, and save one number per line.",
-      "Close and reopen in mode r.",
-      "Read back to EOF, remembering first and last."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/05_Files.pdf"
@@ -241,11 +216,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Append measurements safely\n    return 0;\n}\n"
     },
-    "hints": [
-      "Write and close the initial file first.",
-      "Use a new fopen with append mode to preserve existing lines.",
-      "Count all values during the final read."
-    ],
     "minutes": 22,
     "base": "file-first-last",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/05_Files.pdf"
@@ -283,11 +253,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Recursive sum to N\n    return 0;\n}\n"
     },
-    "hints": [
-      "Define the n=0 base case.",
-      "Reduce n by one in each call.",
-      "Return n + sumTo(n-1)."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
@@ -330,11 +295,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Recursive sum of squares\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use n=0 as the new base case.",
-      "The recurrence adds n*n to squaresTo(n-1).",
-      "Keep the two recursive functions separate."
-    ],
     "minutes": 22,
     "base": "recursive-sum",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
@@ -372,11 +332,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: A tiny command stack\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use a fixed int array and a size counter.",
-      "Push at array[size] then increase size.",
-      "Pop by decreasing size; top is array[size-1] if size > 0."
-    ],
     "minutes": 14,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
@@ -419,11 +374,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Stack safety under bad commands\n    return 0;\n}\n"
     },
-    "hints": [
-      "Check full and empty conditions before mutating size.",
-      "Still read the number of a rejected push.",
-      "Keep a counter for every rejected operation."
-    ],
     "minutes": 22,
     "base": "command-stack",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"

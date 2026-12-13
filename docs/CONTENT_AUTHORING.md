@@ -58,7 +58,6 @@ All 15 chapters now render a dedicated `InteractiveLesson` directly between the 
 | `output`         | Exact required format and important rounding/whitespace rules                         |
 | `tests`          | Labelled input/output cases, including relevant boundaries                            |
 | `starter`        | File map including `main.c`; scaffolding without the answer                           |
-| `hints`          | Three escalating hints: approach, mechanism, diagnostic guidance                      |
 | `base`           | For gold, the original core or optional challenge in the same chapter; otherwise null |
 | `reference`      | Relevant original source or explanation                                               |
 | `minutes`        | Legacy authoring metadata; not displayed or used for progression                      |
@@ -100,4 +99,4 @@ Future material includes searching/sorting, linked lists, robust strings, owners
 
 ## Progressive hints
 
-Give every exercise, including gold and finales, three hints in both catalogues. Start with a useful observation about this task, suggest an operation or representation, then trace a tricky input or output detail. Check that the advice matches the actual comparator. The test suite rejects a missing translation or a duplicated sequence. There is no default hint fallback.
+Add each exercise ID to `src/data/hints/<chapter-id>.json`. The workspace loads just that chapter on demand. Give every exercise, including gold and finales, three hints in both languages. Start with a useful observation about this task, suggest an operation or representation, then trace a tricky input or output detail. Check that the advice matches the actual comparator. The test suite rejects a missing translation or a duplicated sequence. There is no default hint fallback.

@@ -28,11 +28,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use one scanf to read both numbers.",
-      "Print each label exactly with printf.",
-      "Check spaces, capitalisation and the final newline."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -70,11 +65,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Read three integers instead of two.",
-      "Keep the original output in the same order.",
-      "Insert only the new Seat: S line before the closing line."
-    ],
     "minutes": 50,
     "base": "final-first-programs",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -108,11 +98,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "First calculate the total number of travel minutes.",
-      "Use /60 and %60 to split the time.",
-      "Multiply distance by fare to obtain cents."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -150,11 +135,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Keep the original time calculation.",
-      "Calculate the service charge with integer division.",
-      "Add it to cost; print both cost and total."
-    ],
     "minutes": 50,
     "base": "final-variables",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -193,11 +173,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Combine badge, age and opening hours with &&.",
-      "Use if/else to choose the access branch.",
-      "Select the fee only after granting access."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -240,11 +215,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Add weekday <= 5 to the opening condition.",
-      "Keep the original fee decisions.",
-      "Use CLOSED when denied; otherwise choose the category from age."
-    ],
     "minutes": 50,
     "base": "final-decisions",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -278,11 +248,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use a for loop to read N numbers one by one.",
-      "Check value > 0 and value % 2 == 0.",
-      "Increase the negative counter only when value < 0."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -320,11 +285,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Maintain a current positive run and a maximum.",
-      "Reset current run on a nonpositive number.",
-      "Update maximum after every positive value."
-    ],
     "minutes": 50,
     "base": "final-loops",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -358,11 +318,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Read all values into an int array.",
-      "Initialise min/max from the first element.",
-      "Use > (not >=) when updating the maximum's index."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
@@ -400,11 +355,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Accumulate a sum while reading the array.",
-      "Divide by N using integer division.",
-      "Make another pass to count values greater than that average."
-    ],
     "minutes": 50,
     "base": "final-arrays",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
@@ -438,11 +388,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Implement clampScore using if conditions.",
-      "Apply clampScore to every input before averaging.",
-      "Use integer division by three; compare mean with 50."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -480,11 +425,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "The three values are already clamped.",
-      "The median is the middle value after comparing three numbers.",
-      "Use a dedicated median3 function and preserve the original result."
-    ],
     "minutes": 50,
     "base": "final-functions",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -518,11 +458,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Define swap with two int* parameters.",
-      "Compare the variables and swap through their addresses.",
-      "Shift the ordered values by passing their addresses too."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -560,11 +495,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use repeated pairwise swaps to order three values.",
-      "Shift every ordered value via shift(int*,int).",
-      "The span is c-a after sorting (it does not depend on delta)."
-    ],
     "minutes": 50,
     "base": "final-pointers",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -598,11 +528,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Read the token with scanf(\"%39s\", text).",
-      "Walk until the null character is reached.",
-      "Use comparisons for digits and vowels in either case."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -640,11 +565,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Keep a counter for repeated adjacent characters.",
-      "Reset the counter when the current character changes.",
-      "Track the maximum; a one-character word has a run of 1."
-    ],
     "minutes": 50,
     "base": "final-strings",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -678,11 +598,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Represent each parcel as a struct and create an array.",
-      "Remember the index of the best parcel seen so far.",
-      "Use a second comparison to break weight ties by id."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/04_Functions-Structures.pdf"
@@ -720,11 +635,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Add the priority member to the structure.",
-      "Compare priority before comparing weight.",
-      "Use id to break the final tie consistently."
-    ],
     "minutes": 50,
     "base": "final-structures",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/04_Functions-Structures.pdf"
@@ -758,11 +668,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Allocate N integers with malloc and check for NULL.",
-      "Read each value into the allocated array.",
-      "Find sum/min/max, then free exactly once."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -800,11 +705,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Read M after the first N elements.",
-      "Store realloc's result in a temporary pointer and check it.",
-      "Fill new positions and compute statistics over all N+M elements."
-    ],
     "minutes": 50,
     "base": "final-dynamic-memory",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -840,11 +740,6 @@
       "stats.h": "#ifndef STATS_H\n#define STATS_H\nint min3(int a, int b, int c);\nint max3(int a, int b, int c);\n// TODO (gold): declare mean3 and spread3.\n#endif\n",
       "stats.c": "#include \"stats.h\"\n// TODO: implement the helper functions here.\n"
     },
-    "hints": [
-      "Declare prototypes inside the stats.h include guard.",
-      "Define the helpers in stats.c and include stats.h there.",
-      "Compile main.c and stats.c together; call from main."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -884,11 +779,6 @@
       "stats.h": "#ifndef STATS_H\n#define STATS_H\nint min3(int a, int b, int c);\nint max3(int a, int b, int c);\n// TODO (gold): declare mean3 and spread3.\n#endif\n",
       "stats.c": "#include \"stats.h\"\n// TODO: implement the helper functions here.\n"
     },
-    "hints": [
-      "Add mean3 and spread3 prototypes to the header.",
-      "Implement mean3 with integer division and spread3 using min3/max3.",
-      "Update main.c without duplicating the module's logic."
-    ],
     "minutes": 50,
     "base": "final-modular",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -922,11 +812,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Start from the input seed.",
-      "Update state with %97 before each roll.",
-      "Sum all faces and separately count rolls equal to six."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -964,11 +849,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Save the first roll when i==0.",
-      "Compare each face with the previous one.",
-      "Reset the run on a different face and keep the maximum."
-    ],
     "minutes": 50,
     "base": "final-randomness",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -1002,11 +882,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Open numbers.txt with fopen(...,\"w\") and write N lines.",
-      "Close the write handle before opening for reading.",
-      "Use fscanf on the file, not on stdin, to build the report."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/05_Files.pdf"
@@ -1044,11 +919,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Create positives.txt while reading numbers.txt.",
-      "Only copy values > 0; close both files.",
-      "Reopen positives.txt and sum its values with fscanf."
-    ],
     "minutes": 50,
     "base": "final-files",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/05_Files.pdf"
@@ -1082,11 +952,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "digitCount has base case n < 10.",
-      "digitSum has base case n < 10.",
-      "For larger n, recurse on n/10 and use n%10 for the last digit."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -1124,11 +989,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "The reverse function needs an accumulator argument.",
-      "On each step, do acc=acc*10+n%10 and recurse on n/10.",
-      "Stop when n==0; N==0 must also return zero."
-    ],
     "minutes": 50,
     "base": "final-recursion",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/02_Functions.pdf"
@@ -1162,11 +1022,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use an array, front index, and count for the circular queue.",
-      "On A, write at (front+count)%32; on S, advance front.",
-      "Push every served ticket onto a stack; last is its top."
-    ],
     "minutes": 35,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
@@ -1204,11 +1059,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Solve the chapter finale.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Undo works in LIFO order using the served stack.",
-      "Move front backwards modulo 32, then place the popped ticket there.",
-      "Report the next ticket from the queue's front, if present."
-    ],
     "minutes": 50,
     "base": "final-data-structures",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"

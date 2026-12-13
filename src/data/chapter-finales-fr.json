@@ -3,330 +3,180 @@
     "title": "La borne d'accueil",
     "brief": "Réalise un écran d'accueil complet. Lis un numéro de jour et de salle, puis affiche les informations avec les intitulés et retours à la ligne exacts.",
     "input": "Deux entiers : jour (0–31), salle (0–999).",
-    "output": "Les lignes CODEX C / CHECK-IN, Day: D, Room: R et Ready to code!, dans cet ordre.",
-    "hints": [
-      "Sépare les deux lignes fixes des deux lignes variables.",
-      "Dans scanf, prévois deux %d et les adresses du jour puis de la salle.",
-      "Compte quatre lignes. Ready to code! vient après Room."
-    ]
+    "output": "Les lignes CODEX C / CHECK-IN, Day: D, Room: R et Ready to code!, dans cet ordre."
   },
   "final-first-programs-gold": {
     "title": "La borne d'accueil : siège réservé",
     "brief": "Conserve l'écran d'accueil. Lis un numéro de siège supplémentaire et ajoute la ligne Seat avant Ready to code!",
     "input": "Trois entiers : jour, salle et siège, dans les mêmes intervalles.",
-    "output": "Les mêmes lignes, avec Seat: S juste avant Ready to code!.",
-    "hints": [
-      "Le siège est une troisième donnée, distincte de la salle.",
-      "Ajoute une conversion entière après les deux premières et vérifie que scanf renvoie 3.",
-      "Insère Seat entre Room et Ready to code!, pour obtenir cinq lignes."
-    ]
+    "output": "Les mêmes lignes, avec Seat: S juste avant Ready to code!."
   },
   "final-variables": {
     "title": "Le planificateur de trajet",
     "brief": "Lis la distance, la vitesse et le tarif en centimes par kilomètre. Calcule les heures et minutes de trajet (tronquées), ainsi que le prix en centimes.",
     "input": "Trois entiers : distance (0–1000 km), vitesse (1–200 km/h), tarif (0–100 centimes/km).",
-    "output": "travel=Hh Mm cost=Cc ; minutes = distance*60/vitesse, en division entière.",
-    "hints": [
-      "Calcule le trajet en minutes et le prix en centimes séparément.",
-      "Multiplie la distance par 60 avant la division entière par la vitesse.",
-      "Sépare les minutes en groupes de 60 et multiplie le tarif par la distance."
-    ]
+    "output": "travel=Hh Mm cost=Cc ; minutes = distance*60/vitesse, en division entière."
   },
   "final-variables-gold": {
     "title": "Le trajet avec frais de service",
     "brief": "Conserve le temps et le prix puis ajoute un pourcentage de frais de service, calculé en centimes avec division entière.",
     "input": "Les trois entiers initiaux et un pourcentage de frais (0–20).",
-    "output": "travel=Hh Mm cost=Cc total=Tc ; T=C+(C*pourcentage/100) en entiers.",
-    "hints": [
-      "Le supplément porte sur le prix du trajet, pas sur sa durée.",
-      "Multiplie les centimes par le pourcentage avant de diviser par 100.",
-      "Garde cost inchangé et additionne le supplément tronqué uniquement pour total."
-    ]
+    "output": "travel=Hh Mm cost=Cc total=Tc ; T=C+(C*pourcentage/100) en entiers."
   },
   "final-decisions": {
     "title": "Contrôle d'accès au campus",
     "brief": "Lis l'âge, un badge (0 ou 1) et une heure. Accès autorisé avec badge, âge ≥16 et de 08 h à 19 h inclus. Tarif 2 avant 18 ans, sinon 5.",
     "input": "Trois entiers : âge (0–100), badge (0/1), heure (0–23).",
-    "output": "access=YES fee=F si autorisé, sinon access=NO fee=0.",
-    "hints": [
-      "Distingue la permission d’entrer du prix à payer.",
-      "Combine badge, âge minimal et horaire de 8 inclus à 20 exclu.",
-      "Le tarif réduit concerne les visiteurs admis de 16 et 17 ans. Un refus coûte zéro."
-    ]
+    "output": "access=YES fee=F si autorisé, sinon access=NO fee=0."
   },
   "final-decisions-gold": {
     "title": "Contrôle d'accès : jours et catégories",
     "brief": "Lis aussi le jour (1=lundi à 7=dimanche). Refuse l'accès le week-end et affiche YOUTH, ADULT ou CLOSED.",
     "input": "Quatre entiers : âge, badge, heure, jour de la semaine (1–7).",
-    "output": "Même sortie, puis category=YOUTH, ADULT ou CLOSED.",
-    "hints": [
-      "Ajoute le jour à la condition d’admission.",
-      "Les jours 6 et 7 ferment le guichet même avec un badge.",
-      "Choisis CLOSED pour tout refus. Sinon, sépare YOUTH et ADULT à 18 ans."
-    ]
+    "output": "Même sortie, puis category=YOUTH, ADULT ou CLOSED."
   },
   "final-loops": {
     "title": "Le scanner de signaux",
     "brief": "Lis N mesures sans tableau. Additionne les valeurs positives paires et compte les valeurs négatives. Zéro ne compte ni dans l'une ni dans l'autre.",
     "input": "N (1–25), puis N entiers dans [-100,100].",
-    "output": "even_sum=S negatives=C.",
-    "hints": [
-      "Traite chaque mesure dès sa lecture.",
-      "Additionne une valeur seulement si elle est positive et que son reste par 2 vaut zéro.",
-      "Pour une valeur négative, ajoute un au compteur, même si elle est paire."
-    ]
+    "output": "even_sum=S negatives=C."
   },
   "final-loops-gold": {
     "title": "Scanner : plus longue série positive",
     "brief": "Conserve les statistiques et calcule, en un seul passage, la plus longue série de valeurs strictement positives, toujours sans tableau.",
     "input": "Identique au défi initial.",
-    "output": "even_sum=S negatives=C longest=L.",
-    "hints": [
-      "Sépare la longueur de la série en cours du record.",
-      "Zéro et les valeurs négatives coupent la série, les impairs positifs la prolongent.",
-      "Actualise le record à chaque ajout pour inclure une série qui se termine à la dernière mesure."
-    ]
+    "output": "even_sum=S negatives=C longest=L."
   },
   "final-arrays": {
     "title": "Audit d'un tableau de capteurs",
     "brief": "Stocke N mesures dans un tableau 1D. Trouve le minimum, le maximum et l'indice (depuis zéro) du premier maximum en cas d'égalité.",
     "input": "N (1–20), puis N entiers de -100 à 100.",
-    "output": "min=A max=B first_max=I.",
-    "hints": [
-      "Initialise les deux extrêmes avec la première lecture et son indice zéro.",
-      "Parcours les autres valeurs une seule fois.",
-      "Pour conserver la première position en cas d’égalité, ne remplace le maximum que sur une hausse stricte."
-    ]
+    "output": "min=A max=B first_max=I."
   },
   "final-arrays-gold": {
     "title": "Capteurs : mesures au-dessus de la moyenne",
     "brief": "Conserve les résultats, calcule la moyenne entière (troncature vers zéro en C) et compte les valeurs strictement supérieures.",
     "input": "Identique au défi initial.",
-    "output": "min=A max=B first_max=I above_avg=C.",
-    "hints": [
-      "Cumule aussi la somme pendant le premier passage.",
-      "Calcule la moyenne entière après les N lectures, avec troncature vers zéro.",
-      "Refais un passage et compte uniquement les valeurs strictement au-dessus de cette moyenne."
-    ]
+    "output": "min=A max=B first_max=I above_avg=C."
   },
   "final-functions": {
     "title": "Le calculateur de notes",
     "brief": "Écris clampScore(int) et average3(int,int,int). Limite les trois notes à 0–100, calcule leur moyenne entière et affiche PASS si elle atteint 50.",
     "input": "Trois entiers dans [-20,120].",
-    "output": "average=A result=PASS ou average=A result=FAIL.",
-    "hints": [
-      "Ramène chaque note entre 0 et 100 avant le calcul.",
-      "Transmets les trois retours de clampScore à average3.",
-      "Divise la somme entière par trois. Une moyenne égale à 50 suffit pour PASS."
-    ]
+    "output": "average=A result=PASS ou average=A result=FAIL."
   },
   "final-functions-gold": {
     "title": "Le calculateur : médiane",
     "brief": "Conserve moyenne et résultat, puis crée une fonction median3(int,int,int) renvoyant la médiane des trois notes corrigées.",
     "input": "Les mêmes trois entiers.",
-    "output": "average=A result=PASS/FAIL median=M.",
-    "hints": [
-      "Utilise les trois notes déjà bornées.",
-      "La médiane est la valeur restante après retrait d’un minimum et d’un maximum.",
-      "Teste deux notes identiques. Pour 80, 80 et 10, la médiane vaut 80."
-    ]
+    "output": "average=A result=PASS/FAIL median=M."
   },
   "final-pointers": {
     "title": "L'atelier des coordonnées",
     "brief": "Utilise des paramètres pointeurs dans swap(int*,int*) et shift(int*,int). Trie deux coordonnées, puis ajoute le même décalage aux deux.",
     "input": "Trois entiers : coordonnées a, b, puis décalage ; chacun dans [-100,100].",
-    "output": "a=A b=B, après tri et décalage.",
-    "hints": [
-      "Ordonne les coordonnées avant le décalage.",
-      "Passe leurs adresses à swap si la première dépasse la seconde.",
-      "Appelle shift une fois par adresse avec le même delta, même négatif."
-    ]
+    "output": "a=A b=B, après tri et décalage."
   },
   "final-pointers-gold": {
     "title": "L'atelier : trois valeurs",
     "brief": "Passe à trois coordonnées. Trie les trois grâce aux échanges par pointeurs, décale-les et calcule l'écart entre la plus grande et la plus petite.",
     "input": "Quatre entiers : a, b, c, puis décalage ; chacun dans [-100,100].",
-    "output": "a=A b=B c=C span=S, après tri et décalage.",
-    "hints": [
-      "Trois comparaisons conditionnelles suffisent pour ordonner trois positions.",
-      "Après les paires a,b puis b,c, revérifie a,b et décale les trois coordonnées.",
-      "La différence entre le maximum et le minimum reste constante après translation."
-    ]
+    "output": "a=A b=B c=C span=S, après tri et décalage."
   },
   "final-strings": {
     "title": "Inspecteur de mot de passe",
     "brief": "Lis un mot ASCII (lettres et chiffres), 39 caractères maximum. Sans string.h, compte sa longueur, ses voyelles (majuscules incluses) et ses chiffres.",
     "input": "Un mot ASCII alphanumérique non vide de 1 à 39 caractères.",
-    "output": "length=L vowels=V digits=D.",
-    "hints": [
-      "Prévois 40 cases pour 39 caractères et le terminateur.",
-      "À chaque caractère, incrémente la longueur et distingue les chiffres de '0' à '9'.",
-      "Pour les voyelles, accepte les deux casses de a, e, i, o, u. Les chiffres comptent aussi dans la longueur."
-    ]
+    "output": "length=L vowels=V digits=D."
   },
   "final-strings-gold": {
     "title": "Inspecteur : caractères répétés",
     "brief": "Conserve les statistiques et ajoute la longueur de la plus longue série consécutive de caractères identiques (sensible à la casse).",
     "input": "Le même type de mot.",
-    "output": "length=L vowels=V digits=D run=R.",
-    "hints": [
-      "Garde le caractère précédent dans sa casse originale.",
-      "À chaque changement, recommence la série à 1.",
-      "Compare la série au record même sur le dernier caractère. Aa donne deux séries distinctes."
-    ]
+    "output": "length=L vowels=V digits=D run=R."
   },
   "final-structures": {
     "title": "Le répartiteur de colis",
     "brief": "Déclare une structure Parcel (identifiant et poids). Lis N colis, conserve-les dans un tableau de structures et choisis le plus lourd ; à poids égal, le plus petit identifiant.",
     "input": "N (1–10), puis N couples : identifiant (1–999) et poids (0–100).",
-    "output": "winner=ID weight=W.",
-    "hints": [
-      "Choisis une fiche entière comme colis candidat.",
-      "Préfère toujours le poids le plus élevé.",
-      "Seulement à poids égal, remplace le candidat si le nouvel identifiant est plus petit."
-    ]
+    "output": "winner=ID weight=W."
   },
   "final-structures-gold": {
     "title": "Le répartiteur : colis prioritaires",
     "brief": "Ajoute le champ priorité à Parcel. Choisis la priorité maximale puis, en cas d'égalité, le poids le plus grand et l'identifiant le plus petit.",
     "input": "N (1–10), puis N triplets : identifiant, poids et priorité (0–3).",
-    "output": "winner=ID weight=W priority=P.",
-    "hints": [
-      "Compare les priorités avant les poids.",
-      "Ne compare les poids qu’à priorité égale.",
-      "Si les deux champs sont égaux, le plus petit identifiant gagne. Conserve les trois champs ensemble."
-    ]
+    "output": "winner=ID weight=W priority=P."
   },
   "final-dynamic-memory": {
     "title": "Le carnet de notes dynamique",
     "brief": "Alloue N notes avec malloc, lis-les dans le tableau dynamique, calcule somme/min/max et libère la mémoire.",
     "input": "N (1–20), puis N entiers dans [-100,100].",
-    "output": "sum=S min=A max=B.",
-    "hints": [
-      "Réserve N entiers et vérifie le retour avant toute lecture.",
-      "Initialise les deux extrêmes à la première note, même négative.",
-      "Ajoute chaque note une fois seulement à la somme et libère le bloc après les calculs."
-    ]
+    "output": "sum=S min=A max=B."
   },
   "final-dynamic-memory-gold": {
     "title": "Carnet : redimensionnement sécurisé",
     "brief": "Après les N premières notes, lis M notes supplémentaires en redimensionnant l'allocation par realloc ; calcule les statistiques sur N+M.",
     "input": "N (1–20), N entiers, puis M (1–10) et M entiers ; N+M <= 30.",
-    "output": "count=N sum=S min=A max=B, où N est le total des notes.",
-    "hints": [
-      "Lis M après le premier groupe, puis calcule la taille totale en octets.",
-      "Conserve le pointeur initial jusqu’au succès de realloc et remplis à partir de N.",
-      "Parcours les N+M notes pour les trois statistiques puis libère le bloc final."
-    ]
+    "output": "count=N sum=S min=A max=B, où N est le total des notes."
   },
   "final-modular": {
     "title": "Le module de statistiques",
     "brief": "Crée stats.h et stats.c, déclare min3 et max3 dans un en-tête protégé. Lis trois entiers dans main.c puis appelle les fonctions de l'autre fichier.",
     "input": "Trois entiers dans [-100,100].",
-    "output": "min=A max=B.",
-    "hints": [
-      "Place les deux prototypes à trois paramètres dans la garde de stats.h.",
-      "Dans stats.c, compare deux valeurs puis confronte le résultat à la troisième.",
-      "Depuis main, teste un cas où le troisième entier est le minimum."
-    ]
+    "output": "min=A max=B."
   },
   "final-modular-gold": {
     "title": "Le module : rapport complet",
     "brief": "Conserve les fichiers séparés. Ajoute mean3 et spread3 au module et à l'en-tête, puis utilise-les pour le rapport (moyenne entière).",
     "input": "Les mêmes trois entiers.",
-    "output": "min=A max=B mean=M spread=S (spread=max-min).",
-    "hints": [
-      "Exporte mean3 et spread3 dans la même garde.",
-      "La moyenne utilise une division entière de la somme des trois entrées.",
-      "Réutilise max3 et min3 pour obtenir l’écart dans stats.c."
-    ]
+    "output": "min=A max=B mean=M spread=S (spread=max-min)."
   },
   "final-randomness": {
     "title": "Le tournoi de dés reproductible",
     "brief": "Utilise state=(state*5+1)%97 puis roll=state%6+1, sans rand(). Avec une graine et N lancers, affiche la somme et le nombre de six.",
     "input": "Graine (0–96) et N (1–30).",
-    "output": "sum=S sixes=C.",
-    "hints": [
-      "La graine est un état initial, pas le premier lancer.",
-      "À chaque tour, actualise l’état modulo 97 puis calcule la face avec le reste par 6 décalé de 1.",
-      "Ajoute chaque face et incrémente le compteur uniquement pour une face égale à 6."
-    ]
+    "output": "sum=S sixes=C."
   },
   "final-randomness-gold": {
     "title": "Tournoi : séries de lancers",
     "brief": "Conserve la séquence. Ajoute la première face et la plus longue série de lancers consécutifs ayant exactement la même face.",
     "input": "Même graine et nombre de lancers.",
-    "output": "sum=S sixes=C first=F streak=L.",
-    "hints": [
-      "Sauve la première face produite et distingue-la de la face précédente.",
-      "Si la face se répète, prolonge la série. Sinon, repars à 1.",
-      "Mets à jour le maximum après chaque lancer et conserve les compteurs d’origine."
-    ]
+    "output": "sum=S sixes=C first=F streak=L."
   },
   "final-files": {
     "title": "Le registre sauvegardé",
     "brief": "Lis N entiers et enregistre-les dans numbers.txt, un par ligne. Referme et rouvre le fichier puis calcule somme et nombre de positifs stricts depuis le fichier.",
     "input": "N (1–20), suivi de N entiers dans [-100,100].",
-    "output": "total=S positives=C.",
-    "hints": [
-      "Écris un entier par ligne dans numbers.txt avant le calcul.",
-      "Après réouverture, additionne chaque valeur relue, y compris les négatives.",
-      "Seul le compteur de positifs dépend du signe. Teste un lot entièrement négatif."
-    ]
+    "output": "total=S positives=C."
   },
   "final-files-gold": {
     "title": "Le registre : rapport des positifs",
     "brief": "À la relecture de numbers.txt, copie les positifs dans positives.txt. Rouvre ce second fichier pour calculer leur somme et compléter le rapport.",
     "input": "Identique au défi initial.",
-    "output": "total=S positives=C positive_sum=P.",
-    "hints": [
-      "Pendant la lecture de numbers.txt, garde le total initial et filtre en parallèle.",
-      "Écris dans positives.txt uniquement les valeurs qui augmentent le compteur.",
-      "Ferme puis rouvre ce fichier pour calculer positive_sum indépendamment du total."
-    ]
+    "output": "total=S positives=C positive_sum=P."
   },
   "final-recursion": {
     "title": "Le détective des chiffres récursif",
     "brief": "Sans boucle, crée digitCount(n) et digitSum(n) récursives. Zéro possède un chiffre. Lis un entier positif ou nul et affiche les deux résultats.",
     "input": "Un entier N dans [0,999999999].",
-    "output": "digits=D sum=S.",
-    "hints": [
-      "Pour un nombre à un chiffre, la longueur vaut 1 et la somme vaut ce chiffre.",
-      "Dans les deux fonctions, réduis le problème par division entière par 10.",
-      "Ajoute 1 au compte et le chiffre extrait à la somme. Teste zéro séparément."
-    ]
+    "output": "digits=D sum=S."
   },
   "final-recursion-gold": {
     "title": "Détective : lecture à l'envers",
     "brief": "Conserve les deux fonctions récursives. Ajoute reverseDigits(n,acc) récursive pour inverser les chiffres décimaux (les zéros initiaux du résultat disparaissent).",
     "input": "Même entier N.",
-    "output": "digits=D sum=S reverse=R.",
-    "hints": [
-      "Pars d’un accumulateur nul.",
-      "Décale l’accumulateur d’un rang décimal puis ajoute le dernier chiffre extrait.",
-      "Rappelle la fonction sur le quotient par 10. Quand il reste zéro à traiter, renvoie l’accumulateur."
-    ]
+    "output": "digits=D sum=S reverse=R."
   },
   "final-data-structures": {
     "title": "Le guichet de tickets",
     "brief": "Implémente une file circulaire (capacité 32) et une pile de tickets servis. Traite A X (enfiler) et S (servir le plus ancien), puis affiche le nombre en attente, servis et le dernier servi (0 si aucun).",
     "input": "K (0–25), puis K commandes : A X avec X=1–999, ou S. Tous les S sont valides ; file <=25.",
-    "output": "waiting=W served=S last=V.",
-    "hints": [
-      "Sépare les tickets en attente dans une file et les tickets servis dans une pile.",
-      "Pour S, transfère le ticket de tête au sommet puis avance la tête modulo 32.",
-      "Le dernier servi se lit au sommet de la pile. Si elle est vide, utilise zéro."
-    ]
+    "output": "waiting=W served=S last=V."
   },
   "final-data-structures-gold": {
     "title": "Guichet : annuler le dernier service",
     "brief": "Ajoute U : dépile le dernier ticket servi et replace-le en TÊTE de file. Affiche aussi le prochain ticket (0 si file vide).",
     "input": "K (0–25), puis K commandes : A X, S ou U. Aucun retrait invalide ; file <=25.",
-    "output": "waiting=W served=S last=V next=F.",
-    "hints": [
-      "U récupère le sommet de la pile des tickets servis.",
-      "Recule la tête avant de réinsérer le ticket. Ajoute 32 avant le modulo pour éviter un indice négatif.",
-      "Actualise les deux tailles puis lis next en tête et last au sommet, avec zéro en cas de vide."
-    ]
+    "output": "waiting=W served=S last=V next=F."
   }
 }

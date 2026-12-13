@@ -1,0 +1,146 @@
+{
+  "linear-machine": {
+    "en": [
+      "Separate the calculation from reading and printing.",
+      "Give transform one integer parameter and an integer return type.",
+      "For input 4, the function returns 14. Print that return value once in main."
+    ],
+    "fr": [
+      "Sépare le calcul des entrées et sorties.",
+      "Donne à transform un paramètre entier et un retour entier.",
+      "Pour 4, la fonction renvoie 14. Affiche ce retour une fois dans main."
+    ]
+  },
+  "even-predicate": {
+    "en": [
+      "Which remainder identifies multiples of two?",
+      "In C a comparison already produces an integer 0 or 1.",
+      "Compare the remainder with zero. Returning the remainder directly inverts the answer for 3."
+    ],
+    "fr": [
+      "Quel reste caractérise les multiples de deux ?",
+      "En C, une comparaison produit déjà un entier 0 ou 1.",
+      "Compare le reste à zéro. Renvoyer le reste directement inverse le résultat pour 3."
+    ]
+  },
+  "linear-pipeline": {
+    "en": [
+      "Draw two transform boxes connected in series.",
+      "Store the first return value and use it as the second argument to be processed.",
+      "Trace 4 to 14 to 44. Print only the last value."
+    ],
+    "fr": [
+      "Dessine deux boîtes transform en série.",
+      "Mémorise le premier retour et donne-le en entrée au deuxième appel.",
+      "Suis 4, puis 14, puis 44. Affiche uniquement le dernier résultat."
+    ]
+  },
+  "greatest-common": {
+    "en": [
+      "The gcd stays unchanged when the pair becomes divisor and remainder.",
+      "Save the remainder before overwriting either operand.",
+      "Trace 48,18 to 18,12 to 12,6 to 6,0. Stop before taking a remainder by zero."
+    ],
+    "fr": [
+      "Le PGCD reste le même si le couple devient diviseur et reste.",
+      "Garde le reste avant de modifier les deux opérandes.",
+      "Suis (48,18), (18,12), (12,6), (6,0). Arrête avant un modulo par zéro."
+    ]
+  },
+  "even-streak": {
+    "en": [
+      "Keep both a current length and a best length.",
+      "An odd value resets only the current length.",
+      "Remember a run can finish on the last input."
+    ],
+    "fr": [
+      "Garde la longueur courante et la meilleure longueur.",
+      "Un impair remet uniquement la longueur courante à zéro.",
+      "La meilleure série peut aller jusqu’à la dernière valeur."
+    ]
+  },
+  "reduce-fraction": {
+    "en": [
+      "Find a positive divisor common to both numbers.",
+      "Calculate gcd using the magnitude of the numerator.",
+      "Divide both original numbers by the same gcd."
+    ],
+    "fr": [
+      "Cherche un diviseur positif commun aux deux nombres.",
+      "Calcule le PGCD avec la valeur absolue du numérateur.",
+      "Divise les deux valeurs d’origine par le même PGCD."
+    ]
+  },
+  "clamp-helper": {
+    "en": [
+      "Implement a function returning int.",
+      "Check the low and high boundaries.",
+      "Return x unchanged when it is inside the interval."
+    ],
+    "fr": [
+      "Visualise la valeur sur une droite entre lo et hi.",
+      "Pour une sortie à gauche, renvoie lo. À droite, renvoie hi.",
+      "Entre les deux bornes, la valeur initiale reste inchangée."
+    ]
+  },
+  "clamp-helper-gold": {
+    "en": [
+      "Reuse the original function.",
+      "Call clamp three times.",
+      "Sum the returned, not raw, readings."
+    ],
+    "fr": [
+      "Lis les deux bornes avant les trois mesures.",
+      "Appelle clamp avec les mêmes limites pour chaque mesure.",
+      "Additionne les trois résultats bornés. Les valeurs brutes ne doivent plus intervenir."
+    ]
+  },
+  "triangular-helper": {
+    "en": [
+      "Write a function accepting n.",
+      "Use an accumulator starting at zero.",
+      "Return the accumulated sum to main."
+    ],
+    "fr": [
+      "Place le calcul de la somme dans triangular.",
+      "Pars de zéro et ajoute chaque entier de 1 à n inclus.",
+      "Renvoie le cumul à main. Pour 4, décompose 1+2+3+4."
+    ]
+  },
+  "triangular-helper-gold": {
+    "en": [
+      "Each function computes one sequence.",
+      "Inside sumSquares, accumulate i*i.",
+      "Print the two results in order."
+    ],
+    "fr": [
+      "Garde la fonction triangulaire et crée un second cumul indépendant.",
+      "Dans sumSquares, chaque terme ajouté vaut i multiplié par lui-même.",
+      "À n=3, distingue la somme des carrés 14 du carré de la somme 36."
+    ]
+  },
+  "final-functions": {
+    "en": [
+      "Implement clampScore using if conditions.",
+      "Apply clampScore to every input before averaging.",
+      "Use integer division by three; compare mean with 50."
+    ],
+    "fr": [
+      "Ramène chaque note entre 0 et 100 avant le calcul.",
+      "Transmets les trois retours de clampScore à average3.",
+      "Divise la somme entière par trois. Une moyenne égale à 50 suffit pour PASS."
+    ]
+  },
+  "final-functions-gold": {
+    "en": [
+      "The three values are already clamped.",
+      "The median is the middle value after comparing three numbers.",
+      "Use a dedicated median3 function and preserve the original result."
+    ],
+    "fr": [
+      "Utilise les trois notes déjà bornées.",
+      "La médiane est la valeur restante après retrait d’un minimum et d’un maximum.",
+      "Teste deux notes identiques. Pour 80, 80 et 10, la médiane vaut 80."
+    ]
+  }
+}

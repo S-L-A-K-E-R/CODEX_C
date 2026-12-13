@@ -27,11 +27,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Complete this optional adventure.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Convert the departure time into total minutes.",
-      "Add the duration and take remainder modulo 1440.",
-      "Use /60, %60, and printf %02d to format HH:MM."
-    ],
     "minutes": 15,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -69,11 +64,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Complete this optional adventure.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Keep the complete minute total before taking its remainder.",
-      "Whole days equal total / 1440.",
-      "Print days after the existing arrival time."
-    ],
     "minutes": 25,
     "base": "itinerary-clock",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -106,11 +96,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Complete this optional adventure.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use a while loop that stops when value == 1.",
-      "Test parity with value % 2.",
-      "Increment steps after each transformation."
-    ],
     "minutes": 15,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -148,11 +133,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Complete this optional adventure.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Initialise peak to the starting number.",
-      "After each update, compare the new value against peak.",
-      "Print peak after the existing step count."
-    ],
     "minutes": 25,
     "base": "collatz-trail",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -185,11 +165,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Complete this optional adventure.\n    return 0;\n}\n"
     },
-    "hints": [
-      "The outer loop controls the rows.",
-      "The inner loop prints W characters on each row.",
-      "Print a newline after each row."
-    ],
     "minutes": 15,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -227,11 +202,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Complete this optional adventure.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Keep both loops and the newline.",
-      "A cell is on the border if row==0, col==0, row==H-1, or col==W-1.",
-      "Print '.' only when all four border conditions are false."
-    ],
     "minutes": 25,
     "base": "text-tile",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
@@ -264,11 +234,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Complete this optional adventure.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Read N values into an array.",
-      "Compare each cell i with the previous one, starting at i=1.",
-      "Increment a counter when a[i] == a[i-1]."
-    ],
     "minutes": 15,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
@@ -306,11 +271,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Complete this optional adventure.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use a current run length starting at 1.",
-      "On equality, increment the run; otherwise reset it to 1.",
-      "Keep the maximum run encountered."
-    ],
     "minutes": 25,
     "base": "adjacent-readings",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
@@ -343,11 +303,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Complete this optional adventure.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Use char text[31] and scanf(\"%30s\", text).",
-      "Walk through the string until '\\0'.",
-      "For 'a'..'z', subtract 'a' and add 'A'."
-    ],
     "minutes": 15,
     "base": null,
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
@@ -385,11 +340,6 @@
     "starter": {
       "main.c": "#include <stdio.h>\n\nint main(void) {\n    // TODO: Complete this optional adventure.\n    return 0;\n}\n"
     },
-    "hints": [
-      "Keep the lowercase conversion.",
-      "Also detect 'A'..'Z' and convert them to lowercase.",
-      "Use mutually exclusive if/else if cases so a converted letter is not converted again."
-    ],
     "minutes": 25,
     "base": "case-swaps",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"

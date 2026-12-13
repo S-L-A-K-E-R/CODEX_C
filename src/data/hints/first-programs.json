@@ -1,0 +1,146 @@
+{
+  "hello-world": {
+    "en": [
+      "You need one printf call inside main.",
+      "Put the message between double quotes.",
+      "Finish the message with \\n, then close the parentheses and add a semicolon."
+    ],
+    "fr": [
+      "Place un appel à printf dans main.",
+      "Entoure le message de guillemets doubles.",
+      "Termine le message par \\n, puis ferme les guillemets et la parenthèse et ajoute un point-virgule."
+    ]
+  },
+  "boarding-pass": {
+    "en": [
+      "Sketch one row for each of the three messages.",
+      "End the title and passenger rows with \\n inside the quotes.",
+      "Check the space after each colon and the lowercase words learner and ready."
+    ],
+    "fr": [
+      "Prévois une ligne par message, donc trois lignes.",
+      "Termine le titre et la ligne du passager par \\n dans les guillemets.",
+      "Vérifie l’espace après chaque deux-points et les minuscules de learner et ready."
+    ]
+  },
+  "personal-pass": {
+    "en": [
+      "Only the passenger line changes with the input.",
+      "Read an int with %d and its address before printing the pass.",
+      "Replace learner with %d and pass the number itself to printf."
+    ],
+    "fr": [
+      "Seule la ligne du passager dépend de la saisie.",
+      "Lis un int avec %d et son adresse avant d’afficher le billet.",
+      "Remplace learner par %d et passe le nombre lui-même à printf."
+    ]
+  },
+  "tiny-banner": {
+    "en": [
+      "Copy the same border above and below the title.",
+      "Count eight = signs, then start a new line with \\n.",
+      "C and MODE need one space between them. Outer padding is optional."
+    ],
+    "fr": [
+      "Reprends la même bordure en haut et en bas.",
+      "Compte huit signes = puis passe à la ligne avec \\n.",
+      "Garde une espace entre C et MODE. Les espaces aux bords sont facultatives."
+    ]
+  },
+  "hello-guests": {
+    "en": [
+      "Each initial fits in a char.",
+      "A space before %c tells scanf to skip whitespace.",
+      "Try giving the same initial twice. You still need two lines."
+    ],
+    "fr": [
+      "Une initiale tient dans un char.",
+      "Une espace avant %c demande à scanf de sauter les blancs.",
+      "Essaie deux initiales identiques. Il faut quand même deux lignes."
+    ]
+  },
+  "banner-badge": {
+    "en": [
+      "Only the middle line depends on the input.",
+      "The width in %2d reserves two positions.",
+      "Use %02d to fill an unused position with a zero."
+    ],
+    "fr": [
+      "Seule la ligne centrale dépend de la saisie.",
+      "Dans %2d, la largeur réserve deux positions.",
+      "Utilise %02d pour remplir une position libre avec un zéro."
+    ]
+  },
+  "terminal-help": {
+    "en": [
+      "Use printf with escape sequences.",
+      "\\t creates a tab and \\n a new line.",
+      "\\\" inserts a literal double quote."
+    ],
+    "fr": [
+      "Repère la ligne qui commence en retrait.",
+      "Place \\t juste avant Run et sépare les lignes avec \\n.",
+      "Pour afficher les guillemets de Keep coding, écris \\\" de chaque côté dans la chaîne."
+    ]
+  },
+  "terminal-help-gold": {
+    "en": [
+      "Keep the original escaped literals.",
+      "Read one char with scanf and %c.",
+      "Use %c in the final line."
+    ],
+    "fr": [
+      "Conserve les trois lignes d’aide, y compris la tabulation.",
+      "Lis une seule lettre dans un char avec le format \" %c\".",
+      "Après le dernier guillemet affiché, passe à la ligne et imprime la lettre avec %c après Mode."
+    ]
+  },
+  "terminal-receipt": {
+    "en": [
+      "Use fixed text with printf.",
+      "Use spaces or a tab between the item label and quantity; keep both digits together.",
+      "Place a newline after each row."
+    ],
+    "fr": [
+      "Utilise printf pour afficher le texte fixe.",
+      "Sépare le nom de la quantité par des espaces ou une tabulation ; garde les deux chiffres ensemble.",
+      "Place un retour à la ligne après chaque ligne du ticket."
+    ]
+  },
+  "terminal-receipt-gold": {
+    "en": [
+      "Keep the labels and separate the columns with spaces or tabs.",
+      "Read two integers with scanf.",
+      "Use %02d to pad with zeroes."
+    ],
+    "fr": [
+      "Conserve les noms et sépare les colonnes par des espaces ou des tabulations.",
+      "Lis deux entiers avec scanf.",
+      "Utilise %02d pour afficher les zéros initiaux."
+    ]
+  },
+  "final-first-programs": {
+    "en": [
+      "Use one scanf to read both numbers.",
+      "Print each label exactly with printf.",
+      "Check spaces, capitalisation and the final newline."
+    ],
+    "fr": [
+      "Sépare les deux lignes fixes des deux lignes variables.",
+      "Dans scanf, prévois deux %d et les adresses du jour puis de la salle.",
+      "Compte quatre lignes. Ready to code! vient après Room."
+    ]
+  },
+  "final-first-programs-gold": {
+    "en": [
+      "Read three integers instead of two.",
+      "Keep the original output in the same order.",
+      "Insert only the new Seat: S line before the closing line."
+    ],
+    "fr": [
+      "Le siège est une troisième donnée, distincte de la salle.",
+      "Ajoute une conversion entière après les deux premières et vérifie que scanf renvoie 3.",
+      "Insère Seat entre Room et Ready to code!, pour obtenir cinq lignes."
+    ]
+  }
+}

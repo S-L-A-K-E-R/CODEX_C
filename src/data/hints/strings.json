@@ -1,0 +1,170 @@
+{
+  "word-length": {
+    "en": [
+      "A C word ends with a byte that is not part of its length.",
+      "Start at index zero and advance until the byte equals '\\0'.",
+      "At the terminator the index is already the count. Test a one-letter word."
+    ],
+    "fr": [
+      "Un mot en C se termine par un octet exclu de sa longueur.",
+      "Pars de l’indice zéro et avance jusqu’à l’octet '\\0'.",
+      "À la fin, l’indice du terminateur est déjà la longueur. Teste un mot d’une lettre."
+    ]
+  },
+  "mirror-word": {
+    "en": [
+      "Pair the first character with the last actual letter.",
+      "Move both indexes inward until they meet or cross.",
+      "One mismatch is enough for NO. Wait until all pairs match before printing YES."
+    ],
+    "fr": [
+      "Associe la première lettre à la dernière lettre réelle.",
+      "Rapproche les deux indices jusqu’à leur rencontre ou leur croisement.",
+      "Une seule différence suffit pour NO. Attends la fin des comparaisons pour afficher YES."
+    ]
+  },
+  "word-profile": {
+    "en": [
+      "Count every letter for length but only selected letters for vowels.",
+      "Normalize ASCII case before testing membership.",
+      "This profile includes y. Try Yy and expect length 2 and vowel count 2."
+    ],
+    "fr": [
+      "Chaque lettre augmente la longueur, seules certaines augmentent le nombre de voyelles.",
+      "Ramène les lettres à la même casse avant le test.",
+      "Ici, y compte. Pour Yy, attends une longueur de 2 et deux voyelles."
+    ]
+  },
+  "reverse-word": {
+    "en": [
+      "Leave the terminator where it is.",
+      "Swap the letters at i and length−1−i using a temporary char.",
+      "Stop halfway. Visiting each pair twice would undo the reversal."
+    ],
+    "fr": [
+      "Laisse le terminateur à sa place.",
+      "Échange les lettres en i et longueur−1−i avec un char temporaire.",
+      "Arrête à mi-chemin. Un deuxième échange de chaque paire annulerait le premier."
+    ]
+  },
+  "mirror-sign": {
+    "en": [
+      "Make a second buffer containing only letters.",
+      "Use the same case for every stored letter.",
+      "Test a sign with hyphens at both ends."
+    ],
+    "fr": [
+      "Construis un deuxième tableau qui contient seulement les lettres.",
+      "Range toutes ces lettres dans la même casse.",
+      "Essaie une enseigne avec des traits d’union aux deux extrémités."
+    ]
+  },
+  "reverse-label": {
+    "en": [
+      "Locate the separator first.",
+      "Reuse one helper that reverses an inclusive range.",
+      "Empty ranges should perform no swaps."
+    ],
+    "fr": [
+      "Repère d’abord le séparateur.",
+      "Réutilise une fonction qui inverse un intervalle inclusif.",
+      "Un intervalle vide ne demande aucun échange."
+    ]
+  },
+  "vowel-scanner": {
+    "en": [
+      "Read safely using %63s.",
+      "Scan until the null terminator.",
+      "Compare after converting to lowercase."
+    ],
+    "fr": [
+      "Parcours le mot jusqu’au caractère nul.",
+      "Ramène chaque lettre en minuscule avant le test.",
+      "Ici seules a, e, i, o et u comptent. Teste Y puis A."
+    ]
+  },
+  "vowel-scanner-gold": {
+    "en": [
+      "Keep the vowel test unchanged.",
+      "Count each non-vowel as a consonant.",
+      "Use two separate counters."
+    ],
+    "fr": [
+      "Traite chaque lettre une seule fois.",
+      "Si elle appartient aux cinq voyelles, incrémente leur compteur. Sinon, augmente celui des consonnes.",
+      "Vérifie que la somme des deux compteurs donne la longueur du mot."
+    ]
+  },
+  "palindrome-word": {
+    "en": [
+      "Find the string length.",
+      "Compare characters from the two ends.",
+      "Stop as soon as a pair differs."
+    ],
+    "fr": [
+      "Compare la première et la dernière lettre sans changer la casse.",
+      "Réduis l’intervalle d’une position à chaque extrémité.",
+      "Une paire différente suffit pour NO. Essaie Aa."
+    ]
+  },
+  "palindrome-word-gold": {
+    "en": [
+      "Read the full line using fgets.",
+      "Scan inward using left/right indexes, skipping spaces.",
+      "Compare corresponding letters using tolower."
+    ],
+    "fr": [
+      "Lis une ligne entière avec fgets pour conserver les espaces.",
+      "Ignore le retour à la ligne et saute les espaces des deux côtés avant de comparer.",
+      "Ramène les lettres à la même casse et contrôle le croisement des indices après chaque saut."
+    ]
+  },
+  "final-strings": {
+    "en": [
+      "Read the token with scanf(\"%39s\", text).",
+      "Walk until the null character is reached.",
+      "Use comparisons for digits and vowels in either case."
+    ],
+    "fr": [
+      "Prévois 40 cases pour 39 caractères et le terminateur.",
+      "À chaque caractère, incrémente la longueur et distingue les chiffres de '0' à '9'.",
+      "Pour les voyelles, accepte les deux casses de a, e, i, o, u. Les chiffres comptent aussi dans la longueur."
+    ]
+  },
+  "final-strings-gold": {
+    "en": [
+      "Keep a counter for repeated adjacent characters.",
+      "Reset the counter when the current character changes.",
+      "Track the maximum; a one-character word has a run of 1."
+    ],
+    "fr": [
+      "Garde le caractère précédent dans sa casse originale.",
+      "À chaque changement, recommence la série à 1.",
+      "Compare la série au record même sur le dernier caractère. Aa donne deux séries distinctes."
+    ]
+  },
+  "case-swaps": {
+    "en": [
+      "Use char text[31] and scanf(\"%30s\", text).",
+      "Walk through the string until '\\0'.",
+      "For 'a'..'z', subtract 'a' and add 'A'."
+    ],
+    "fr": [
+      "Prévois une case de plus que les 30 caractères possibles.",
+      "Ne transforme que les caractères entre 'a' et 'z'.",
+      "Le décalage de 'a' à 'A' fonctionne pour chaque minuscule ASCII. Vérifie que 123 reste intact."
+    ]
+  },
+  "case-swaps-gold": {
+    "en": [
+      "Keep the lowercase conversion.",
+      "Also detect 'A'..'Z' and convert them to lowercase.",
+      "Use mutually exclusive if/else if cases so a converted letter is not converted again."
+    ],
+    "fr": [
+      "Décide de la transformation à partir du caractère initial.",
+      "Utilise deux branches exclusives pour éviter de convertir deux fois la même lettre.",
+      "Inverse le décalage pour les majuscules et laisse les chiffres inchangés."
+    ]
+  }
+}
