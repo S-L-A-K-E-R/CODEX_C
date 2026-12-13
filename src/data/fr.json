@@ -15,7 +15,7 @@
         ],
         [
           "Lire une valeur",
-          "scanf(\"%d\", &value) lit un entier et le place dans une variable déjà déclarée. Le symbole & donne son adresse. Vérifie la valeur renvoyée par scanf avant d’utiliser la saisie. Dans cet atelier, entre toutes les données avant de cliquer sur Exécuter."
+          "scanf(\"%d\", &value) lit un entier et le place dans une variable déjà déclarée. Le symbole & donne son adresse. Vérifie la valeur renvoyée par scanf avant d’utiliser la saisie. Clique sur Exécuter, saisis une valeur dans la console et valide avec Entrée. EOF signale la fin de la saisie."
         ]
       ]
     },

@@ -109,3 +109,29 @@ if (trapped.results[0]?.exitCode !== 134)
 console.log(
   "PASS: syntax errors, long UTF-8 stdin, output flood, sparse-file allocation, and runtime traps.",
 );
+
+// Exercise the actual WASI reads, including a partial line, non-ASCII and EOF.
+const prompts:string[]=[];
+const answers=["12 34\n","été\n",null];
+let terminalOutput="";
+const interactive=await engine.run({
+ files:{"main.c":`#include <stdio.h>
+int main(void){
+ int a,b;
+ printf("A+B? ");
+ if(scanf("%d%d",&a,&b)!=2)return 3;
+ printf("Sum=%d\\n",a+b);
+ getchar();
+ int c;
+ while((c=getchar())!=EOF)putchar(c);
+ return 7;
+}`}, inputs:[""]
+},undefined,undefined,{
+ read:async prompt=>{prompts.push(prompt);return answers.shift()??null;},
+ write:text=>{terminalOutput=text;}
+});
+if(prompts.length!==3||prompts[0]!=="A+B? "||prompts[1]!=="A+B? 12 34\nSum=46\n"||
+ terminalOutput!==prompts[1]+"été\nété\n"||interactive.results[0]?.exitCode!==7||
+ interactive.results[0].stdout!=="A+B? Sum=46\nété\n")
+ throw Error("Interactive terminal regression: "+JSON.stringify({prompts,terminalOutput,interactive}));
+console.log("PASS live terminal, UTF-8, EOF, exit status and separate output.");

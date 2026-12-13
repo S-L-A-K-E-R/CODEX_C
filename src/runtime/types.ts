@@ -29,6 +29,7 @@ export interface RunRequest {
   files: Record<string, string>;
   inputs: string[];
   assetBase: string;
+  interactive?: boolean;
 }
 export interface RunResponse {
   results: ProgramResult[];

@@ -32,7 +32,9 @@ Snapshot the source and input before a run. A new dedicated module worker loads 
 
 Every test starts with a fresh copy of user files, without the compiler filesystem or output from another case. The worker returns exit status, stdout, stderr and generated text files. The UI verifies that the source has not changed before awarding completion.
 
-Prepared stdin avoids a requirement for SharedArrayBuffer and special cross-origin-isolation response headers. It also means the initial terminal is not a live prompt/reply session.
+Run uses an interactive terminal. The worker suspends fd_read using WebAssembly JSPI, requests a line and resumes the same instance. A small extra translation unit disables stdout buffering so prompts appear even without a newline. Enter commits a line, Ctrl+D or EOF ends input. The transcript includes echoed text, while program stdout stays separate. Stop terminates the worker. The three-second execution budget pauses for human input. New terminal text is ephemeral. Existing backups retain their legacy input field.
+
+Browsers without JSPI show a compatibility label. They rerun the compiled module in a fresh virtual filesystem with recorded lines, up to 256 lines, and abort on divergent prompt history. Time-dependent and random programs may diverge in this mode. Neither mode requires cross-origin isolation. Check solution uses fixed test data, the original buffering and independent per-case limits.
 
 ## Pinned toolchain
 
