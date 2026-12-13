@@ -17,7 +17,7 @@ interface Props {
   source: string;
   filename: string;
   diagnostics: string;
-  exercise?: Exercise;
+  exercise?: Pick<Exercise, "brief"> & { hints: string[] };
   failedCase?: number;
   hintCount: number;
   reveal: () => void;
