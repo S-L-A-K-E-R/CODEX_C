@@ -1,5 +1,3 @@
-import { TerminalPrompt } from "../components/TerminalPrompt.tsx";
-import type { Prompt } from "../runtime/client.ts";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -41,6 +39,8 @@ import {
 } from "../state/store.ts";
 import { lockedBy } from "../state/path.ts";
 import { markComplete, recordComparison, now } from "../state/progress.ts";
+import { TerminalPrompt } from "../components/TerminalPrompt.tsx";
+import type { Prompt } from "../runtime/client.ts";
 import { runProgram, stopProgram } from "../runtime/client.ts";
 import {
   matchesOutput,
