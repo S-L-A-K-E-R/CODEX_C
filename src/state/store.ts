@@ -11,6 +11,7 @@ import {
   type Draft,
 } from "./progress.ts";
 let state = freshProgress();
+let lastPersisted: string | null = null;
 let issue = "";
 let storageBlocked = false;
 let capacityIssue = false;
@@ -18,6 +19,7 @@ let persistenceFailed = false;
 try {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) state = parseBackup(saved);
+  lastPersisted = saved;
 } catch {
   issue =
     "Your saved data could not be read. It has been preserved. Export recovery data in Settings before replacing it.";
@@ -36,7 +38,9 @@ export function updateProgress(fn: (state: Progress) => Progress) {
   if (!storageBlocked)
     try {
       const disk = localStorage.getItem(STORAGE_KEY);
-      if (disk) current = mergeProgress(current, parseBackup(disk));
+      // Keep the cross-tab check, skip parsing and merging our own last write.
+      if (disk && disk !== lastPersisted)
+        current = mergeProgress(current, parseBackup(disk));
     } catch {
       storageBlocked = true;
       issue =
@@ -60,7 +64,9 @@ export function updateProgress(fn: (state: Progress) => Progress) {
   state = candidate;
   if (!storageBlocked)
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const serialized = JSON.stringify(state);
+      localStorage.setItem(STORAGE_KEY, serialized);
+      lastPersisted = serialized;
       persistenceFailed = false;
       if (!capacityIssue) issue = "";
     } catch {

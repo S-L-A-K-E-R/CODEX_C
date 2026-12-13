@@ -339,6 +339,7 @@ export class CEngine {
         stdout: run.stdout,
         stderr: run.stderr,
         exitCode: run.exitCode,
+        durationMs: run.durationMs,
         files,
       });
     }
