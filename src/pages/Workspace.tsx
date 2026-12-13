@@ -93,6 +93,7 @@ export function Workspace({ id }: { id: string }) {
     [checks, setChecks] = useState<CheckResult[]>([]),
     [verified, setVerified] = useState(false),
     [showMetrics, setShowMetrics] = useState(false);
+  const [newAward, setNewAward] = useState(false);
   const [reset, setReset] = useState(false),
     [newFile, setNewFile] = useState(false),
     [newName, setNewName] = useState("helpers.h"),
@@ -197,6 +198,7 @@ export function Workspace({ id }: { id: string }) {
       if (passed && unchanged) {
         const measured = result.results.reduce((sum, r) => sum + (r.durationMs ?? 0), 0) / Math.max(1, result.results.length);
         const metrics = { ...analyzeSource(snapshot.files), timeMs: Math.min(180000, Math.max(0, measured)), recordedAt: now() };
+        setNewAward(!readProgress().completed[id]);
         updateProgress((s) => recordComparison(markComplete(s, id), id, metrics));
         setShowMetrics(true);
         setVerified(true);
@@ -340,7 +342,7 @@ export function Workspace({ id }: { id: string }) {
         </div>
         {exercise && <Badge kind={exercise.kind} />}
         {exercise && progress.comparisons[id] && (
-          <button className="workspace-metrics-link" onClick={() => setShowMetrics(true)} title={t("Open solution comparison")}>
+          <button className="workspace-metrics-link" onClick={() => {setNewAward(false); setShowMetrics(true);}} title={t("Open solution comparison")}>
             <Award size={15}/><span>{t("Analysis")}</span><TinyMedals id={id} stats={progress.comparisons[id]}/>
           </button>
         )}
@@ -968,8 +970,8 @@ export function Workspace({ id }: { id: string }) {
         <span>{t("Esc then Tab to leave editor")}</span>
       </footer>
       {showMetrics && exercise && progress.comparisons[id] && (
-        <Modal title={t("Challenge completed · Solution analysis")} onClose={() => setShowMetrics(false)}>
-          <ChallengeMetrics id={id} stats={progress.comparisons[id]} onClose={() => setShowMetrics(false)}/>
+        <Modal title={t("Challenge complete")} onClose={() => setShowMetrics(false)}>
+          <ChallengeMetrics newAward={newAward} id={id} stats={progress.comparisons[id]} onClose={() => setShowMetrics(false)}/>
         </Modal>
       )}
       {reset && (
