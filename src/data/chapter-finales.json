@@ -5,7 +5,7 @@
     "title": "The check-in kiosk",
     "kind": "core",
     "finale": true,
-    "brief": "Build a complete check-in screen. Read a day number and a room number, then print the three-line boarding information with exact labels and newlines.",
+    "brief": "Build a complete check-in screen. Read a day number and a room number, then print the four-line boarding information with exact labels and newlines.",
     "input": "Two integers: day (0–31), room (0–999).",
     "output": "Exactly: CODEX C / CHECK-IN, then Day: D, Room: R, Ready to code! (one line each).",
     "tests": [

@@ -148,7 +148,7 @@ function catalogue(
 }
 
 type ExerciseText = Pick<Exercise, "title" | "brief" | "input" | "output"> & {
-  hints?: string[];
+  hints: string[];
 };
 const frenchExercises: Record<string, ExerciseText> = {
   ...fr.exercises,
@@ -169,7 +169,7 @@ export const courses = {
     })),
     exercises.map((e) => {
       const text = frenchExercises[e.id];
-      return { ...e, ...text, hints: text.hints ?? fr.defaultHints };
+      return { ...e, ...text };
     }),
     projects.map((p) => ({
       ...p,

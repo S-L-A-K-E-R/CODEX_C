@@ -5,9 +5,9 @@
     "input": "Deux entiers : jour (0–31), salle (0–999).",
     "output": "Les lignes CODEX C / CHECK-IN, Day: D, Room: R et Ready to code!, dans cet ordre.",
     "hints": [
-      "Use one scanf to read both numbers.",
-      "Print each label exactly with printf.",
-      "Check spaces, capitalisation and the final newline."
+      "Sépare les deux lignes fixes des deux lignes variables.",
+      "Dans scanf, prévois deux %d et les adresses du jour puis de la salle.",
+      "Compte quatre lignes. Ready to code! vient après Room."
     ]
   },
   "final-first-programs-gold": {
@@ -16,9 +16,9 @@
     "input": "Trois entiers : jour, salle et siège, dans les mêmes intervalles.",
     "output": "Les mêmes lignes, avec Seat: S juste avant Ready to code!.",
     "hints": [
-      "Read three integers instead of two.",
-      "Keep the original output in the same order.",
-      "Insert only the new Seat: S line before the closing line."
+      "Le siège est une troisième donnée, distincte de la salle.",
+      "Ajoute une conversion entière après les deux premières et vérifie que scanf renvoie 3.",
+      "Insère Seat entre Room et Ready to code!, pour obtenir cinq lignes."
     ]
   },
   "final-variables": {
@@ -27,9 +27,9 @@
     "input": "Trois entiers : distance (0–1000 km), vitesse (1–200 km/h), tarif (0–100 centimes/km).",
     "output": "travel=Hh Mm cost=Cc ; minutes = distance*60/vitesse, en division entière.",
     "hints": [
-      "First calculate the total number of travel minutes.",
-      "Use /60 and %60 to split the time.",
-      "Multiply distance by fare to obtain cents."
+      "Calcule le trajet en minutes et le prix en centimes séparément.",
+      "Multiplie la distance par 60 avant la division entière par la vitesse.",
+      "Sépare les minutes en groupes de 60 et multiplie le tarif par la distance."
     ]
   },
   "final-variables-gold": {
@@ -38,9 +38,9 @@
     "input": "Les trois entiers initiaux et un pourcentage de frais (0–20).",
     "output": "travel=Hh Mm cost=Cc total=Tc ; T=C+(C*pourcentage/100) en entiers.",
     "hints": [
-      "Keep the original time calculation.",
-      "Calculate the service charge with integer division.",
-      "Add it to cost; print both cost and total."
+      "Le supplément porte sur le prix du trajet, pas sur sa durée.",
+      "Multiplie les centimes par le pourcentage avant de diviser par 100.",
+      "Garde cost inchangé et additionne le supplément tronqué uniquement pour total."
     ]
   },
   "final-decisions": {
@@ -49,9 +49,9 @@
     "input": "Trois entiers : âge (0–100), badge (0/1), heure (0–23).",
     "output": "access=YES fee=F si autorisé, sinon access=NO fee=0.",
     "hints": [
-      "Combine badge, age and opening hours with &&.",
-      "Use if/else to choose the access branch.",
-      "Select the fee only after granting access."
+      "Distingue la permission d’entrer du prix à payer.",
+      "Combine badge, âge minimal et horaire de 8 inclus à 20 exclu.",
+      "Le tarif réduit concerne les visiteurs admis de 16 et 17 ans. Un refus coûte zéro."
     ]
   },
   "final-decisions-gold": {
@@ -60,9 +60,9 @@
     "input": "Quatre entiers : âge, badge, heure, jour de la semaine (1–7).",
     "output": "Même sortie, puis category=YOUTH, ADULT ou CLOSED.",
     "hints": [
-      "Add weekday <= 5 to the opening condition.",
-      "Keep the original fee decisions.",
-      "Use CLOSED when denied; otherwise choose the category from age."
+      "Ajoute le jour à la condition d’admission.",
+      "Les jours 6 et 7 ferment le guichet même avec un badge.",
+      "Choisis CLOSED pour tout refus. Sinon, sépare YOUTH et ADULT à 18 ans."
     ]
   },
   "final-loops": {
@@ -71,9 +71,9 @@
     "input": "N (1–25), puis N entiers dans [-100,100].",
     "output": "even_sum=S negatives=C.",
     "hints": [
-      "Use a for loop to read N numbers one by one.",
-      "Check value > 0 and value % 2 == 0.",
-      "Increase the negative counter only when value < 0."
+      "Traite chaque mesure dès sa lecture.",
+      "Additionne une valeur seulement si elle est positive et que son reste par 2 vaut zéro.",
+      "Pour une valeur négative, ajoute un au compteur, même si elle est paire."
     ]
   },
   "final-loops-gold": {
@@ -82,9 +82,9 @@
     "input": "Identique au défi initial.",
     "output": "even_sum=S negatives=C longest=L.",
     "hints": [
-      "Maintain a current positive run and a maximum.",
-      "Reset current run on a nonpositive number.",
-      "Update maximum after every positive value."
+      "Sépare la longueur de la série en cours du record.",
+      "Zéro et les valeurs négatives coupent la série, les impairs positifs la prolongent.",
+      "Actualise le record à chaque ajout pour inclure une série qui se termine à la dernière mesure."
     ]
   },
   "final-arrays": {
@@ -93,9 +93,9 @@
     "input": "N (1–20), puis N entiers de -100 à 100.",
     "output": "min=A max=B first_max=I.",
     "hints": [
-      "Read all values into an int array.",
-      "Initialise min/max from the first element.",
-      "Use > (not >=) when updating the maximum's index."
+      "Initialise les deux extrêmes avec la première lecture et son indice zéro.",
+      "Parcours les autres valeurs une seule fois.",
+      "Pour conserver la première position en cas d’égalité, ne remplace le maximum que sur une hausse stricte."
     ]
   },
   "final-arrays-gold": {
@@ -104,9 +104,9 @@
     "input": "Identique au défi initial.",
     "output": "min=A max=B first_max=I above_avg=C.",
     "hints": [
-      "Accumulate a sum while reading the array.",
-      "Divide by N using integer division.",
-      "Make another pass to count values greater than that average."
+      "Cumule aussi la somme pendant le premier passage.",
+      "Calcule la moyenne entière après les N lectures, avec troncature vers zéro.",
+      "Refais un passage et compte uniquement les valeurs strictement au-dessus de cette moyenne."
     ]
   },
   "final-functions": {
@@ -115,9 +115,9 @@
     "input": "Trois entiers dans [-20,120].",
     "output": "average=A result=PASS ou average=A result=FAIL.",
     "hints": [
-      "Implement clampScore using if conditions.",
-      "Apply clampScore to every input before averaging.",
-      "Use integer division by three; compare mean with 50."
+      "Ramène chaque note entre 0 et 100 avant le calcul.",
+      "Transmets les trois retours de clampScore à average3.",
+      "Divise la somme entière par trois. Une moyenne égale à 50 suffit pour PASS."
     ]
   },
   "final-functions-gold": {
@@ -126,9 +126,9 @@
     "input": "Les mêmes trois entiers.",
     "output": "average=A result=PASS/FAIL median=M.",
     "hints": [
-      "The three values are already clamped.",
-      "The median is the middle value after comparing three numbers.",
-      "Use a dedicated median3 function and preserve the original result."
+      "Utilise les trois notes déjà bornées.",
+      "La médiane est la valeur restante après retrait d’un minimum et d’un maximum.",
+      "Teste deux notes identiques. Pour 80, 80 et 10, la médiane vaut 80."
     ]
   },
   "final-pointers": {
@@ -137,9 +137,9 @@
     "input": "Trois entiers : coordonnées a, b, puis décalage ; chacun dans [-100,100].",
     "output": "a=A b=B, après tri et décalage.",
     "hints": [
-      "Define swap with two int* parameters.",
-      "Compare the variables and swap through their addresses.",
-      "Shift the ordered values by passing their addresses too."
+      "Ordonne les coordonnées avant le décalage.",
+      "Passe leurs adresses à swap si la première dépasse la seconde.",
+      "Appelle shift une fois par adresse avec le même delta, même négatif."
     ]
   },
   "final-pointers-gold": {
@@ -148,9 +148,9 @@
     "input": "Quatre entiers : a, b, c, puis décalage ; chacun dans [-100,100].",
     "output": "a=A b=B c=C span=S, après tri et décalage.",
     "hints": [
-      "Use repeated pairwise swaps to order three values.",
-      "Shift every ordered value via shift(int*,int).",
-      "The span is c-a after sorting (it does not depend on delta)."
+      "Trois comparaisons conditionnelles suffisent pour ordonner trois positions.",
+      "Après les paires a,b puis b,c, revérifie a,b et décale les trois coordonnées.",
+      "La différence entre le maximum et le minimum reste constante après translation."
     ]
   },
   "final-strings": {
@@ -159,9 +159,9 @@
     "input": "Un mot ASCII alphanumérique non vide de 1 à 39 caractères.",
     "output": "length=L vowels=V digits=D.",
     "hints": [
-      "Read the token with scanf(\"%39s\", text).",
-      "Walk until the null character is reached.",
-      "Use comparisons for digits and vowels in either case."
+      "Prévois 40 cases pour 39 caractères et le terminateur.",
+      "À chaque caractère, incrémente la longueur et distingue les chiffres de '0' à '9'.",
+      "Pour les voyelles, accepte les deux casses de a, e, i, o, u. Les chiffres comptent aussi dans la longueur."
     ]
   },
   "final-strings-gold": {
@@ -170,9 +170,9 @@
     "input": "Le même type de mot.",
     "output": "length=L vowels=V digits=D run=R.",
     "hints": [
-      "Keep a counter for repeated adjacent characters.",
-      "Reset the counter when the current character changes.",
-      "Track the maximum; a one-character word has a run of 1."
+      "Garde le caractère précédent dans sa casse originale.",
+      "À chaque changement, recommence la série à 1.",
+      "Compare la série au record même sur le dernier caractère. Aa donne deux séries distinctes."
     ]
   },
   "final-structures": {
@@ -181,9 +181,9 @@
     "input": "N (1–10), puis N couples : identifiant (1–999) et poids (0–100).",
     "output": "winner=ID weight=W.",
     "hints": [
-      "Represent each parcel as a struct and create an array.",
-      "Remember the index of the best parcel seen so far.",
-      "Use a second comparison to break weight ties by id."
+      "Choisis une fiche entière comme colis candidat.",
+      "Préfère toujours le poids le plus élevé.",
+      "Seulement à poids égal, remplace le candidat si le nouvel identifiant est plus petit."
     ]
   },
   "final-structures-gold": {
@@ -192,9 +192,9 @@
     "input": "N (1–10), puis N triplets : identifiant, poids et priorité (0–3).",
     "output": "winner=ID weight=W priority=P.",
     "hints": [
-      "Add the priority member to the structure.",
-      "Compare priority before comparing weight.",
-      "Use id to break the final tie consistently."
+      "Compare les priorités avant les poids.",
+      "Ne compare les poids qu’à priorité égale.",
+      "Si les deux champs sont égaux, le plus petit identifiant gagne. Conserve les trois champs ensemble."
     ]
   },
   "final-dynamic-memory": {
@@ -203,9 +203,9 @@
     "input": "N (1–20), puis N entiers dans [-100,100].",
     "output": "sum=S min=A max=B.",
     "hints": [
-      "Allocate N integers with malloc and check for NULL.",
-      "Read each value into the allocated array.",
-      "Find sum/min/max, then free exactly once."
+      "Réserve N entiers et vérifie le retour avant toute lecture.",
+      "Initialise les deux extrêmes à la première note, même négative.",
+      "Ajoute chaque note une fois seulement à la somme et libère le bloc après les calculs."
     ]
   },
   "final-dynamic-memory-gold": {
@@ -214,9 +214,9 @@
     "input": "N (1–20), N entiers, puis M (1–10) et M entiers ; N+M <= 30.",
     "output": "count=N sum=S min=A max=B, où N est le total des notes.",
     "hints": [
-      "Read M after the first N elements.",
-      "Store realloc's result in a temporary pointer and check it.",
-      "Fill new positions and compute statistics over all N+M elements."
+      "Lis M après le premier groupe, puis calcule la taille totale en octets.",
+      "Conserve le pointeur initial jusqu’au succès de realloc et remplis à partir de N.",
+      "Parcours les N+M notes pour les trois statistiques puis libère le bloc final."
     ]
   },
   "final-modular": {
@@ -225,9 +225,9 @@
     "input": "Trois entiers dans [-100,100].",
     "output": "min=A max=B.",
     "hints": [
-      "Declare prototypes inside the stats.h include guard.",
-      "Define the helpers in stats.c and include stats.h there.",
-      "Compile main.c and stats.c together; call from main."
+      "Place les deux prototypes à trois paramètres dans la garde de stats.h.",
+      "Dans stats.c, compare deux valeurs puis confronte le résultat à la troisième.",
+      "Depuis main, teste un cas où le troisième entier est le minimum."
     ]
   },
   "final-modular-gold": {
@@ -236,9 +236,9 @@
     "input": "Les mêmes trois entiers.",
     "output": "min=A max=B mean=M spread=S (spread=max-min).",
     "hints": [
-      "Add mean3 and spread3 prototypes to the header.",
-      "Implement mean3 with integer division and spread3 using min3/max3.",
-      "Update main.c without duplicating the module's logic."
+      "Exporte mean3 et spread3 dans la même garde.",
+      "La moyenne utilise une division entière de la somme des trois entrées.",
+      "Réutilise max3 et min3 pour obtenir l’écart dans stats.c."
     ]
   },
   "final-randomness": {
@@ -247,9 +247,9 @@
     "input": "Graine (0–96) et N (1–30).",
     "output": "sum=S sixes=C.",
     "hints": [
-      "Start from the input seed.",
-      "Update state with %97 before each roll.",
-      "Sum all faces and separately count rolls equal to six."
+      "La graine est un état initial, pas le premier lancer.",
+      "À chaque tour, actualise l’état modulo 97 puis calcule la face avec le reste par 6 décalé de 1.",
+      "Ajoute chaque face et incrémente le compteur uniquement pour une face égale à 6."
     ]
   },
   "final-randomness-gold": {
@@ -258,9 +258,9 @@
     "input": "Même graine et nombre de lancers.",
     "output": "sum=S sixes=C first=F streak=L.",
     "hints": [
-      "Save the first roll when i==0.",
-      "Compare each face with the previous one.",
-      "Reset the run on a different face and keep the maximum."
+      "Sauve la première face produite et distingue-la de la face précédente.",
+      "Si la face se répète, prolonge la série. Sinon, repars à 1.",
+      "Mets à jour le maximum après chaque lancer et conserve les compteurs d’origine."
     ]
   },
   "final-files": {
@@ -269,9 +269,9 @@
     "input": "N (1–20), suivi de N entiers dans [-100,100].",
     "output": "total=S positives=C.",
     "hints": [
-      "Open numbers.txt with fopen(...,\"w\") and write N lines.",
-      "Close the write handle before opening for reading.",
-      "Use fscanf on the file, not on stdin, to build the report."
+      "Écris un entier par ligne dans numbers.txt avant le calcul.",
+      "Après réouverture, additionne chaque valeur relue, y compris les négatives.",
+      "Seul le compteur de positifs dépend du signe. Teste un lot entièrement négatif."
     ]
   },
   "final-files-gold": {
@@ -280,9 +280,9 @@
     "input": "Identique au défi initial.",
     "output": "total=S positives=C positive_sum=P.",
     "hints": [
-      "Create positives.txt while reading numbers.txt.",
-      "Only copy values > 0; close both files.",
-      "Reopen positives.txt and sum its values with fscanf."
+      "Pendant la lecture de numbers.txt, garde le total initial et filtre en parallèle.",
+      "Écris dans positives.txt uniquement les valeurs qui augmentent le compteur.",
+      "Ferme puis rouvre ce fichier pour calculer positive_sum indépendamment du total."
     ]
   },
   "final-recursion": {
@@ -291,9 +291,9 @@
     "input": "Un entier N dans [0,999999999].",
     "output": "digits=D sum=S.",
     "hints": [
-      "digitCount has base case n < 10.",
-      "digitSum has base case n < 10.",
-      "For larger n, recurse on n/10 and use n%10 for the last digit."
+      "Pour un nombre à un chiffre, la longueur vaut 1 et la somme vaut ce chiffre.",
+      "Dans les deux fonctions, réduis le problème par division entière par 10.",
+      "Ajoute 1 au compte et le chiffre extrait à la somme. Teste zéro séparément."
     ]
   },
   "final-recursion-gold": {
@@ -302,9 +302,9 @@
     "input": "Même entier N.",
     "output": "digits=D sum=S reverse=R.",
     "hints": [
-      "The reverse function needs an accumulator argument.",
-      "On each step, do acc=acc*10+n%10 and recurse on n/10.",
-      "Stop when n==0; N==0 must also return zero."
+      "Pars d’un accumulateur nul.",
+      "Décale l’accumulateur d’un rang décimal puis ajoute le dernier chiffre extrait.",
+      "Rappelle la fonction sur le quotient par 10. Quand il reste zéro à traiter, renvoie l’accumulateur."
     ]
   },
   "final-data-structures": {
@@ -313,9 +313,9 @@
     "input": "K (0–25), puis K commandes : A X avec X=1–999, ou S. Tous les S sont valides ; file <=25.",
     "output": "waiting=W served=S last=V.",
     "hints": [
-      "Use an array, front index, and count for the circular queue.",
-      "On A, write at (front+count)%32; on S, advance front.",
-      "Push every served ticket onto a stack; last is its top."
+      "Sépare les tickets en attente dans une file et les tickets servis dans une pile.",
+      "Pour S, transfère le ticket de tête au sommet puis avance la tête modulo 32.",
+      "Le dernier servi se lit au sommet de la pile. Si elle est vide, utilise zéro."
     ]
   },
   "final-data-structures-gold": {
@@ -324,9 +324,9 @@
     "input": "K (0–25), puis K commandes : A X, S ou U. Aucun retrait invalide ; file <=25.",
     "output": "waiting=W served=S last=V next=F.",
     "hints": [
-      "Undo works in LIFO order using the served stack.",
-      "Move front backwards modulo 32, then place the popped ticket there.",
-      "Report the next ticket from the queue's front, if present."
+      "U récupère le sommet de la pile des tickets servis.",
+      "Recule la tête avant de réinsérer le ticket. Ajoute 32 avant le modulo pour éviter un indice négatif.",
+      "Actualise les deux tailles puis lis next en tête et last au sommet, avec zéro en cas de vide."
     ]
   }
 }

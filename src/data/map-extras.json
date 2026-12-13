@@ -41,7 +41,7 @@
     "chapter": "variables",
     "title": "The itinerary clock: days travelled",
     "kind": "gold",
-    "brief": "Keep the 24-hour arrival time and also print the number of whole days elapsed since departure.",
+    "brief": "Keep the 24-hour arrival time and also print the number of midnights crossed since departure.",
     "input": "Same three integers.",
     "output": "arrival=HH:MM days=D, where D counts midnight crossings.",
     "tests": [

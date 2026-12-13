@@ -103,9 +103,15 @@ test("French offers the same lessons, exercises and input/output contracts", () 
         translated.input &&
         translated.output,
     );
-    assert.equal((translated.hints ?? fr.defaultHints).length, e.hints.length);
+    assert.equal(translated.hints.length, 3, e.id);
+    assert.notDeepEqual(translated.hints, e.hints, e.id);
+    for (const hint of [...translated.hints, ...e.hints]) assert.ok(hint.trim(), e.id);
     for (const shared of ["starter", "tests", "base", "id", "chapter", "kind"])
       assert.ok(!(shared in translated), e.id + " must share " + shared);
+  }
+  for (const catalogue of [data.exercises, data.exercises.map(e=>fr.exercises[e.id])]) {
+    const ladders = catalogue.map(e=>e.hints.join("\n"));
+    assert.equal(new Set(ladders).size, catalogue.length, "Each exercise needs its own hints");
   }
   const messages: Record<string, string> = JSON.parse(
     readFileSync("src/i18n/fr.json", "utf8"),
