@@ -1,0 +1,242 @@
+.guide-stage {
+  flex: 1;
+  min-height: 70px;
+  position: relative;
+  overflow: hidden;
+}
+.guide-stage .code-editor {
+  height: 100%;
+}
+.guide-space {
+  position: absolute;
+  inset: 4px 12px 5px 5px;
+  pointer-events: none;
+  z-index: 4;
+  --bot: 70px;
+  container-type: size;
+}
+.guide-bot {
+  display: block;
+  position: absolute;
+  pointer-events: auto;
+  width: var(--bot);
+  height: var(--bot);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  isolation: isolate;
+}
+.guide-bot:active {
+  cursor: grabbing;
+}
+.guide-bot:focus-visible {
+  outline: 2px solid #85fddb;
+}
+.guide-orbit {
+  display: block;
+  position: relative;
+}
+:where(.guide-bot[data-roam="true"]:not([aria-expanded="true"])) .guide-orbit {
+  animation: guide-wander 17s ease-in-out infinite;
+}
+.guide-orbit:after {
+  content: "";
+  position: absolute;
+  inset: auto 25% 1px;
+  height: 7px;
+  background: #0fe3b358;
+  filter: blur(4px);
+  border-radius: 100%;
+}
+.guide-mascot {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 6px #00ba9941);
+}
+.guide-float {
+  transform-origin: 50% 50%;
+  animation: guide-bob 3.8s ease-in-out infinite;
+}
+.guide-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: guide-glance 6.7s ease-in-out infinite;
+}
+.guide-alert {
+  position: absolute;
+  top: 3%;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 2px solid #15242b;
+  border-radius: 50%;
+  background: #ffd278;
+  font: bold 13px system-ui;
+  color: #281e09;
+}
+.guide-bot:is(:hover, :focus-within, :active, [aria-expanded="true"])
+  .guide-orbit,
+.guide-stage:focus-within .guide-orbit {
+  animation-play-state: paused;
+}
+.guide-bot:active :is(.guide-float, .guide-orbit) {
+  animation: none;
+}
+.guide-bot:hover .guide-mascot {
+  filter: drop-shadow(0 2px 8px #2effc094);
+}
+@keyframes guide-wander {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  24% {
+    transform: translate(-72%, -36%) rotate(-7deg);
+  }
+  57% {
+    transform: translate(-26%, 4%) rotate(5deg);
+  }
+  76% {
+    transform: translate(5%, -67%) rotate(1deg);
+  }
+}
+@keyframes guide-bob {
+  0%,
+  100% {
+    transform: translateY(-3px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(3px) rotate(3deg);
+  }
+}
+@keyframes guide-glance {
+  0%,
+  100%,
+  49%,
+  54% {
+    transform: translateX(-1px);
+  }
+  25%,
+  74% {
+    transform: translateX(4px);
+  }
+  51%,
+  52% {
+    transform: scaleY(0.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-stage :is(.guide-orbit, .guide-eyes, .guide-float) {
+    animation: none;
+  }
+}
+.guide-tip {
+  margin: 0;
+  pointer-events: auto;
+  position: absolute;
+  max-height: min(100%, 176px);
+  --gap: calc((100% - var(--bot)) * var(--distance) + var(--bot) + 6px);
+  width: min(278px, calc(100% - var(--gap)));
+  top: var(--height);
+  padding: 10px 12px;
+  overflow: auto;
+  background: linear-gradient(125deg, #ecfff9, #c9faea);
+  color: #0e3635;
+  border: 1px solid #97e4ce;
+  border-radius: 17px;
+  box-shadow:
+    0 12px 32px #05151444,
+    inset 0 1px 0 white;
+}
+.guide-left {
+  right: var(--gap);
+}
+.guide-right {
+  left: var(--gap);
+}
+.guide-tip :is(header, footer, button) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.guide-tip header span {
+  margin-right: auto;
+  font-size: 11px;
+  font-weight: 750;
+  color: #246359;
+}
+.guide-tip button {
+  font: 600 12px system-ui;
+  padding: 4px;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.guide-tip p {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 5px 0 10px;
+  overflow-wrap: anywhere;
+}
+.guide-tip footer {
+  flex-wrap: wrap;
+}
+.guide-tip footer button {
+  padding: 7px 10px;
+  background: #ffffffa8;
+  border: 1px solid #98d7c8;
+}
+.guide-tip footer button:first-child {
+  background: #124a42;
+  color: white;
+}
+.guide-tip button:hover {
+  box-shadow: 0 0 0 2px #459f88;
+}
+.cm-line.guide-line {
+  background: linear-gradient(90deg, #39e9b533, #45d6af12);
+  box-shadow: inset 3px 0 #47e5b3;
+}
+.cm-line.guide-review {
+  background: linear-gradient(90deg, #ffbf392d, transparent);
+  box-shadow: inset 3px 0 #ffca64;
+}
+.cm-line.guide-error {
+  background: linear-gradient(90deg, #ff64552d, transparent);
+  box-shadow: inset 3px 0 #ff8a84;
+}
+@container (max-width:480px) {
+  .guide-bot,
+  .guide-tip {
+    --bot: 51px;
+  }
+  .guide-tip {
+    padding: 7px 9px;
+  }
+  .guide-tip p {
+    font-size: 12px;
+  }
+  .guide-tip footer button {
+    padding: 5px;
+  }
+}
+
+@container (max-height: 165px) {
+  .guide-bot,
+  .guide-tip {
+    --bot: 46px;
+  }
+  .guide-stage .guide-orbit {
+    animation: none;
+  }
+}

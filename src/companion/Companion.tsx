@@ -12,9 +12,12 @@ import {
   type Context,
 } from "./coach.ts";
 import { browserModel, options, consult } from "./model.ts";
+import { anchor, type Spotlight } from "./location.ts";
+import { Mascot } from "./Mascot.tsx";
 import "./companion.css";
 
 interface Props {
+  point: (spot: Spotlight) => void;
   source: string;
   filename: string;
   diagnostics: string;
@@ -26,6 +29,7 @@ interface Props {
 type Turn = { question: string; answer: string; topic?: Topic; ai: boolean };
 export default function Companion({
   source,
+  point,
   filename,
   diagnostics,
   exercise,
@@ -139,6 +143,17 @@ export default function Companion({
           ))
         : coachText(topic, fr, ctx, followUp);
     if (hint && exercise && hintCount < exercise.hints.length) reveal();
+    if (!hint) {
+      const match = ctx.findings.find((f) => f.topic === topic);
+      point(
+        match
+          ? {
+              line: match.line,
+              kind: topic === "compiler" ? "error" : "review",
+            }
+          : anchor(source, topic),
+      );
+    }
     remember((previous) => [
       ...previous.slice(-5),
       { question: message, answer, topic: hint ? undefined : topic, ai: used },
@@ -152,7 +167,7 @@ export default function Companion({
     <section className="coach">
       <div className="eyebrow">CODEX · {label("PREVIEW", "APERÇU")}</div>
       <h2>
-        <Bot size={22} /> {label("Companion", "Compagnon")}
+        <Mascot /> {label("Companion", "Compagnon")}
       </h2>
       <p>
         {label(
@@ -163,6 +178,7 @@ export default function Companion({
       <div className="coach-local">
         {supported ? (
           <label>
+            <Bot size={14} aria-hidden="true" />{" "}
             <input
               type="checkbox"
               checked={ai}
