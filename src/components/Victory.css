@@ -1,0 +1,259 @@
+.workspace .modal:has(.victory) {
+  --mint: #68eacf;
+  --dim: #a4b8cb;
+  background:
+    radial-gradient(ellipse at 10% 12%, #1d3d4d, transparent 55%), #111c2c;
+  color: #f3f8ff;
+  max-width: 620px;
+  max-height: calc(100dvh - 16px);
+  border: 1px solid #456076;
+  padding: clamp(14px, 3.8vh, 26px);
+  border-radius: 22px;
+  box-shadow: 0 24px 80px #04091880;
+}
+.modal:has(.victory)::backdrop {
+  background: #040b17ac;
+  backdrop-filter: blur(7px);
+}
+.modal:has(.victory) header {
+  margin: 0 0 6px;
+}
+.modal:has(.victory) h2 {
+  color: var(--mint);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.modal:has(.victory) .icon-btn {
+  color: var(--dim);
+}
+.victory {
+  display: grid;
+  gap: clamp(10px, 2.25vh, 18px);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.win-head,
+.win-xp,
+.win-options button span,
+.win-actions button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.win-head {
+  gap: 20px;
+}
+.win-head h3 {
+  margin: 0 0 7px;
+  font-size: clamp(17px, 3.3vw, 26px);
+  color: white;
+  line-height: 1.1;
+}
+.win-cup {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 74px;
+  aspect-ratio: 1;
+  border: 1px solid #feda6a99;
+  border-radius: 50%;
+  color: #ffe28c;
+  background: radial-gradient(#705b3d, #32313a);
+  box-shadow:
+    0 0 0 5px #ffd97415,
+    0 0 30px #ffc53629;
+  transform: rotate(-9deg);
+}
+.win-xp {
+  color: #c3d5e5;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.win-xp strong {
+  color: #ffdc76;
+  font: bold 16px monospace;
+}
+.win-path > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  color: #c7d7e8;
+}
+.win-path i {
+  margin-top: 7px;
+  flex: 1;
+  background: #33475d;
+  height: 6px;
+  border-radius: 3px;
+}
+.win-path .filled {
+  background: var(--mint);
+  box-shadow: 0 0 9px #5effc736;
+}
+.win-options,
+.win-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.win-options button,
+.win-actions button {
+  color: #e5f1ff;
+  background: #1f3046;
+  border: 1px solid #344964;
+  border-radius: 11px;
+  padding: 12px;
+  min-width: 0;
+  font: inherit;
+}
+.win-options button {
+  text-align: left;
+}
+.win-options span {
+  color: #b4cadf;
+}
+.win-options b {
+  display: block;
+  font-size: 18px;
+  margin-top: 5px;
+}
+.win-options button[aria-pressed="true"] {
+  background: #173942;
+  border-color: var(--mint);
+  color: var(--mint);
+}
+.win-options button:hover,
+.win-actions button:hover {
+  border-color: white;
+  filter: brightness(1.12);
+}
+.win-graph {
+  display: grid;
+  gap: 8px;
+  font-size: 11px;
+  color: #c0d0e0;
+}
+.win-graph > div {
+  display: grid;
+  grid-template-columns: minmax(102px, 24%) 1fr 84px;
+  gap: 10px;
+  align-items: center;
+}
+.win-graph > div div {
+  background: #26364b;
+  border-radius: 6px;
+}
+.win-graph i {
+  display: block;
+  height: 8px;
+  border-radius: 6px;
+  background: var(--mint);
+  transform-origin: left;
+}
+.win-graph > div:nth-child(2) i {
+  background: #7993ad;
+}
+.win-graph > div:nth-child(3) i {
+  background: #9da1ff;
+}
+.win-graph > div:nth-child(4) i {
+  background: #ffd878;
+}
+.win-graph b {
+  text-align: right;
+}
+.win-graph small {
+  color: var(--dim);
+  font-size: 11px;
+}
+.win-actions button {
+  justify-content: center;
+  gap: 7px;
+  font-weight: bold;
+  padding-inline: 4px;
+}
+.win-actions button:last-child {
+  background: var(--mint);
+  color: #082230;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .win-graph i,
+  .win-path .filled {
+    animation: win-rise 0.42s ease-out;
+  }
+  @keyframes win-rise {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+@media (max-width: 500px) {
+  .workspace .modal:has(.victory) {
+    padding: 14px;
+    width: calc(100% - 14px);
+  }
+  .win-options button,
+  .win-actions button {
+    font-size: 11px;
+    padding: 9px 3px;
+    text-align: center;
+  }
+  .win-options button span {
+    justify-content: center;
+  }
+  .win-options b {
+    font-size: 14px;
+  }
+  .win-options svg,
+  .win-actions svg {
+    display: none;
+  }
+  .win-graph > div {
+    grid-template-columns: 90px 1fr 68px;
+    gap: 5px;
+  }
+  .win-cup {
+    width: 50px;
+  }
+  .win-head {
+    gap: 12px;
+  }
+  .win-xp {
+    font-size: 10px;
+    gap: 4px;
+  }
+}
+@media (max-height: 540px) {
+  .workspace .modal:has(.victory) {
+    padding: 10px 15px;
+  }
+  .victory {
+    gap: 7px;
+  }
+  .win-cup,
+  .win-path,
+  .win-options svg,
+  .win-actions svg {
+    display: none;
+  }
+  .win-options button,
+  .win-actions button {
+    padding: 5px;
+    font-size: 11px;
+  }
+  .win-options b {
+    margin: 0;
+    font-size: 14px;
+  }
+  .win-graph {
+    gap: 4px;
+  }
+  .win-head h3 {
+    font-size: 17px;
+    margin-bottom: 3px;
+  }
+  .modal:has(.victory) header {
+    margin: 0;
+  }
+}

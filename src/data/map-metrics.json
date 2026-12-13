@@ -1,0 +1,162 @@
+{
+  "final-first-programs": {
+    "sourceInstructions": 9,
+    "workUnits": 9
+  },
+  "final-first-programs-gold": {
+    "sourceInstructions": 9,
+    "workUnits": 9
+  },
+  "final-variables": {
+    "sourceInstructions": 10,
+    "workUnits": 10
+  },
+  "final-variables-gold": {
+    "sourceInstructions": 10,
+    "workUnits": 10
+  },
+  "final-decisions": {
+    "sourceInstructions": 11,
+    "workUnits": 11
+  },
+  "final-decisions-gold": {
+    "sourceInstructions": 11,
+    "workUnits": 11
+  },
+  "final-loops": {
+    "sourceInstructions": 19,
+    "workUnits": 129
+  },
+  "final-loops-gold": {
+    "sourceInstructions": 19,
+    "workUnits": 129
+  },
+  "final-arrays": {
+    "sourceInstructions": 22,
+    "workUnits": 121
+  },
+  "final-arrays-gold": {
+    "sourceInstructions": 22,
+    "workUnits": 121
+  },
+  "final-functions": {
+    "sourceInstructions": 30,
+    "workUnits": 30
+  },
+  "final-functions-gold": {
+    "sourceInstructions": 30,
+    "workUnits": 30
+  },
+  "final-pointers": {
+    "sourceInstructions": 23,
+    "workUnits": 23
+  },
+  "final-pointers-gold": {
+    "sourceInstructions": 23,
+    "workUnits": 23
+  },
+  "final-strings": {
+    "sourceInstructions": 19,
+    "workUnits": 118
+  },
+  "final-strings-gold": {
+    "sourceInstructions": 19,
+    "workUnits": 118
+  },
+  "final-structures": {
+    "sourceInstructions": 22,
+    "workUnits": 110
+  },
+  "final-structures-gold": {
+    "sourceInstructions": 22,
+    "workUnits": 110
+  },
+  "final-dynamic-memory": {
+    "sourceInstructions": 35,
+    "workUnits": 134
+  },
+  "final-dynamic-memory-gold": {
+    "sourceInstructions": 35,
+    "workUnits": 134
+  },
+  "final-modular": {
+    "sourceInstructions": 17,
+    "workUnits": 17
+  },
+  "final-modular-gold": {
+    "sourceInstructions": 17,
+    "workUnits": 17
+  },
+  "final-randomness": {
+    "sourceInstructions": 20,
+    "workUnits": 141
+  },
+  "final-randomness-gold": {
+    "sourceInstructions": 20,
+    "workUnits": 141
+  },
+  "final-files": {
+    "sourceInstructions": 41,
+    "workUnits": 151
+  },
+  "final-files-gold": {
+    "sourceInstructions": 41,
+    "workUnits": 151
+  },
+  "final-recursion": {
+    "sourceInstructions": 12,
+    "workUnits": 12
+  },
+  "final-recursion-gold": {
+    "sourceInstructions": 12,
+    "workUnits": 12
+  },
+  "final-data-structures": {
+    "sourceInstructions": 26,
+    "workUnits": 224
+  },
+  "final-data-structures-gold": {
+    "sourceInstructions": 26,
+    "workUnits": 224
+  },
+  "itinerary-clock": {
+    "sourceInstructions": 9,
+    "workUnits": 9
+  },
+  "itinerary-clock-gold": {
+    "sourceInstructions": 9,
+    "workUnits": 9
+  },
+  "collatz-trail": {
+    "sourceInstructions": 14,
+    "workUnits": 58
+  },
+  "collatz-trail-gold": {
+    "sourceInstructions": 14,
+    "workUnits": 58
+  },
+  "text-tile": {
+    "sourceInstructions": 9,
+    "workUnits": 317
+  },
+  "text-tile-gold": {
+    "sourceInstructions": 9,
+    "workUnits": 317
+  },
+  "adjacent-readings": {
+    "sourceInstructions": 19,
+    "workUnits": 96
+  },
+  "adjacent-readings-gold": {
+    "sourceInstructions": 19,
+    "workUnits": 96
+  },
+  "case-swaps": {
+    "sourceInstructions": 10,
+    "workUnits": 54
+  },
+  "case-swaps-gold": {
+    "sourceInstructions": 10,
+    "workUnits": 54
+  }
+}
