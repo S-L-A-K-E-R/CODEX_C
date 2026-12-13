@@ -19,11 +19,11 @@ CODEX C combines a guided learning path with short lessons, runnable examples, c
 
 - French and English lessons, challenges and workspace controls. Use the flag in the top bar to switch while working.
 - 15 short lessons with complete runnable examples.
-- 150 challenges: 45 core exercises, 30 optional exercises, and a gold second part for each of the 75 originals.
+- 190 challenges across 60 core exercises (including 15 finales), 35 optional exercises and 95 gold variants.
 - A selectable path, searchable exercise library, and three milestone-based projects.
 - Full-page CodeMirror editor with highlighting, paired brackets/quotes, indentation, search, folding, undo/redo, and compiler diagnostics.
 - Real C17 compilation with Clang, a WebAssembly linker, and WASI execution in a worker.
-- Multiple source/header files, prepared standard input, generated text files, stop control, and execution limits.
+- Multiple source/header files, interactive console input, generated text files, stop control, and execution limits.
 - Local profile, activity heatmap, chapter progress, focused-time estimates, full backup export/import, and summary export.
 
 This is an owner-review preview, not the completed full-year curriculum. Automatic Drive synchronisation, a full C debugger, secure grading, a newer C23 compiler, and native operating-system features are not implemented. [The specification](docs/PRODUCT_SPECIFICATION.md) separates implemented and planned features.
@@ -60,7 +60,9 @@ The build uses relative asset URLs and hash routes, so it works under the reposi
 
 Give students a direct chapter or challenge link. Every chapter has a circular path. Its first core challenge unlocks the remaining core challenges and optional branches. Students can start in any chapter. Select a green circle to start its gold version. Passing its checks turns the same circle gold. The original and gold workspaces keep separate drafts. Failed attempts and hints never remove progress.
 
-Program input is entered **before** running. Output tests are visible and compare behaviour; they do not prove use of a particular algorithm or establish understanding. Review code when a pointer, recursion, complexity, ownership, or style requirement matters.
+Choose **Run code** and type in the console when the program requests input. Press Enter to submit a line, or use EOF (Ctrl+D) to finish. Stop cancels a waiting program. If the console shows compatibility mode, it replays the program from the beginning with the lines entered so far. Use a browser with WebAssembly JSPI for nondeterministic programs. See the [runtime design](docs/ARCHITECTURE.md).
+
+**Check solution** still runs the published test cases automatically. Passing output tests alone cannot establish understanding or prove use of a particular algorithm. Review code when a pointer, recursion, complexity, ownership, or style requirement matters.
 
 The first run loads the compiler. Try it once before class on the classroom network. Browser storage is not a backup guarantee: students should periodically export a full JSON backup and store it wherever they prefer, including their own cloud drive.
 

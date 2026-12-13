@@ -1,4 +1,9 @@
 import type { DownloadProgress, RunResponse } from "./types.ts";
+export type Prompt = { replay: boolean; send: (line: string | null) => void };
+interface LiveConsole {
+  prompt: (request: Prompt) => void;
+  output: (text: string) => void;
+}
 let worker: Worker | undefined;
 let cancelPending: (() => void) | undefined;
 export function stopProgram() {
@@ -11,6 +16,7 @@ export function runProgram(
   inputs: string[],
   onPhase: (text: string) => void,
   onDownload: (progress: DownloadProgress) => void = () => {},
+  terminal?: LiveConsole,
 ): Promise<RunResponse> {
   // Reuse the prepared compiler for successive runs in the same workspace.
   // A stop or timeout still kills its worker, including any while(1) {}.
@@ -57,9 +63,42 @@ export function runProgram(
         diagnostics: "",
         error: "Stopped. Your code is saved.",
       });
+    let remaining = 3000,
+      started = 0,
+      characters = 0;
     current.onmessage = ({ data }) => {
       if (settled) return;
+      if (terminal && typeof data.output === "string")
+        terminal.output(data.output);
+      if (terminal && data.waiting) {
+        remaining -= performance.now() - started;
+        clearTimeout(timer);
+        let sent = false;
+        terminal.prompt({
+          replay: data.replay,
+          send: (line) => {
+            if (settled || sent) return;
+            sent = true;
+            characters += line?.length ?? 0;
+            if (characters > 50000) {
+              finish({
+                results: [],
+                diagnostics: "",
+                error: "Input limit reached (50,000 characters).",
+              });
+              return;
+            }
+            started = performance.now();
+            resetTimer(
+              Math.max(0, remaining),
+              "Time limit reached (3 seconds per test). Check your loop condition.",
+            );
+            current.postMessage({ line });
+          },
+        });
+      }
       if (data.phase) {
+        if (data.phase.startsWith("Running")) started = performance.now();
         onPhase(data.phase);
         if (data.phase.startsWith("Loading C compiler")) {
           downloadDeadline ??= setTimeout(failDownload, 600_000);
@@ -97,6 +136,7 @@ export function runProgram(
     current.postMessage({
       files,
       inputs,
+      interactive: !!terminal,
       assetBase: new URL("./runtime/", document.baseURI).href,
     });
   });

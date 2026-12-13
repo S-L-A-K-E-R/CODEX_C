@@ -17,7 +17,7 @@
         ],
         [
           "Give it some input",
-          "scanf(\"%d\", &value) reads an integer into an existing variable. The & means its address; we explore that later. Check scanf's return value before using the input. In this workspace, enter the complete input before pressing Run."
+          "scanf(\"%d\", &value) reads an integer into an existing variable. The & means its address; we explore that later. Check scanf's return value before using the input. Press Run, type a value in the console and press Enter. EOF signals the end of input."
         ]
       ],
       "example": "#include <stdio.h>\n\n\nint main(void) {\n    printf(\"Hello, world!\\n\");\n    return 0;\n}\n",

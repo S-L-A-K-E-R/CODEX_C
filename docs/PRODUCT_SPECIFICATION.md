@@ -49,7 +49,7 @@ Students can switch between English and French from the navigation bar or worksp
 | Gold challenges     | Harder second part unlocked by its original task                       | Longer multi-part challenge sequences where useful                               |
 | Projects            | Three briefs with four self-assessed milestones each                   | Submission packages, rubrics and larger modular assignments                      |
 | Code editor         | Full-page CodeMirror workspace and core IDE conveniences               | Full light/dark preferences, persisted layouts, further accessibility refinement |
-| Execution           | Real Clang/WASM/WASI execution, prepared stdin, multiple files         | Newer compiler evaluation, richer terminal interaction if feasible               |
+| Execution           | Real Clang/WASM/WASI execution, interactive Run and prepared checks, multiple files         | Newer compiler evaluation, richer terminal interaction if feasible               |
 | Feedback            | Compiler diagnostics, visible behaviour tests and progressive hints    | More diagnostic explanation and optional teacher review aids                     |
 | Visual explanations | Small, explicit concept simulations                                    | More verified animations; arbitrary program tracing is a separate project        |
 | Profile             | Local name/colour, chapter progress, achievements and activity history | More useful breakdowns and optional comparison of imported summaries             |
@@ -250,14 +250,14 @@ The selected approach compiles C to WebAssembly in a dedicated worker, then runs
 - Vite builds a static React/TypeScript frontend.
 - Clang compiles each .c file into an object.
 - wasm-ld links objects, startup code, libc and libm.
-- WASI supplies prepared stdin, captured output and a virtual filesystem.
+- WASI supplies interactive Run and prepared checks, captured output and a virtual filesystem.
 - The UI compares results and updates local progress.
 
 Compiler assets must be pinned, verified during the build and served from the site's own origin. The prototype assets total approximately 53 MB before HTTP compression. Load them on demand and show understandable first-run status. Browser caching may reduce subsequent transfers; offline operation is not guaranteed.
 
 ### Input and files
 
-Students enter all stdin before execution. EOF behaves as EOF. The initial terminal is not a live prompt-and-reply session.
+Run waits for input in the console. Check solution supplies the exercise test cases. See ARCHITECTURE.md for JSPI and replay behavior.
 
 Each test receives a fresh virtual filesystem populated from the same user files. Files from one case cannot change the next case. Relative fopen paths must work. Generated files are available after execution and may be explicitly downloaded.
 

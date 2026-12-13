@@ -1,0 +1,35 @@
+.live-prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-block: 1px solid #485762;
+  margin: 6px 0;
+  color: var(--accent-light);
+  padding: 4px;
+}
+.live-prompt input {
+  font: inherit;
+  font-size: 13px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #f3f8ff;
+  flex: 1;
+  min-width: 0;
+  padding: 7px;
+}
+.live-prompt:focus-within {
+  border-color: var(--accent-light);
+}
+.live-prompt button {
+  display: grid;
+  place-items: center;
+  background: #243439;
+  color: #d0dde0;
+  border-radius: 5px;
+  padding: 8px;
+  min-height: 32px;
+}
+.live-prompt button:hover {
+  background: #40545c;
+}

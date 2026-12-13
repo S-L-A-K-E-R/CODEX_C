@@ -1,6 +1,18 @@
+import {
+  NeedLine,
+  replayLines,
+  startTerminal,
+  supportsSuspension,
+  type Terminal,
+} from "./terminal.ts";
 import { WASI, type WASIFS } from "@runno/wasi";
 import { gunzipSync } from "fflate";
-import type { DownloadProgress, ProgramResult, RunRequest, RunResponse } from "./types.ts";
+import type {
+  DownloadProgress,
+  ProgramResult,
+  RunRequest,
+  RunResponse,
+} from "./types.ts";
 import { limitVirtualFiles } from "./limits.ts";
 import { COMPILER_ASSET_BYTES, COMPILER_TOTAL_BYTES } from "./assets.ts";
 
@@ -88,11 +100,22 @@ export class CEngine {
       const received = new Map<string, number>();
       let lastReport = 0;
       const report = (name: string, loaded: number) => {
-        received.set(name, Math.min(loaded, COMPILER_ASSET_BYTES[name as keyof typeof COMPILER_ASSET_BYTES]));
+        received.set(
+          name,
+          Math.min(
+            loaded,
+            COMPILER_ASSET_BYTES[name as keyof typeof COMPILER_ASSET_BYTES],
+          ),
+        );
         // The fixed total is known even when servers omit Content-Length.
         // Count actual streamed bytes, not elapsed time or estimated progress.
         const now = performance.now();
-        if (now - lastReport < 100 && loaded < COMPILER_ASSET_BYTES[name as keyof typeof COMPILER_ASSET_BYTES]) return;
+        if (
+          now - lastReport < 100 &&
+          loaded <
+            COMPILER_ASSET_BYTES[name as keyof typeof COMPILER_ASSET_BYTES]
+        )
+          return;
         lastReport = now;
         onDownload({
           loadedBytes: [...received.values()].reduce((a, b) => a + b, 0),
@@ -100,9 +123,7 @@ export class CEngine {
         });
       };
       this.assets = Promise.all(
-        names.map((name) =>
-          this.load(name, (loaded) => report(name, loaded)),
-        ),
+        names.map((name) => this.load(name, (loaded) => report(name, loaded))),
       )
         .then(async ([c, l, f]) => {
           progress("Preparing C compiler");
@@ -125,16 +146,27 @@ export class CEngine {
     args: string[],
     input = "",
     boundedFiles = false,
+    terminal?: Terminal,
+    replay?: (string | null)[],
   ) {
     let stdout = "",
       stderr = "",
       inputOffset = 0,
       outputBytes = 0;
+    let transcript = "",
+      lastUpdate = 0;
     const append = (stream: "stdout" | "stderr", text: string) => {
       if (stdout.length + stderr.length + text.length > OUTPUT_LIMIT)
         throw new Error(
           "Output limit reached (64 KiB). Check your loop condition.",
         );
+      if (terminal && text) {
+        transcript += text;
+        if (!replay && performance.now() - lastUpdate > 60) {
+          terminal.write?.(transcript);
+          lastUpdate = performance.now();
+        }
+      }
       if (stream === "stdout") stdout += text;
       else stderr += text;
     };
@@ -187,10 +219,27 @@ export class CEngine {
       return 0;
     };
     // Read raw bytes so scanf/fgetc cannot truncate long input or split UTF-8.
-    const inputBytes = new TextEncoder().encode(input),
-      originalRead = wasi.fd_read.bind(wasi);
+    const encoder = new TextEncoder();
+    let eof = false,
+      lineIndex = 0,
+      waitingMs = 0;
+    const supply = (line: string | null) => {
+      if (line === null) eof = true;
+      else {
+        transcript += line;
+        inputBytes = encoder.encode(line);
+        inputOffset = 0;
+      }
+    };
+    let inputBytes = encoder.encode(input);
+    const needsInput = () => !eof && inputOffset === inputBytes.length;
+    const originalRead = wasi.fd_read.bind(wasi);
     wasi.fd_read = (fd, iovs, count, result) => {
       if (fd !== 0) return originalRead(fd, iovs, count, result);
+      if (replay && needsInput()) {
+        if (lineIndex >= replay.length) throw new NeedLine(transcript);
+        supply(replay[lineIndex++]);
+      }
       const memory = new DataView(wasi.memory.buffer);
       let read = 0;
       for (let i = 0; i < count; i++) {
@@ -206,24 +255,34 @@ export class CEngine {
       memory.setUint32(result, read, true);
       return 0;
     };
-    const instance = await WebAssembly.instantiate(
-      module,
-      wasi.getImportObject(),
-    );
+    const instance =
+      terminal && !replay
+        ? null
+        : await WebAssembly.instantiate(module, wasi.getImportObject());
     const started = performance.now();
-    const result = wasi.start({ module, instance });
-    const durationMs = performance.now() - started;
+    const result = instance
+      ? wasi.start({ module, instance })
+      : await startTerminal(wasi, module, async (fd, iovs, count, result) => {
+          if (fd === 0 && needsInput()) {
+            const paused = performance.now();
+            supply(await terminal!.read(transcript, false));
+            waitingMs += performance.now() - paused;
+          }
+          return wasi.fd_read(fd, iovs, count, result);
+        });
+    const durationMs = performance.now() - started - waitingMs;
     append("stdout", decoders[0].decode());
     append("stderr", decoders[1].decode());
     if (result.exitCode === 134 && !stderr)
-      stderr =
-        "The program trapped (for example, an invalid memory access or exhausted stack).\n";
+      append("stderr", "The program trapped (for example, an invalid memory access or exhausted stack).\n");
+    terminal?.write?.(transcript);
     return { ...result, stdout, stderr, durationMs };
   }
   async run(
     request: Pick<RunRequest, "files" | "inputs">,
     progress: (phase: string) => void = () => {},
     onDownload: (progress: DownloadProgress) => void = () => {},
+    terminal?: Terminal,
   ): Promise<RunResponse> {
     if (!Object.hasOwn(request.files, "main.c"))
       throw new Error("The workspace needs a main.c file.");
@@ -243,11 +302,21 @@ export class CEngine {
         throw new Error("Use simple filenames without folders.");
       fs["/" + name] = textFile("/" + name, content);
     }
+    // Flush prompts without requiring students to modify their source.
+    const sources = Object.keys(request.files).filter((name) =>
+      name.endsWith(".c"),
+    );
+    if (terminal) {
+      const path = "/.terminal.c";
+      fs[path] = textFile(
+        path,
+        "#include <stdio.h>\n__attribute__((constructor)) static void terminal_init(void){setbuf(stdout,NULL); }\n",
+      );
+      sources.push(path.slice(1));
+    }
     const objects: string[] = [];
     progress("Compiling C17");
-    for (const name of Object.keys(request.files).filter((name) =>
-      name.endsWith(".c"),
-    )) {
+    for (const name of sources) {
       const object = "/_codex_" + objects.length + ".o";
       const compile = await this.execute(assets.clang, fs, [
         "clang",
@@ -321,7 +390,29 @@ export class CEngine {
           textFile("/" + name, content),
         ]),
       );
-      const run = await this.execute(program, clean, ["program"], input, true);
+      const run =
+        terminal && !supportsSuspension()
+          ? await replayLines(
+              (lines) =>
+                this.execute(
+                  program,
+                  structuredClone(clean),
+                  ["program"],
+                  input,
+                  true,
+                  terminal,
+                  lines,
+                ),
+              terminal,
+            )
+          : await this.execute(
+              program,
+              clean,
+              ["program"],
+              input,
+              true,
+              terminal,
+            );
       const files: Record<string, string> = {};
       let fileBytes = 0;
       for (const [path, file] of Object.entries(run.fs)) {

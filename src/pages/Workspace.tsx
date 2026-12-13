@@ -43,6 +43,8 @@ import {
 import { WorkspaceGuide } from "../lessons/Depth.tsx";
 import { lockedBy } from "../state/path.ts";
 import { markComplete, recordComparison, now } from "../state/progress.ts";
+import { TerminalPrompt } from "../components/TerminalPrompt.tsx";
+import type { Prompt } from "../runtime/client.ts";
 import { runProgram, stopProgram } from "../runtime/client.ts";
 import {
   matchesOutput,
@@ -93,6 +95,8 @@ export function Workspace({ id }: { id: string }) {
   const [width, setWidth] = useState(350),
     [height, setHeight] = useState(240),
     [hintCount, setHintCount] = useState(0);
+  const [prompt, setPrompt] = useState<Prompt | null>(null);
+  const [transcript, setTranscript] = useState<string | null>(null);
   const [busy, setBusy] = useState(false),
     [phase, setPhase] = useState("Ready when you are"),
     [download, setDownload] = useState<DownloadProgress | null>(null),
@@ -153,6 +157,8 @@ export function Workspace({ id }: { id: string }) {
     if (runRef.current || locked) return;
     runRef.current = true;
     setBusy(true);
+    setTranscript(null);
+    setPrompt(null);
     setConsoleOpen(true);
     setOutputTab(check ? "checks" : "output");
     setChecks([]);
@@ -170,17 +176,26 @@ export function Workspace({ id }: { id: string }) {
       }));
     const result = await runProgram(
       snapshot.files,
-      check && exercise ? exercise.tests.map((t) => t.input) : [snapshot.input],
+      check && exercise ? exercise.tests.map((t) => t.input) : [""],
       (text) => {
         if (alive.current) setPhase(text);
       },
       (value) => {
         if (alive.current) setDownload(value);
       },
+      check ? undefined : {
+        output: setTranscript,
+        prompt: (request) => {
+          setOutputTab("output");
+          setConsoleOpen(true);
+          setPrompt(request);
+        },
+      },
     );
     if (!alive.current) return;
     runRef.current = false;
     setBusy(false);
+    setPrompt(null);
     setResponse(result);
     const unchanged =
       JSON.stringify(snapshot.files) === JSON.stringify(draftRef.current.files);
@@ -505,7 +520,7 @@ export function Workspace({ id }: { id: string }) {
                     ) : (
                       <p>
                         {t(
-                          "Add .c, .h, and .txt files with the + button. All .c files are compiled together. Enter program input in the console before running.",
+                          "Add .c, .h, and .txt files with the + button. All .c files are compiled together. Run your program, then type in the console when prompted.",
                         )}
                       </p>
                     )}
@@ -709,7 +724,6 @@ export function Workspace({ id }: { id: string }) {
             <div className="console-tabs">
               {[
                 "output",
-                "input",
                 ...(exercise ? ["checks"] : []),
                 "files",
               ].map((tab) => (
@@ -726,9 +740,7 @@ export function Workspace({ id }: { id: string }) {
                   ) : tab === "files" ? (
                     <Files size={14} />
                   ) : null}
-                  {tab === "input"
-                    ? t("Input (stdin)")
-                    : tab === "checks"
+                  {tab === "checks"
                       ? t("Test results")
                       : tab === "files"
                         ? t("Generated files")
@@ -756,25 +768,7 @@ export function Workspace({ id }: { id: string }) {
             </div>
             {consoleOpen && (
               <div className="console-content">
-                {outputTab === "input" ? (
-                  <>
-                    <label className="small" htmlFor="stdin">
-                      {t(
-                        "Provide all input before running. Whitespace separates numbers; newlines separate lines.",
-                      )}
-                    </label>
-                    <textarea
-                      id="stdin"
-                      spellCheck={false}
-                      value={input}
-                      onChange={(e) => {
-                        edited.current = true;
-                        setInput(e.target.value.slice(0, 50000));
-                      }}
-                      placeholder={t("Type the input for your program here…")}
-                    />
-                  </>
-                ) : outputTab === "files" ? (
+                {outputTab === "files" ? (
                   <>
                     {generated.length ? (
                       generated.map(([name, text]) => (
@@ -804,7 +798,7 @@ export function Workspace({ id }: { id: string }) {
                   </>
                 ) : outputTab === "checks" ? (
                   <>
-                    {busy ? (
+                    {busy && !prompt ? (
                       <div className="running">
                         <LoaderCircle size={16} className="spin" />
                         {t(phase)}
@@ -889,7 +883,7 @@ export function Workspace({ id }: { id: string }) {
                   </>
                 ) : (
                   <>
-                    {busy ? (
+                    {busy && !prompt ? (
                       <div className="running">
                         <LoaderCircle size={16} className="spin" />
                         {t(phase)}
@@ -902,7 +896,12 @@ export function Workspace({ id }: { id: string }) {
                     {response?.diagnostics && (
                       <pre className="diagnostics">{response.diagnostics}</pre>
                     )}
-                    {response?.results.map((r, i) => (
+                    {transcript !== null && <pre className="program-output">{transcript}</pre>}
+                    {prompt && <TerminalPrompt prompt={prompt} onSubmit={line => {
+                      setPrompt(null);
+                      prompt.send(line);
+                    }} />}
+                    {transcript === null && response?.results.map((r, i) => (
                       <pre className="program-output" key={i}>
                         {r.stdout}
                         {r.stderr && (

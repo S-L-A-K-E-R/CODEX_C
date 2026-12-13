@@ -1,4 +1,5 @@
 {
+  "Input limit reached (50,000 characters).": "Limite de saisie atteinte (50 000 caractères).",
   "Learning path": "Parcours",
   "Practice library": "Bibliothèque d’exercices",
   "Projects": "Projets",
@@ -172,7 +173,7 @@
   "Print only the requested output. One final newline is optional. Spaces and tabs may separate columns; line breaks and letter case matter.": "Affiche uniquement le résultat demandé. Le dernier retour à la ligne est facultatif. Les espaces et tabulations peuvent séparer les colonnes ; les retours à la ligne et la casse comptent.",
   "Print only the requested output. One final newline is optional. Spaces and tabs at line edges are optional; internal spaces and letter case matter.": "Affiche uniquement le résultat demandé. Le dernier retour à la ligne est facultatif. Les espaces et tabulations en début ou fin de ligne sont facultatifs ; les espaces internes et la casse comptent.",
   "Print only the requested output. One final newline is optional. Other spaces and letter case matter.": "Affiche uniquement le résultat demandé. Le dernier retour à la ligne est facultatif. Les autres espaces et la casse comptent.",
-  "Add .c, .h, and .txt files with the + button. All .c files are compiled together. Enter program input in the console before running.": "Ajoute des fichiers .c, .h ou .txt avec le bouton +. Tous les fichiers .c sont compilés ensemble. Saisis les entrées dans la console avant l’exécution.",
+  "Add .c, .h, and .txt files with the + button. All .c files are compiled together. Run your program, then type in the console when prompted.": "Ajoute des fichiers .c, .h ou .txt avec le bouton +. Tous les fichiers .c sont compilés ensemble. Lance le programme puis saisis les valeurs dans la console.",
   "Related course material": "Consulter le support de cours",
   "KEEP THIS NEARBY": "LA LEÇON À PORTÉE DE MAIN",
   "A few essentials": "Quelques repères",
