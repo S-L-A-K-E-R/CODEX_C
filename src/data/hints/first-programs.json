@@ -1,145 +1,145 @@
 {
   "hello-world": {
     "en": [
-      "You need one printf call inside main.",
-      "Put the message between double quotes.",
+      "You need one printf call inside main. Put the message between double quotes.",
+      "```c\nprintf(\"Practice!\\n\");\n```\nTry this just before return 0. Which part appears on screen? Replace only the text inside the quotes.",
       "Finish the message with \\n, then close the parentheses and add a semicolon."
     ],
     "fr": [
-      "Place un appel à printf dans main.",
-      "Entoure le message de guillemets doubles.",
+      "Place un appel à printf dans main. Entoure le message de guillemets doubles.",
+      "```c\nprintf(\"Practice!\\n\");\n```\nEssaie cette ligne juste avant return 0. Quelle partie apparaît à l’écran ? Remplace uniquement le texte entre guillemets.",
       "Termine le message par \\n, puis ferme les guillemets et la parenthèse et ajoute un point-virgule."
     ]
   },
   "boarding-pass": {
     "en": [
-      "Sketch one row for each of the three messages.",
-      "End the title and passenger rows with \\n inside the quotes.",
+      "Sketch one row for each of the three messages. End the title and passenger rows with \\n inside the quotes.",
+      "```c\nprintf(\"Route: Paris\\n\");\nprintf(\"Gate: B\\n\");\n```\nRun these two lines. The second message starts on a new row because the first ends with a line break.",
       "Check the space after each colon and the lowercase words learner and ready."
     ],
     "fr": [
-      "Prévois une ligne par message, donc trois lignes.",
-      "Termine le titre et la ligne du passager par \\n dans les guillemets.",
+      "Prévois une ligne par message, donc trois lignes. Termine le titre et la ligne du passager par \\n dans les guillemets.",
+      "```c\nprintf(\"Route: Paris\\n\");\nprintf(\"Gate: B\\n\");\n```\nExécute ces deux lignes. Le second message passe à la ligne grâce au saut placé à la fin du premier.",
       "Vérifie l’espace après chaque deux-points et les minuscules de learner et ready."
     ]
   },
   "personal-pass": {
     "en": [
-      "Only the passenger line changes with the input.",
-      "Read an int with %d and its address before printing the pass.",
+      "Only the passenger line changes with the input. Read an int with %d and its address before printing the pass.",
+      "```c\nint id;\nscanf(\"%d\", &id);\n```\nThe & gives scanf a place to write. Once the number is stored, what value goes into the passenger line?",
       "Replace learner with %d and pass the number itself to printf."
     ],
     "fr": [
-      "Seule la ligne du passager dépend de la saisie.",
-      "Lis un int avec %d et son adresse avant d’afficher le billet.",
+      "Seule la ligne du passager dépend de la saisie. Lis un int avec %d et son adresse avant d’afficher le billet.",
+      "```c\nint id;\nscanf(\"%d\", &id);\n```\nLe & indique à scanf où écrire. Une fois le nombre stocké, quelle valeur faut-il afficher sur la ligne du passager ?",
       "Remplace learner par %d et passe le nombre lui-même à printf."
     ]
   },
   "tiny-banner": {
     "en": [
-      "Copy the same border above and below the title.",
-      "Count eight = signs, then start a new line with \\n.",
+      "Copy the same border above and below the title. Count eight = signs, then start a new line with \\n.",
+      "```c\nprintf(\"====\");\nprintf(\"====\\n\");\n```\nPredict how many rows this draws. Count the characters before the first line break, then plan the middle row.",
       "C and MODE need one space between them. Outer padding is optional."
     ],
     "fr": [
-      "Reprends la même bordure en haut et en bas.",
-      "Compte huit signes = puis passe à la ligne avec \\n.",
+      "Reprends la même bordure en haut et en bas. Compte huit signes = puis passe à la ligne avec \\n.",
+      "```c\nprintf(\"====\");\nprintf(\"====\\n\");\n```\nCombien de lignes obtiens-tu ? Compte les caractères avant le premier saut de ligne, puis prépare la ligne du milieu.",
       "Garde une espace entre C et MODE. Les espaces aux bords sont facultatives."
     ]
   },
   "hello-guests": {
     "en": [
-      "Each initial fits in a char.",
-      "A space before %c tells scanf to skip whitespace.",
+      "Each initial fits in a char. A space before %c tells scanf to skip whitespace.",
+      "```c\nchar first, second;\nscanf(\" %c %c\", &first, &second);\n```\nEach space in the format skips whitespace. Try two initials on separate lines, then print just the first with %c.",
       "Try giving the same initial twice. You still need two lines."
     ],
     "fr": [
-      "Une initiale tient dans un char.",
-      "Une espace avant %c demande à scanf de sauter les blancs.",
+      "Une initiale tient dans un char. Une espace avant %c demande à scanf de sauter les blancs.",
+      "```c\nchar first, second;\nscanf(\" %c %c\", &first, &second);\n```\nChaque espace du format ignore les blancs. Essaie deux initiales sur deux lignes, puis affiche seulement la première avec %c.",
       "Essaie deux initiales identiques. Il faut quand même deux lignes."
     ]
   },
   "banner-badge": {
     "en": [
-      "Only the middle line depends on the input.",
-      "The width in %2d reserves two positions.",
+      "Only the middle line depends on the input. The width in %2d reserves two positions.",
+      "```c\nprintf(\"Level %02d\\n\", 7);\n```\nCompare %d and %02d with 7, then with 12. Which one preserves the width of your badge?",
       "Use %02d to fill an unused position with a zero."
     ],
     "fr": [
-      "Seule la ligne centrale dépend de la saisie.",
-      "Dans %2d, la largeur réserve deux positions.",
+      "Seule la ligne centrale dépend de la saisie. Dans %2d, la largeur réserve deux positions.",
+      "```c\nprintf(\"Level %02d\\n\", 7);\n```\nCompare %d et %02d avec 7, puis avec 12. Quel format conserve la largeur du badge ?",
       "Utilise %02d pour remplir une position libre avec un zéro."
     ]
   },
   "terminal-help": {
     "en": [
-      "Use printf with escape sequences.",
-      "\\t creates a tab and \\n a new line.",
+      "Use printf with escape sequences. \\t creates a tab and \\n a new line.",
+      "```c\nprintf(\"\\t\\\"Play\\\"\\n\");\n```\nThis prints a tab, a quoted word and a line break. Separate those three effects across the required rows.",
       "\\\" inserts a literal double quote."
     ],
     "fr": [
-      "Repère la ligne qui commence en retrait.",
-      "Place \\t juste avant Run et sépare les lignes avec \\n.",
+      "Repère la ligne qui commence en retrait. Place \\t juste avant Run et sépare les lignes avec \\n.",
+      "```c\nprintf(\"\\t\\\"Play\\\"\\n\");\n```\nTu obtiens une tabulation, un mot entre guillemets et un saut de ligne. Répartis ces trois effets sur les lignes demandées.",
       "Pour afficher les guillemets de Keep coding, écris \\\" de chaque côté dans la chaîne."
     ]
   },
   "terminal-help-gold": {
     "en": [
-      "Keep the original escaped literals.",
-      "Read one char with scanf and %c.",
+      "Keep the original escaped literals. Read one char with scanf and %c.",
+      "```c\nchar mode;\nscanf(\" %c\", &mode);\n```\nThe leading space skips a leftover newline. Add the chosen character after the three fixed lines using %c.",
       "Use %c in the final line."
     ],
     "fr": [
-      "Conserve les trois lignes d’aide, y compris la tabulation.",
-      "Lis une seule lettre dans un char avec le format \" %c\".",
+      "Conserve les trois lignes d’aide, y compris la tabulation. Lis une seule lettre dans un char avec le format \" %c\".",
+      "```c\nchar mode;\nscanf(\" %c\", &mode);\n```\nL’espace initial saute un éventuel retour à la ligne. Ajoute le caractère choisi après les trois lignes fixes avec %c.",
       "Après le dernier guillemet affiché, passe à la ligne et imprime la lettre avec %c après Mode."
     ]
   },
   "terminal-receipt": {
     "en": [
-      "Use fixed text with printf.",
-      "Use spaces or a tab between the item label and quantity; keep both digits together.",
+      "Use fixed text with printf. Use spaces or a tab between the item label and quantity; keep both digits together.",
+      "```c\nprintf(\"INK   04\\n\");\n```\nHere 04 is text inside a string. Count one row for the headings before adding any items.",
       "Place a newline after each row."
     ],
     "fr": [
-      "Utilise printf pour afficher le texte fixe.",
-      "Sépare le nom de la quantité par des espaces ou une tabulation ; garde les deux chiffres ensemble.",
+      "Utilise printf pour afficher le texte fixe. Sépare le nom de la quantité par des espaces ou une tabulation ; garde les deux chiffres ensemble.",
+      "```c\nprintf(\"INK   04\\n\");\n```\nIci, 04 est du texte dans une chaîne. Prévois une première ligne pour les titres avant les articles.",
       "Place un retour à la ligne après chaque ligne du ticket."
     ]
   },
   "terminal-receipt-gold": {
     "en": [
-      "Keep the labels and separate the columns with spaces or tabs.",
-      "Read two integers with scanf.",
+      "Keep the labels and separate the columns with spaces or tabs. Read two integers with scanf.",
+      "```c\nint qty = 4;\nprintf(\"INK   %02d\\n\", qty);\n```\nTry 4 and 16. Once both align, replace the fixed quantity with each value read from the keyboard.",
       "Use %02d to pad with zeroes."
     ],
     "fr": [
-      "Conserve les noms et sépare les colonnes par des espaces ou des tabulations.",
-      "Lis deux entiers avec scanf.",
+      "Conserve les noms et sépare les colonnes par des espaces ou des tabulations. Lis deux entiers avec scanf.",
+      "```c\nint qty = 4;\nprintf(\"INK   %02d\\n\", qty);\n```\nEssaie 4 puis 16. Quand l’alignement convient, remplace la quantité fixe par chaque valeur saisie.",
       "Utilise %02d pour afficher les zéros initiaux."
     ]
   },
   "final-first-programs": {
     "en": [
-      "Use one scanf to read both numbers.",
-      "Print each label exactly with printf.",
+      "Use one scanf to read both numbers. Print each label exactly with printf.",
+      "```c\nint day, room;\nscanf(\"%d %d\", &day, &room);\n```\nSketch four lines. Circle the two changing parts and decide which variable should replace each circle.",
       "Check spaces, capitalisation and the final newline."
     ],
     "fr": [
-      "Sépare les deux lignes fixes des deux lignes variables.",
-      "Dans scanf, prévois deux %d et les adresses du jour puis de la salle.",
+      "Sépare les deux lignes fixes des deux lignes variables. Dans scanf, prévois deux %d et les adresses du jour puis de la salle.",
+      "```c\nint day, room;\nscanf(\"%d %d\", &day, &room);\n```\nDessine quatre lignes. Entoure les deux parties variables et indique quelle donnée doit remplacer chaque cercle.",
       "Compte quatre lignes. Ready to code! vient après Room."
     ]
   },
   "final-first-programs-gold": {
     "en": [
-      "Read three integers instead of two.",
-      "Keep the original output in the same order.",
+      "Read three integers instead of two. Keep the original output in the same order.",
+      "```c\nint seat;\nscanf(\"%d\", &seat);\nprintf(\"Seat: %d\\n\", seat);\n```\nA second read can consume the next number on the same line. Place the new output before the farewell.",
       "Insert only the new Seat: S line before the closing line."
     ],
     "fr": [
-      "Le siège est une troisième donnée, distincte de la salle.",
-      "Ajoute une conversion entière après les deux premières et vérifie que scanf renvoie 3.",
+      "Le siège est une troisième donnée, distincte de la salle. Ajoute une conversion entière après les deux premières et vérifie que scanf renvoie 3.",
+      "```c\nint seat;\nscanf(\"%d\", &seat);\nprintf(\"Seat: %d\\n\", seat);\n```\nUne deuxième lecture peut récupérer le nombre suivant sur la même ligne. Place ce nouvel affichage avant le message final.",
       "Insère Seat entre Room et Ready to code!, pour obtenir cinq lignes."
     ]
   }

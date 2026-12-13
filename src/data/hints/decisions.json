@@ -1,145 +1,145 @@
 {
   "lift-check": {
     "en": [
-      "Test the load against just one limit.",
-      "The cabin may move at exactly 500, so include equality.",
+      "Test the load against just one limit. The cabin may move at exactly 500, so include equality.",
+      "```c\nif (load > 500) {\n    /* ... */\n}\n```\nTry exactly 500. Will this branch run? Put the message for an overloaded lift in the correct branch.",
       "Compare 500 and 501. Only the second should produce WAIT."
     ],
     "fr": [
-      "Compare la charge à une seule limite.",
-      "À 500 exactement, le départ est autorisé. Inclus l’égalité.",
+      "Compare la charge à une seule limite. À 500 exactement, le départ est autorisé. Inclus l’égalité.",
+      "```c\nif (load > 500) {\n    /* ... */\n}\n```\nEssaie exactement 500. Entre-t-on dans cette branche ? Place le message de surcharge dans la bonne branche.",
       "Compare 500 et 501. Seul le second cas doit produire WAIT."
     ]
   },
   "ticket-machine": {
     "en": [
-      "Draw age bands with cuts at 6 and 18.",
-      "Handle ages below 6 first. In the next branch you already know the visitor is at least 6.",
+      "Draw age bands with cuts at 6 and 18. Handle ages below 6 first. In the next branch you already know the visitor is at least 6.",
+      "```c\nif (age < 6) price = 0;\nelse if (age < 18) { /* ... */ }\n```\nA visitor reaching the second test is already at least six. Trace 5, 6, 17 and 18 in order.",
       "Check ages 5, 6, 17 and 18 for prices 0, 5, 5 and 10."
     ],
     "fr": [
-      "Découpe les âges autour de 6 et de 18 ans.",
-      "Traite les moins de 6 ans en premier. Dans la suite, le visiteur a déjà au moins 6 ans.",
+      "Découpe les âges autour de 6 et de 18 ans. Traite les moins de 6 ans en premier. Dans la suite, le visiteur a déjà au moins 6 ans.",
+      "```c\nif (age < 6) price = 0;\nelse if (age < 18) { /* ... */ }\n```\nAu deuxième test, le visiteur a déjà au moins six ans. Déroule les cas 5, 6, 17 et 18 dans cet ordre.",
       "Vérifie que 5, 6, 17 et 18 ans donnent 0, 5, 5 et 10."
     ]
   },
   "lift-check-sensors": {
     "en": [
-      "Decide separately whether the load and headcount are safe.",
-      "Combine the two inclusive upper bounds with &&.",
+      "Decide separately whether the load and headcount are safe. Combine the two inclusive upper bounds with &&.",
+      "```c\nint lightEnough = load <= 500;\nint room = people <= 6;\n```\nMake a truth table with those two flags. A single failed check must prevent departure.",
       "500 kg with six riders passes. Even 100 kg with seven riders must wait."
     ],
     "fr": [
-      "Vérifie séparément le poids et le nombre de personnes.",
-      "Relie les deux plafonds inclusifs avec &&.",
+      "Vérifie séparément le poids et le nombre de personnes. Relie les deux plafonds inclusifs avec &&.",
+      "```c\nint lightEnough = load <= 500;\nint room = people <= 6;\n```\nFais une table de vérité avec ces deux indicateurs. Un seul contrôle négatif doit empêcher le départ.",
       "500 kg et six personnes passent. Même à 100 kg, sept personnes attendent."
     ]
   },
   "calendar-check": {
     "en": [
-      "Test centuries before ordinary multiples of four.",
-      "Handle multiples of 400 first, then the remaining multiples of 100.",
+      "Test centuries before ordinary multiples of four. Handle multiples of 400 first, then the remaining multiples of 100.",
+      "```c\nif (year % 400 == 0) leap = 1;\n```\nConsider 2000 before 1900. Both divide by 100, but the first test has already settled the case of 2000.",
       "Use remainder zero for divisibility. Contrast 1900, 2000 and 2024."
     ],
     "fr": [
-      "Traite les siècles avant les multiples ordinaires de quatre.",
-      "Teste les multiples de 400 puis les autres multiples de 100.",
+      "Traite les siècles avant les multiples ordinaires de quatre. Teste les multiples de 400 puis les autres multiples de 100.",
+      "```c\nif (year % 400 == 0) leap = 1;\n```\nConsidère 2000 puis 1900. Les deux sont divisibles par 100, mais le premier test a déjà réglé le cas de 2000.",
       "Un reste nul indique la divisibilité. Compare 1900, 2000 et 2024."
     ]
   },
   "ticket-pair": {
     "en": [
-      "Determine each visitor’s fare separately.",
-      "Both fares must be greater than zero for the discount.",
+      "Determine each visitor’s fare separately. Both fares must be greater than zero for the discount.",
+      "```c\nint total = priceA + priceB;\n```\nWork out each price on its own. Would a free ticket plus an adult ticket qualify for the discount?",
       "Test ages 5, 6, 17 and 18."
     ],
     "fr": [
-      "Détermine le tarif de chaque visiteur séparément.",
-      "Les deux tarifs doivent être strictement positifs pour la réduction.",
+      "Détermine le tarif de chaque visiteur séparément. Les deux tarifs doivent être strictement positifs pour la réduction.",
+      "```c\nint total = priceA + priceB;\n```\nCalcule chaque prix séparément. Un billet gratuit et un billet adulte donnent-ils droit à la réduction ?",
       "Teste les âges 5, 6, 17 et 18."
     ]
   },
   "february-date": {
     "en": [
-      "First decide whether the year is leap.",
-      "Use that result to choose the last day.",
+      "First decide whether the year is leap. Use that result to choose the last day.",
+      "```c\nint last = leap ? 29 : 28;\n```\nAfter computing leap, draw the interval from 1 to last. Check the values just outside each end.",
       "Check the lower bound even when the year is leap."
     ],
     "fr": [
-      "Commence par déterminer si l’année est bissextile.",
-      "Utilise ce résultat pour obtenir le dernier jour.",
+      "Commence par déterminer si l’année est bissextile. Utilise ce résultat pour obtenir le dernier jour.",
+      "```c\nint last = leap ? 29 : 28;\n```\nUne fois leap calculé, trace l’intervalle de 1 à last. Vérifie les deux valeurs juste à l’extérieur.",
       "Vérifie la borne inférieure même si l’année est bissextile."
     ]
   },
   "parking-fee": {
     "en": [
-      "Check the 30- and 120-minute boundaries.",
-      "For extra time, count started hours.",
+      "Check the 30- and 120-minute boundaries. For extra time, count started hours.",
+      "```c\nint extra = minutes - 120;\nint blocks = (extra + 59) / 60;\n```\nUse this only above 120 minutes. Compare 1, 60 and 61 extra minutes to see how started hours are counted.",
       "For positive x, (x+59)/60 rounds up."
     ],
     "fr": [
-      "Découpe le tarif aux minutes 30 et 120.",
-      "Après 120, seules les minutes supplémentaires se paient par heure entamée.",
+      "Découpe le tarif aux minutes 30 et 120. Après 120, seules les minutes supplémentaires se paient par heure entamée.",
+      "```c\nint extra = minutes - 120;\nint blocks = (extra + 59) / 60;\n```\nUtilise ce calcul au-delà de 120 minutes seulement. Compare 1, 60 et 61 minutes de dépassement pour comprendre les heures commencées.",
       "Pour arrondir un excédent positif à l’heure supérieure, ajoute 59 avant la division par 60."
     ]
   },
   "parking-fee-gold": {
     "en": [
-      "Calculate the ordinary price first.",
-      "Apply the reduction only if loyalty is one.",
+      "Calculate the ordinary price first. Apply the reduction only if loyalty is one.",
+      "```c\nif (loyalty == 1) fee -= 2;\n```\nApply the discount once after choosing the tier. A short stay was already free. What should happen if fee goes negative?",
       "Clamp a negative fee to zero."
     ],
     "fr": [
-      "Détermine le tarif normal avant d’appliquer la fidélité.",
-      "Si le drapeau vaut 1, réduis le total de deux euros.",
+      "Détermine le tarif normal avant d’appliquer la fidélité. Si le drapeau vaut 1, réduis le total de deux euros.",
+      "```c\nif (loyalty == 1) fee -= 2;\n```\nApplique la remise une fois le tarif choisi. Un court séjour était déjà gratuit. Que faire si fee devient négatif ?",
       "Teste un stationnement gratuit avec remise. Le montant reste nul."
     ]
   },
   "triangle-check": {
     "en": [
-      "All sides must be strictly positive.",
-      "The sum of any two must exceed the third.",
+      "All sides must be strictly positive. The sum of any two must exceed the third.",
+      "```c\nint possible = a + b > c;\n```\nThis checks just one possible longest side. Rotate the letters twice to find the other comparisons.",
       "Equality does not form a proper triangle."
     ],
     "fr": [
-      "Écarte d’abord les longueurs nulles ou négatives.",
-      "Compare chaque côté à la somme des deux autres.",
+      "Écarte d’abord les longueurs nulles ou négatives. Compare chaque côté à la somme des deux autres.",
+      "```c\nint possible = a + b > c;\n```\nCe test ne couvre qu’un seul côté potentiellement le plus long. Fais tourner les lettres deux fois pour trouver les autres comparaisons.",
       "Les trois inégalités doivent être strictes. 1, 2 et 3 forment une ligne."
     ]
   },
   "triangle-check-gold": {
     "en": [
-      "Validate sides before classifying.",
-      "Three equal sides are equilateral.",
+      "Validate sides before classifying. Three equal sides are equilateral.",
+      "```c\nif (a == b && b == c) { /* ... */ }\n```\nOnly classify valid triangles. Check all three equal before checking whether any pair is equal.",
       "Two equal sides are isosceles; otherwise scalene."
     ],
     "fr": [
-      "Vérifie la validité avant d’étudier les égalités.",
-      "Teste les trois côtés égaux avant une simple paire.",
+      "Vérifie la validité avant d’étudier les égalités. Teste les trois côtés égaux avant une simple paire.",
+      "```c\nif (a == b && b == c) { /* ... */ }\n```\nClasse uniquement les triangles valides. Teste les trois côtés égaux avant d’examiner les paires.",
       "Pour le cas isocèle, pense aussi au premier et au troisième côté égaux."
     ]
   },
   "final-decisions": {
     "en": [
-      "Combine badge, age and opening hours with &&.",
-      "Use if/else to choose the access branch.",
+      "Combine badge, age and opening hours with &&. Use if/else to choose the access branch.",
+      "```c\nint open = hour >= 8 && hour < 20;\n```\nBuild separate conditions for time, age and badge. Decide the fee only after all three tests pass.",
       "Select the fee only after granting access."
     ],
     "fr": [
-      "Distingue la permission d’entrer du prix à payer.",
-      "Combine badge, âge minimal et horaire de 8 inclus à 20 exclu.",
+      "Distingue la permission d’entrer du prix à payer. Combine badge, âge minimal et horaire de 8 inclus à 20 exclu.",
+      "```c\nint open = hour >= 8 && hour < 20;\n```\nSépare les conditions sur l’heure, l’âge et le badge. Choisis le tarif uniquement si les trois tests réussissent.",
       "Le tarif réduit concerne les visiteurs admis de 16 et 17 ans. Un refus coûte zéro."
     ]
   },
   "final-decisions-gold": {
     "en": [
-      "Add weekday <= 5 to the opening condition.",
-      "Keep the original fee decisions.",
+      "Add weekday <= 5 to the opening condition. Keep the original fee decisions.",
+      "```c\nint weekday = day >= 1 && day <= 5;\n```\nUse this as one more condition for entry. Decide the closed case first so it cannot receive an age category.",
       "Use CLOSED when denied; otherwise choose the category from age."
     ],
     "fr": [
-      "Ajoute le jour à la condition d’admission.",
-      "Les jours 6 et 7 ferment le guichet même avec un badge.",
+      "Ajoute le jour à la condition d’admission. Les jours 6 et 7 ferment le guichet même avec un badge.",
+      "```c\nint weekday = day >= 1 && day <= 5;\n```\nAjoute cette condition à celles de l’entrée. Traite d’abord la fermeture pour éviter d’attribuer une catégorie d’âge à un refus.",
       "Choisis CLOSED pour tout refus. Sinon, sépare YOUTH et ADULT à 18 ans."
     ]
   }

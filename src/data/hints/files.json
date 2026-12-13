@@ -1,145 +1,145 @@
 {
   "file-roundtrip": {
     "en": [
-      "Use value.txt in two separate phases, writing then reading.",
-      "Check each fopen and close the writer before reopening in read mode.",
+      "Use value.txt in two separate phases, writing then reading. Check each fopen and close the writer before reopening in read mode.",
+      "```c\nFILE *out = fopen(\"value.txt\", \"w\");\nif (!out) return 1;\nfprintf(out, \"%d\", x);\nfclose(out);\n```\nThis finishes the writing phase. Open the same path again and check the new handle before reading.",
       "Read into a different integer with fscanf and print that recovered value after a successful conversion."
     ],
     "fr": [
-      "Utilise value.txt en deux phases, écriture puis lecture.",
-      "Vérifie chaque fopen et ferme le fichier avant de le rouvrir en lecture.",
+      "Utilise value.txt en deux phases, écriture puis lecture. Vérifie chaque fopen et ferme le fichier avant de le rouvrir en lecture.",
+      "```c\nFILE *out = fopen(\"value.txt\", \"w\");\nif (!out) return 1;\nfprintf(out, \"%d\", x);\nfclose(out);\n```\nLa phase d’écriture se termine ici. Rouvre le même chemin et vérifie le nouveau flux avant la lecture.",
       "Relis dans un autre entier avec fscanf et affiche la valeur récupérée après une conversion réussie."
     ]
   },
   "file-count": {
     "en": [
-      "A trailing newline would count as one extra byte in word.txt.",
-      "Close the writer and reopen the same file. Store each fgetc result in int.",
+      "A trailing newline would count as one extra byte in word.txt. Close the writer and reopen the same file. Store each fgetc result in int.",
+      "```c\nint ch;\nwhile ((ch = fgetc(in)) != EOF) {\n    /* ... */\n}\n```\nUse int so EOF is distinguishable from a byte. A newline added during writing would count too.",
       "Compare with EOF before incrementing. The C string terminator is not written by fputs."
     ],
     "fr": [
-      "Un saut de ligne final ajouterait un octet à word.txt.",
-      "Ferme puis rouvre le même fichier. Garde chaque retour de fgetc dans un int.",
+      "Un saut de ligne final ajouterait un octet à word.txt. Ferme puis rouvre le même fichier. Garde chaque retour de fgetc dans un int.",
+      "```c\nint ch;\nwhile ((ch = fgetc(in)) != EOF) {\n    /* ... */\n}\n```\nUtilise int pour distinguer EOF d’un octet. Un saut de ligne ajouté à l’écriture serait aussi compté.",
       "Compare à EOF avant d’incrémenter. fputs n’écrit pas le terminateur de chaîne."
     ]
   },
   "file-roundtrip-many": {
     "en": [
-      "Open values.txt for writing once, before the loop.",
-      "Separate the n numbers with newlines and close before reopening.",
+      "Open values.txt for writing once, before the loop. Separate the n numbers with newlines and close before reopening.",
+      "```c\nwhile (fscanf(in, \"%d\", &x) == 1) {\n    /* ... */\n}\n```\nAfter reopening values.txt, update the sum only when a conversion succeeds. Where should the sum start?",
       "Add a number only when fscanf reports one successful conversion. A failed final read must not duplicate it."
     ],
     "fr": [
-      "Ouvre values.txt une fois en écriture avant la boucle.",
-      "Sépare les n nombres par des retours à la ligne et ferme avant la réouverture.",
+      "Ouvre values.txt une fois en écriture avant la boucle. Sépare les n nombres par des retours à la ligne et ferme avant la réouverture.",
+      "```c\nwhile (fscanf(in, \"%d\", &x) == 1) {\n    /* ... */\n}\n```\nAprès réouverture de values.txt, ajoute seulement les lectures réussies. Quelle valeur initiale donner à la somme ?",
       "Ajoute un nombre seulement si fscanf réussit une conversion. La dernière lecture échouée ne doit rien doubler."
     ]
   },
   "file-append": {
     "en": [
-      "Plan three openings of journal.txt in order.",
-      "Use w for the first line and a for the second. Reusing w would erase the first word.",
+      "Plan three openings of journal.txt in order. Use w for the first line and a for the second. Reusing w would erase the first word.",
+      "```c\nFILE *log = fopen(\"journal.txt\", \"a\");\nif (!log) return 1;\n```\nAppend mode preserves the first line. Close this handle after writing the second line, then reopen for reading.",
       "Close between phases. In read mode, fgets keeps a newline, so avoid adding another when displaying."
     ],
     "fr": [
-      "Prévois trois ouvertures de journal.txt dans l’ordre.",
-      "Utilise w pour la première ligne et a pour la seconde. Réutiliser w effacerait le premier mot.",
+      "Prévois trois ouvertures de journal.txt dans l’ordre. Utilise w pour la première ligne et a pour la seconde. Réutiliser w effacerait le premier mot.",
+      "```c\nFILE *log = fopen(\"journal.txt\", \"a\");\nif (!log) return 1;\n```\nLe mode ajout garde la première ligne. Ferme ce flux après la seconde ligne puis rouvre en lecture.",
       "Ferme entre les phases. En lecture, fgets garde le retour à la ligne. Évite de le doubler à l’affichage."
     ]
   },
   "file-word-count": {
     "en": [
-      "Use fgets so leading and repeated spaces survive.",
-      "Read one byte at a time from the reopened file.",
+      "Use fgets so leading and repeated spaces survive. Read one byte at a time from the reopened file.",
+      "```c\nint letter = isalpha(ch) != 0;\nif (letter && !inside) ++words;\ninside = letter;\n```\nInclude ctype.h. Start inside at zero before the loop. Trace two spaces between letters, counting every byte.",
       "Count a word when a letter follows a space or starts the file."
     ],
     "fr": [
-      "Utilise fgets pour conserver tous les espaces.",
-      "Relis le fichier octet par octet après l’avoir rouvert.",
+      "Utilise fgets pour conserver tous les espaces. Relis le fichier octet par octet après l’avoir rouvert.",
+      "```c\nint letter = isalpha(ch) != 0;\nif (letter && !inside) ++words;\ninside = letter;\n```\nInclus ctype.h. Initialise inside à zéro avant la boucle. Déroule deux espaces entre des lettres en comptant chaque octet.",
       "Compte un mot quand une lettre débute le fichier ou suit une espace."
     ]
   },
   "journal-tail": {
     "en": [
-      "Use write mode once and append mode for the remaining entries.",
-      "The first selected zero-based index is the larger of 0 and n-k.",
+      "Use write mode once and append mode for the remaining entries. The first selected zero-based index is the larger of 0 and n-k.",
+      "```c\nint skip = n > k ? n - k : 0;\n```\nCompute skip before reading the saved lines. Try n equal to 3 with k equal to 2, then with k equal to 5.",
       "Read the reopened file from the beginning, skipping earlier entries."
     ],
     "fr": [
-      "Utilise le mode écriture pour la première entrée puis le mode ajout.",
-      "Le premier indice retenu est le plus grand entre 0 et n-k.",
+      "Utilise le mode écriture pour la première entrée puis le mode ajout. Le premier indice retenu est le plus grand entre 0 et n-k.",
+      "```c\nint skip = n > k ? n - k : 0;\n```\nCalcule skip avant de relire les lignes. Essaie n égal à 3 avec k égal à 2, puis avec k égal à 5.",
       "Relis le fichier depuis le début en sautant les entrées précédentes."
     ]
   },
   "file-first-last": {
     "en": [
-      "Open with mode w, check fopen, and save one number per line.",
-      "Close and reopen in mode r.",
+      "Open with mode w, check fopen, and save one number per line. Close and reopen in mode r.",
+      "```c\nif (count == 0) first = x;\nlast = x;\n++count;\n```\nApply this only after each successful file read. For one saved value, both endpoints must agree.",
       "Read back to EOF, remembering first and last."
     ],
     "fr": [
-      "Sauvegarde les mesures puis rouvre readings.txt en lecture.",
-      "La première conversion réussie initialise les deux extrêmes de position.",
+      "Sauvegarde les mesures puis rouvre readings.txt en lecture. La première conversion réussie initialise les deux extrêmes de position.",
+      "```c\nif (count == 0) first = x;\nlast = x;\n++count;\n```\nApplique ceci après chaque lecture réussie dans le fichier. Pour une seule valeur, les deux extrémités coïncident.",
       "Actualise uniquement la dernière valeur ensuite. Une seule mesure doit apparaître deux fois."
     ]
   },
   "file-first-last-gold": {
     "en": [
-      "Write and close the initial file first.",
-      "Use a new fopen with append mode to preserve existing lines.",
+      "Write and close the initial file first. Use a new fopen with append mode to preserve existing lines.",
+      "```c\nFILE *more = fopen(\"readings.txt\", \"a\");\nif (!more) return 1;\n```\nWrite the second batch here. Check that the first batch ended with a newline so two numbers cannot merge.",
       "Count all values during the final read."
     ],
     "fr": [
-      "Ouvre readings.txt en mode a pour préserver le premier lot.",
-      "Ferme le second lot avant de relire depuis le début.",
+      "Ouvre readings.txt en mode a pour préserver le premier lot. Ferme le second lot avant de relire depuis le début.",
+      "```c\nFILE *more = fopen(\"readings.txt\", \"a\");\nif (!more) return 1;\n```\nÉcris ici le second lot. Vérifie que le premier se termine par un saut de ligne pour éviter de coller deux nombres.",
       "Compte les lectures réussies sur les deux lots et actualise la dernière valeur à chaque fois."
     ]
   },
   "file-positive-count": {
     "en": [
-      "Write one integer per line to values.txt.",
-      "Close and reopen for reading.",
+      "Write one integer per line to values.txt. Close and reopen for reading.",
+      "```c\nwhile (fscanf(in, \"%d\", &x) == 1) {\n    if (x > 0) ++positive;\n}\n```\nUse the handle from reopening values.txt. Trace −1, 0 and 1 to test the strict comparison.",
       "Count positive values while fscanf succeeds."
     ],
     "fr": [
-      "Ferme values.txt après l’écriture des N nombres.",
-      "Rouvre le fichier en lecture et contrôle le retour de fscanf.",
+      "Ferme values.txt après l’écriture des N nombres. Rouvre le fichier en lecture et contrôle le retour de fscanf.",
+      "```c\nwhile (fscanf(in, \"%d\", &x) == 1) {\n    if (x > 0) ++positive;\n}\n```\nUtilise le flux obtenu en rouvrant values.txt. Déroule −1, 0 et 1 pour tester la comparaison stricte.",
       "Incrémente uniquement pour une valeur strictement positive. Zéro est exclu."
     ]
   },
   "file-positive-count-gold": {
     "en": [
-      "Reopen values.txt after writing it.",
-      "Write positive entries to a separate file, then close both.",
+      "Reopen values.txt after writing it. Write positive entries to a separate file, then close both.",
+      "```c\nif (x > 0) fprintf(filtered, \"%d\\n\", x);\n```\nKeep the source and destination handles separate. Close the filtered output before computing its sum by rereading it.",
       "Read filtered.txt back to compute its sum."
     ],
     "fr": [
-      "Ouvre values.txt en lecture et filtered.txt en écriture.",
-      "Seuls les nombres strictement positifs passent dans le second fichier.",
+      "Ouvre values.txt en lecture et filtered.txt en écriture. Seuls les nombres strictement positifs passent dans le second fichier.",
+      "```c\nif (x > 0) fprintf(filtered, \"%d\\n\", x);\n```\nSépare les flux source et destination. Ferme le fichier filtré avant de calculer sa somme en le relisant.",
       "Après fermeture, relis filtered.txt pour la somme. Un fichier vide donne zéro."
     ]
   },
   "final-files": {
     "en": [
-      "Open numbers.txt with fopen(...,\"w\") and write N lines.",
-      "Close the write handle before opening for reading.",
+      "Open numbers.txt with fopen(...,\"w\") and write N lines. Close the write handle before opening for reading.",
+      "```c\nfprintf(out, \"%d\\n\", value);\n```\nRepeat this for each input in numbers.txt. After reopening, which readings count toward the sum and which toward the positive count?",
       "Use fscanf on the file, not on stdin, to build the report."
     ],
     "fr": [
-      "Écris un entier par ligne dans numbers.txt avant le calcul.",
-      "Après réouverture, additionne chaque valeur relue, y compris les négatives.",
+      "Écris un entier par ligne dans numbers.txt avant le calcul. Après réouverture, additionne chaque valeur relue, y compris les négatives.",
+      "```c\nfprintf(out, \"%d\\n\", value);\n```\nRépète cette écriture dans numbers.txt. À la relecture, quelles valeurs participent à la somme et lesquelles au nombre de positifs ?",
       "Seul le compteur de positifs dépend du signe. Teste un lot entièrement négatif."
     ]
   },
   "final-files-gold": {
     "en": [
-      "Create positives.txt while reading numbers.txt.",
-      "Only copy values > 0; close both files.",
+      "Create positives.txt while reading numbers.txt. Only copy values > 0; close both files.",
+      "```c\nFILE *in = fopen(\"positives.txt\", \"r\");\nif (!in) return 1;\n```\nBegin this final read only after closing the filtered writer. A file with no positives should leave the new sum at zero.",
       "Reopen positives.txt and sum its values with fscanf."
     ],
     "fr": [
-      "Pendant la lecture de numbers.txt, garde le total initial et filtre en parallèle.",
-      "Écris dans positives.txt uniquement les valeurs qui augmentent le compteur.",
+      "Pendant la lecture de numbers.txt, garde le total initial et filtre en parallèle. Écris dans positives.txt uniquement les valeurs qui augmentent le compteur.",
+      "```c\nFILE *in = fopen(\"positives.txt\", \"r\");\nif (!in) return 1;\n```\nCommence cette lecture après fermeture du flux d’écriture filtré. Un fichier sans valeur positive doit laisser la nouvelle somme à zéro.",
       "Ferme puis rouvre ce fichier pour calculer positive_sum indépendamment du total."
     ]
   }

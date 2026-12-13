@@ -1,145 +1,145 @@
 {
   "linear-machine": {
     "en": [
-      "Separate the calculation from reading and printing.",
-      "Give transform one integer parameter and an integer return type.",
+      "Separate the calculation from reading and printing. Give transform one integer parameter and an integer return type.",
+      "```c\nint result = transform(x);\nprintf(\"%d\\n\", result);\n```\nWrite the call in main. Inside transform, which expression should return a value to that call?",
       "For input 4, the function returns 14. Print that return value once in main."
     ],
     "fr": [
-      "Sépare le calcul des entrées et sorties.",
-      "Donne à transform un paramètre entier et un retour entier.",
+      "Sépare le calcul des entrées et sorties. Donne à transform un paramètre entier et un retour entier.",
+      "```c\nint result = transform(x);\nprintf(\"%d\\n\", result);\n```\nÉcris l’appel dans main. Dans transform, quelle expression doit renvoyer une valeur à cet appel ?",
       "Pour 4, la fonction renvoie 14. Affiche ce retour une fois dans main."
     ]
   },
   "even-predicate": {
     "en": [
-      "Which remainder identifies multiples of two?",
-      "In C a comparison already produces an integer 0 or 1.",
+      "Which remainder identifies multiples of two? In C a comparison already produces an integer 0 or 1.",
+      "```c\nint remainder = n % 2;\n```\nTry −3 and −4. Which comparison with zero returns 1 for the even input?",
       "Compare the remainder with zero. Returning the remainder directly inverts the answer for 3."
     ],
     "fr": [
-      "Quel reste caractérise les multiples de deux ?",
-      "En C, une comparaison produit déjà un entier 0 ou 1.",
+      "Quel reste caractérise les multiples de deux ? En C, une comparaison produit déjà un entier 0 ou 1.",
+      "```c\nint remainder = n % 2;\n```\nEssaie −3 et −4. Quelle comparaison avec zéro donne 1 pour l’entrée paire ?",
       "Compare le reste à zéro. Renvoyer le reste directement inverse le résultat pour 3."
     ]
   },
   "linear-pipeline": {
     "en": [
-      "Draw two transform boxes connected in series.",
-      "Store the first return value and use it as the second argument to be processed.",
+      "Draw two transform boxes connected in series. Store the first return value and use it as the second argument to be processed.",
+      "```c\nint first = transform(x);\n```\nUse first as the next argument. What goes wrong if both calls receive the original x?",
       "Trace 4 to 14 to 44. Print only the last value."
     ],
     "fr": [
-      "Dessine deux boîtes transform en série.",
-      "Mémorise le premier retour et donne-le en entrée au deuxième appel.",
+      "Dessine deux boîtes transform en série. Mémorise le premier retour et donne-le en entrée au deuxième appel.",
+      "```c\nint first = transform(x);\n```\nUtilise first comme argument suivant. Que se passe-t-il si les deux appels reçoivent le x initial ?",
       "Suis 4, puis 14, puis 44. Affiche uniquement le dernier résultat."
     ]
   },
   "greatest-common": {
     "en": [
-      "The gcd stays unchanged when the pair becomes divisor and remainder.",
-      "Save the remainder before overwriting either operand.",
+      "The gcd stays unchanged when the pair becomes divisor and remainder. Save the remainder before overwriting either operand.",
+      "```c\nint rest = a % b;\na = b;\nb = rest;\n```\nTrace (12,8) once. Guard the remainder operation against b equal to zero.",
       "Trace 48,18 to 18,12 to 12,6 to 6,0. Stop before taking a remainder by zero."
     ],
     "fr": [
-      "Le PGCD reste le même si le couple devient diviseur et reste.",
-      "Garde le reste avant de modifier les deux opérandes.",
+      "Le PGCD reste le même si le couple devient diviseur et reste. Garde le reste avant de modifier les deux opérandes.",
+      "```c\nint rest = a % b;\na = b;\nb = rest;\n```\nDéroule une étape avec (12,8). Vérifie que b est non nul avant de calculer le reste.",
       "Suis (48,18), (18,12), (12,6), (6,0). Arrête avant un modulo par zéro."
     ]
   },
   "even-streak": {
     "en": [
-      "Keep both a current length and a best length.",
-      "An odd value resets only the current length.",
+      "Keep both a current length and a best length. An odd value resets only the current length.",
+      "```c\nif (is_even(x)) ++run;\nelse run = 0;\n```\nSave the record immediately after this update. What happens if the longest run ends on the last input?",
       "Remember a run can finish on the last input."
     ],
     "fr": [
-      "Garde la longueur courante et la meilleure longueur.",
-      "Un impair remet uniquement la longueur courante à zéro.",
+      "Garde la longueur courante et la meilleure longueur. Un impair remet uniquement la longueur courante à zéro.",
+      "```c\nif (is_even(x)) ++run;\nelse run = 0;\n```\nMémorise le record juste après cette mise à jour. Et si la plus longue série finit à la dernière saisie ?",
       "La meilleure série peut aller jusqu’à la dernière valeur."
     ]
   },
   "reduce-fraction": {
     "en": [
-      "Find a positive divisor common to both numbers.",
-      "Calculate gcd using the magnitude of the numerator.",
+      "Find a positive divisor common to both numbers. Calculate gcd using the magnitude of the numerator.",
+      "```c\nint d = gcd(abs(num), abs(den));\n```\nUse stdlib.h for abs. Divide both parts by the same positive d, then inspect the denominator’s sign.",
       "Divide both original numbers by the same gcd."
     ],
     "fr": [
-      "Cherche un diviseur positif commun aux deux nombres.",
-      "Calcule le PGCD avec la valeur absolue du numérateur.",
+      "Cherche un diviseur positif commun aux deux nombres. Calcule le PGCD avec la valeur absolue du numérateur.",
+      "```c\nint d = gcd(abs(num), abs(den));\n```\nUtilise stdlib.h pour abs. Divise les deux termes par le même d positif puis vérifie le signe du dénominateur.",
       "Divise les deux valeurs d’origine par le même PGCD."
     ]
   },
   "clamp-helper": {
     "en": [
-      "Implement a function returning int.",
-      "Check the low and high boundaries.",
+      "Implement a function returning int. Check the low and high boundaries.",
+      "```c\nif (x < lo) return lo;\n```\nAn early return handles the lower side. What remains when neither limit is crossed?",
       "Return x unchanged when it is inside the interval."
     ],
     "fr": [
-      "Visualise la valeur sur une droite entre lo et hi.",
-      "Pour une sortie à gauche, renvoie lo. À droite, renvoie hi.",
+      "Visualise la valeur sur une droite entre lo et hi. Pour une sortie à gauche, renvoie lo. À droite, renvoie hi.",
+      "```c\nif (x < lo) return lo;\n```\nUn retour anticipé traite la borne basse. Que reste-t-il quand aucune borne n’est dépassée ?",
       "Entre les deux bornes, la valeur initiale reste inchangée."
     ]
   },
   "clamp-helper-gold": {
     "en": [
-      "Reuse the original function.",
-      "Call clamp three times.",
+      "Reuse the original function. Call clamp three times.",
+      "```c\nint a1 = clamp(a, lo, hi);\n```\nName each adjusted value. Build the sum from the very same values you display.",
       "Sum the returned, not raw, readings."
     ],
     "fr": [
-      "Lis les deux bornes avant les trois mesures.",
-      "Appelle clamp avec les mêmes limites pour chaque mesure.",
+      "Lis les deux bornes avant les trois mesures. Appelle clamp avec les mêmes limites pour chaque mesure.",
+      "```c\nint a1 = clamp(a, lo, hi);\n```\nNomme chaque valeur corrigée. Calcule la somme à partir des valeurs que tu affiches.",
       "Additionne les trois résultats bornés. Les valeurs brutes ne doivent plus intervenir."
     ]
   },
   "triangular-helper": {
     "en": [
-      "Write a function accepting n.",
-      "Use an accumulator starting at zero.",
+      "Write a function accepting n. Use an accumulator starting at zero.",
+      "```c\nint triangular(int n) {\n    int sum = 0;\n    /* ... */\n    return sum;\n}\n```\nTrace n equal to 3. Where can you add 1, 2 and 3 before returning to main?",
       "Return the accumulated sum to main."
     ],
     "fr": [
-      "Place le calcul de la somme dans triangular.",
-      "Pars de zéro et ajoute chaque entier de 1 à n inclus.",
+      "Place le calcul de la somme dans triangular. Pars de zéro et ajoute chaque entier de 1 à n inclus.",
+      "```c\nint triangular(int n) {\n    int sum = 0;\n    /* ... */\n    return sum;\n}\n```\nDéroule le cas n égal à 3. Où ajouter 1, 2 et 3 avant de revenir dans main ?",
       "Renvoie le cumul à main. Pour 4, décompose 1+2+3+4."
     ]
   },
   "triangular-helper-gold": {
     "en": [
-      "Each function computes one sequence.",
-      "Inside sumSquares, accumulate i*i.",
+      "Each function computes one sequence. Inside sumSquares, accumulate i*i.",
+      "```c\nint term = i * i;\ntotal += term;\n```\nUse these lines in the new helper. Check that the first two terms are 1 and 4.",
       "Print the two results in order."
     ],
     "fr": [
-      "Garde la fonction triangulaire et crée un second cumul indépendant.",
-      "Dans sumSquares, chaque terme ajouté vaut i multiplié par lui-même.",
+      "Garde la fonction triangulaire et crée un second cumul indépendant. Dans sumSquares, chaque terme ajouté vaut i multiplié par lui-même.",
+      "```c\nint term = i * i;\ntotal += term;\n```\nUtilise ces lignes dans la nouvelle fonction. Vérifie que les deux premiers termes sont 1 et 4.",
       "À n=3, distingue la somme des carrés 14 du carré de la somme 36."
     ]
   },
   "final-functions": {
     "en": [
-      "Implement clampScore using if conditions.",
-      "Apply clampScore to every input before averaging.",
+      "Implement clampScore using if conditions. Apply clampScore to every input before averaging.",
+      "```c\nint a = clampScore(rawA);\n```\nTreat each raw score before passing it to average3. Try one negative score and one above 100.",
       "Use integer division by three; compare mean with 50."
     ],
     "fr": [
-      "Ramène chaque note entre 0 et 100 avant le calcul.",
-      "Transmets les trois retours de clampScore à average3.",
+      "Ramène chaque note entre 0 et 100 avant le calcul. Transmets les trois retours de clampScore à average3.",
+      "```c\nint a = clampScore(rawA);\n```\nCorrige chaque note avant de la transmettre à average3. Essaie une note négative et une supérieure à 100.",
       "Divise la somme entière par trois. Une moyenne égale à 50 suffit pour PASS."
     ]
   },
   "final-functions-gold": {
     "en": [
-      "The three values are already clamped.",
-      "The median is the middle value after comparing three numbers.",
+      "The three values are already clamped. The median is the middle value after comparing three numbers.",
+      "```c\nint middle = a + b + c - low - high;\n```\nDetermine the smallest and largest clamped scores inside median3. Test the case of two identical scores.",
       "Use a dedicated median3 function and preserve the original result."
     ],
     "fr": [
-      "Utilise les trois notes déjà bornées.",
-      "La médiane est la valeur restante après retrait d’un minimum et d’un maximum.",
+      "Utilise les trois notes déjà bornées. La médiane est la valeur restante après retrait d’un minimum et d’un maximum.",
+      "```c\nint middle = a + b + c - low - high;\n```\nDétermine les notes corrigées minimale et maximale dans median3. Teste le cas de deux notes identiques.",
       "Teste deux notes identiques. Pour 80, 80 et 10, la médiane vaut 80."
     ]
   }

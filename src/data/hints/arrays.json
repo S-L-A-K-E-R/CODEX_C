@@ -1,169 +1,169 @@
 {
   "sensor-sum": {
     "en": [
-      "The first number is a length, not a reading.",
-      "Store N readings at indexes 0 through N−1, then start the total at zero.",
+      "The first number is a length, not a reading. Store N readings at indexes 0 through N−1, then start the total at zero.",
+      "```c\nfor (int i = 0; i < n; ++i)\n    scanf(\"%d\", &a[i]);\n```\nOnce the readings are stored, visit the same indexes again. Which variable should keep its value between visits?",
       "Add the value at each index, including negatives. Opposite readings should cancel."
     ],
     "fr": [
-      "Le premier nombre est une taille, pas une mesure.",
-      "Range les N mesures aux indices 0 à N−1 puis pars d’un total nul.",
+      "Le premier nombre est une taille, pas une mesure. Range les N mesures aux indices 0 à N−1 puis pars d’un total nul.",
+      "```c\nfor (int i = 0; i < n; ++i)\n    scanf(\"%d\", &a[i]);\n```\nUne fois les mesures stockées, revisite les mêmes indices. Quelle variable doit garder sa valeur d’un passage à l’autre ?",
       "Ajoute la valeur à chaque indice, même négative. Deux mesures opposées s’annulent."
     ]
   },
   "lost-value": {
     "en": [
-      "Read the target after storing the array.",
-      "Keep −1 until you find a matching index, starting at zero.",
+      "Read the target after storing the array. Keep −1 until you find a matching index, starting at zero.",
+      "```c\nint index = -1;\nif (a[i] == target) index = i;\n```\nTry two identical targets. What will overwrite the first position if the search continues?",
       "Stop on the first match. In 8 3 9 3 the first 3 has index 1."
     ],
     "fr": [
-      "Lis la cible après avoir rempli le tableau.",
-      "Garde −1 tant que la recherche depuis l’indice zéro ne trouve rien.",
+      "Lis la cible après avoir rempli le tableau. Garde −1 tant que la recherche depuis l’indice zéro ne trouve rien.",
+      "```c\nint index = -1;\nif (a[i] == target) index = i;\n```\nEssaie deux cibles identiques. Qu’est-ce qui risque d’écraser la première position si la recherche continue ?",
       "Arrête-toi à la première égalité. Dans 8 3 9 3, le premier 3 a l’indice 1."
     ]
   },
   "sensor-range": {
     "en": [
-      "Choose a real reading as the initial minimum and maximum.",
-      "Compare each remaining value with both running extremes.",
+      "Choose a real reading as the initial minimum and maximum. Compare each remaining value with both running extremes.",
+      "```c\nint low = a[0], high = a[0];\n```\nStart with an actual reading. Try an entirely negative array to see why starting high at zero could invent a result.",
       "Try only negative readings. A maximum of zero reveals a bad initial value."
     ],
     "fr": [
-      "Choisis une mesure réelle comme minimum et maximum initiaux.",
-      "Compare chaque autre valeur aux deux extrêmes courants.",
+      "Choisis une mesure réelle comme minimum et maximum initiaux. Compare chaque autre valeur aux deux extrêmes courants.",
+      "```c\nint low = a[0], high = a[0];\n```\nPars d’une mesure réelle. Essaie un tableau entièrement négatif pour voir pourquoi initialiser high à zéro fausserait le résultat.",
       "Essaie des mesures toutes négatives. Un maximum nul révèle une mauvaise initialisation."
     ]
   },
   "reverse-readings": {
     "en": [
-      "Reverse the traversal without moving any values.",
-      "Use a signed index starting at N−1 and finish with index zero.",
+      "Reverse the traversal without moving any values. Use a signed index starting at N−1 and finish with index zero.",
+      "```c\nfor (int i = n - 1; i >= 0; --i) {\n    /* ... */\n}\n```\nAfter printing a[i], another value follows only if i is positive. Use that test for the separator.",
       "Print a separator only when another value follows, that is, while the index is positive."
     ],
     "fr": [
-      "Inverse le parcours sans déplacer les valeurs.",
-      "Utilise un indice signé de N−1 à zéro inclus.",
+      "Inverse le parcours sans déplacer les valeurs. Utilise un indice signé de N−1 à zéro inclus.",
+      "```c\nfor (int i = n - 1; i >= 0; --i) {\n    /* ... */\n}\n```\nAprès a[i], une autre valeur suit seulement si i est positif. Sers-toi de ce test pour le séparateur.",
       "Ajoute un séparateur seulement si une autre valeur suit, donc si l’indice est positif."
     ]
   },
   "target-span": {
     "en": [
-      "Initialise both indexes to -1.",
-      "Set the first index only on the very first match.",
+      "Initialise both indexes to -1. Set the first index only on the very first match.",
+      "```c\nif (count == 0) first = i;\nlast = i;\n```\nThese lines belong inside a successful match. When should you increment count so the first match still sees zero?",
       "Every match updates the last index and the count."
     ],
     "fr": [
-      "Initialise les deux indices à -1.",
-      "Mémorise le premier indice uniquement à la première occurrence.",
+      "Initialise les deux indices à -1. Mémorise le premier indice uniquement à la première occurrence.",
+      "```c\nif (count == 0) first = i;\nlast = i;\n```\nCes lignes se placent dans le cas d’une égalité. Quand incrémenter count pour que la première égalité voie encore zéro ?",
       "Chaque correspondance actualise le dernier indice et le compteur."
     ]
   },
   "reverse-window": {
     "en": [
-      "Start with two indexes inside the interval.",
-      "Swap their values and move them toward each other.",
+      "Start with two indexes inside the interval. Swap their values and move them toward each other.",
+      "```c\nint tmp = a[left];\na[left] = a[right];\na[right] = tmp;\n```\nSwap just the two endpoints, then move them inward. Stop when they meet or cross.",
       "When the two indexes meet, the middle value stays in place."
     ],
     "fr": [
-      "Pars des deux extrémités de l’intervalle.",
-      "Échange les valeurs et rapproche les indices.",
+      "Pars des deux extrémités de l’intervalle. Échange les valeurs et rapproche les indices.",
+      "```c\nint tmp = a[left];\na[left] = a[right];\na[right] = tmp;\n```\nÉchange uniquement les extrémités puis rapproche-les. Arrête-toi quand elles se rencontrent ou se croisent.",
       "Quand les indices se rejoignent, la valeur centrale reste en place."
     ]
   },
   "first-threshold": {
     "en": [
-      "Read the array before T.",
-      "Scan from the start.",
+      "Read the array before T. Scan from the start.",
+      "```c\nif (a[i] >= threshold) { /* ... */ }\n```\nKeep a separate answer initialized to −1. As soon as this succeeds, record the position and leave the loop.",
       "Initialize the answer to -1."
     ],
     "fr": [
-      "Lis le seuil après les mesures.",
-      "Parcours les indices depuis zéro et inclus l’égalité au seuil.",
+      "Lis le seuil après les mesures. Parcours les indices depuis zéro et inclus l’égalité au seuil.",
+      "```c\nif (a[i] >= threshold) { /* ... */ }\n```\nPrépare une réponse initialisée à −1. Dès que ce test réussit, enregistre la position et quitte la boucle.",
       "Garde −1 comme valeur par défaut et arrête-toi au premier succès."
     ]
   },
   "first-threshold-gold": {
     "en": [
-      "Continue scanning after the first match.",
-      "Set first only once, update last each time.",
+      "Continue scanning after the first match. Set first only once, update last each time.",
+      "```c\nif (a[i] >= t) {\n    last = i;\n    ++count;\n}\n```\nInsert the first-index update before the increment. Which count identifies the very first success?",
       "Increment count for each qualifying reading."
     ],
     "fr": [
-      "Prépare deux indices à −1 et un compteur à zéro.",
-      "Mémorise le premier indice uniquement lorsque le compteur est encore nul.",
+      "Prépare deux indices à −1 et un compteur à zéro. Mémorise le premier indice uniquement lorsque le compteur est encore nul.",
+      "```c\nif (a[i] >= t) {\n    last = i;\n    ++count;\n}\n```\nAjoute la mise à jour du premier indice avant l’incrémentation. Quelle valeur du compteur indique le tout premier succès ?",
       "Actualise le dernier indice et le compteur à chaque valeur supérieure ou égale au seuil."
     ]
   },
   "rotate-right": {
     "en": [
-      "The last input becomes first.",
-      "Then print positions 0 to N-2.",
+      "The last input becomes first. Then print positions 0 to N-2.",
+      "```c\nint saved = a[n - 1];\nfor (int i = n - 1; i > 0; --i)\n    a[i] = a[i - 1];\n```\nWalk backwards to avoid overwriting the next source. Which cell still needs the saved value?",
       "Avoid a trailing space."
     ],
     "fr": [
-      "Le dernier élément risque d’être écrasé en premier.",
-      "Sauvegarde-le puis décale les autres de droite à gauche.",
+      "Le dernier élément risque d’être écrasé en premier. Sauvegarde-le puis décale les autres de droite à gauche.",
+      "```c\nint saved = a[n - 1];\nfor (int i = n - 1; i > 0; --i)\n    a[i] = a[i - 1];\n```\nRecule pour éviter d’écraser la prochaine source. Quelle case doit encore recevoir la valeur sauvegardée ?",
       "Place la sauvegarde en position zéro. Avec un seul élément, rien ne change."
     ]
   },
   "rotate-right-gold": {
     "en": [
-      "Only K % N shifts matter.",
-      "Output position i reads (i-K+N)%N.",
+      "Only K % N shifts matter. Output position i reads (i-K+N)%N.",
+      "```c\nint shift = k % n;\nint dest = (i + shift) % n;\n```\nDraw an arrow from each old index to dest in a second array. Where does the last cell go after one shift?",
       "Keep the original printing rules."
     ],
     "fr": [
-      "Un tour complet de N décalages ne change rien.",
-      "Réduis K modulo N avant de déplacer les éléments.",
+      "Un tour complet de N décalages ne change rien. Réduis K modulo N avant de déplacer les éléments.",
+      "```c\nint shift = k % n;\nint dest = (i + shift) % n;\n```\nTrace une flèche de chaque ancien indice vers dest dans un deuxième tableau. Où arrive la dernière case après un décalage ?",
       "Avec un second tableau, la destination de i est le reste de i+K par N."
     ]
   },
   "final-arrays": {
     "en": [
-      "Read all values into an int array.",
-      "Initialise min/max from the first element.",
+      "Read all values into an int array. Initialise min/max from the first element.",
+      "```c\nif (a[i] > high) {\n    high = a[i];\n    where = i;\n}\n```\nKeep the value and position together. Would replacing > with >= change the answer on two equal maxima?",
       "Use > (not >=) when updating the maximum's index."
     ],
     "fr": [
-      "Initialise les deux extrêmes avec la première lecture et son indice zéro.",
-      "Parcours les autres valeurs une seule fois.",
+      "Initialise les deux extrêmes avec la première lecture et son indice zéro. Parcours les autres valeurs une seule fois.",
+      "```c\nif (a[i] > high) {\n    high = a[i];\n    where = i;\n}\n```\nConserve la valeur et sa position ensemble. Remplacer > par >= changerait-il le résultat pour deux maxima égaux ?",
       "Pour conserver la première position en cas d’égalité, ne remplace le maximum que sur une hausse stricte."
     ]
   },
   "final-arrays-gold": {
     "en": [
-      "Accumulate a sum while reading the array.",
-      "Divide by N using integer division.",
+      "Accumulate a sum while reading the array. Divide by N using integer division.",
+      "```c\nint mean = sum / n;\nif (a[i] > mean) ++above;\n```\nFinish the sum before computing mean. Then use the second line in a new pass over all readings.",
       "Make another pass to count values greater than that average."
     ],
     "fr": [
-      "Cumule aussi la somme pendant le premier passage.",
-      "Calcule la moyenne entière après les N lectures, avec troncature vers zéro.",
+      "Cumule aussi la somme pendant le premier passage. Calcule la moyenne entière après les N lectures, avec troncature vers zéro.",
+      "```c\nint mean = sum / n;\nif (a[i] > mean) ++above;\n```\nTermine la somme avant de calculer mean. Utilise ensuite la seconde ligne dans un nouveau parcours des mesures.",
       "Refais un passage et compte uniquement les valeurs strictement au-dessus de cette moyenne."
     ]
   },
   "adjacent-readings": {
     "en": [
-      "Read N values into an array.",
-      "Compare each cell i with the previous one, starting at i=1.",
+      "Read N values into an array. Compare each cell i with the previous one, starting at i=1.",
+      "```c\nfor (int i = 1; i < n; ++i) {\n    /* a[i - 1], a[i] */\n}\n```\nStarting at 1 gives every current value a valid neighbour. How many comparisons occur for a single reading?",
       "Increment a counter when a[i] == a[i-1]."
     ],
     "fr": [
-      "Compare deux voisins à la fois.",
-      "Pars de l’indice 1 pour que le voisin précédent existe.",
+      "Compare deux voisins à la fois. Pars de l’indice 1 pour que le voisin précédent existe.",
+      "```c\nfor (int i = 1; i < n; ++i) {\n    /* a[i - 1], a[i] */\n}\n```\nCommencer à 1 garantit un voisin valide. Combien de comparaisons fais-tu pour une seule mesure ?",
       "Avance d’une seule case après une égalité. Trois valeurs identiques donnent deux paires."
     ]
   },
   "adjacent-readings-gold": {
     "en": [
-      "Use a current run length starting at 1.",
-      "On equality, increment the run; otherwise reset it to 1.",
+      "Use a current run length starting at 1. On equality, increment the run; otherwise reset it to 1.",
+      "```c\nint run = 1, best = 1;\nif (a[i] != a[i - 1]) run = 1;\n```\nA change starts a fresh run of one. On equality, extend the run and separately count one more pair.",
       "Keep the maximum run encountered."
     ],
     "fr": [
-      "Une mesure seule forme déjà une série de longueur 1.",
-      "Prolonge la série si les voisins sont égaux, sinon repars à 1.",
+      "Une mesure seule forme déjà une série de longueur 1. Prolonge la série si les voisins sont égaux, sinon repars à 1.",
+      "```c\nint run = 1, best = 1;\nif (a[i] != a[i - 1]) run = 1;\n```\nUn changement démarre une série de longueur 1. En cas d’égalité, prolonge la série et compte séparément une paire de plus.",
       "Compare la longueur au record après chaque paire, sans remettre le total des paires à zéro."
     ]
   }

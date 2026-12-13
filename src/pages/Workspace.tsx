@@ -32,6 +32,7 @@ import { useChapterHints } from "../data/useChapterHints.ts";
 import { analyzeSource } from "../analysis/metrics.ts";
 import { Badge, Modal, go, External, download as downloadFile, AsciiCMark } from "../components/shared.tsx";
 import { useLanguage, LanguageSwitch } from "../i18n/Language.tsx";
+import { HintText } from "../components/HintText.tsx";
 import { ExampleLab } from "../components/ExampleLab.tsx";
 import { ThemeSwitch } from "../theme/Theme.tsx";
 import {
@@ -593,14 +594,21 @@ export function Workspace({ id }: { id: string }) {
                       .slice(0, hintCount)
                       .map((h, i) => (
                         <div className="hint" key={i}>
-                          <span>0{i + 1}</span>
-                          <p>{h}</p>
+                          <span>0{i + 1} · {language === "fr"
+                            ? ["Démarrer", "Essayer", "Vérifier"][i]
+                            : ["Start", "Try", "Check"][i]}</span>
+                          <HintText text={h} />
+                          {i === 2 && exercise && <ExampleLab exercise={exercise} />}
                         </div>
                       ))}
                     <button
                       className="btn"
                       disabled={hintCount >= (exercise?.hints.length ?? 3)}
-                      onClick={() => setHintCount(hintCount + 1)}
+                      onClick={(event) => {
+                        const button = event.currentTarget;
+                        setHintCount(hintCount + 1);
+                        requestAnimationFrame(() => button.previousElementSibling?.scrollIntoView({ block: "nearest" }));
+                      }}
                     >
                       <Lightbulb size={16} />
                       {hintCount >= 3

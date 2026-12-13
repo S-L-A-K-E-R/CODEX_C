@@ -1,169 +1,169 @@
 {
   "word-length": {
     "en": [
-      "A C word ends with a byte that is not part of its length.",
-      "Start at index zero and advance until the byte equals '\\0'.",
+      "A C word ends with a byte that is not part of its length. Start at index zero and advance until the byte equals '\\0'.",
+      "```c\nint i = 0;\nwhile (word[i] != '\\0') ++i;\n```\nDraw the cells for cat followed by the terminator. Which index does i hold when the loop stops?",
       "At the terminator the index is already the count. Test a one-letter word."
     ],
     "fr": [
-      "Un mot en C se termine par un octet exclu de sa longueur.",
-      "Pars de l’indice zéro et avance jusqu’à l’octet '\\0'.",
+      "Un mot en C se termine par un octet exclu de sa longueur. Pars de l’indice zéro et avance jusqu’à l’octet '\\0'.",
+      "```c\nint i = 0;\nwhile (word[i] != '\\0') ++i;\n```\nDessine les cases de cat suivies du caractère de fin. Quel indice contient i à l’arrêt de la boucle ?",
       "À la fin, l’indice du terminateur est déjà la longueur. Teste un mot d’une lettre."
     ]
   },
   "mirror-word": {
     "en": [
-      "Pair the first character with the last actual letter.",
-      "Move both indexes inward until they meet or cross.",
+      "Pair the first character with the last actual letter. Move both indexes inward until they meet or cross.",
+      "```c\nint right = length - 1;\nif (word[0] != word[right]) { /* ... */ }\n```\nA single mismatch settles the result. If the ends match, which pair should you compare next?",
       "One mismatch is enough for NO. Wait until all pairs match before printing YES."
     ],
     "fr": [
-      "Associe la première lettre à la dernière lettre réelle.",
-      "Rapproche les deux indices jusqu’à leur rencontre ou leur croisement.",
+      "Associe la première lettre à la dernière lettre réelle. Rapproche les deux indices jusqu’à leur rencontre ou leur croisement.",
+      "```c\nint right = length - 1;\nif (word[0] != word[right]) { /* ... */ }\n```\nUne seule différence suffit pour conclure. Si les extrémités sont égales, quelle paire comparer ensuite ?",
       "Une seule différence suffit pour NO. Attends la fin des comparaisons pour afficher YES."
     ]
   },
   "word-profile": {
     "en": [
-      "Count every letter for length but only selected letters for vowels.",
-      "Normalize ASCII case before testing membership.",
+      "Count every letter for length but only selected letters for vowels. Normalize ASCII case before testing membership.",
+      "```c\nint c = tolower((unsigned char)word[i]);\n```\nInclude ctype.h. Try a capital Y and decide which counters to increment for this particular exercise.",
       "This profile includes y. Try Yy and expect length 2 and vowel count 2."
     ],
     "fr": [
-      "Chaque lettre augmente la longueur, seules certaines augmentent le nombre de voyelles.",
-      "Ramène les lettres à la même casse avant le test.",
+      "Chaque lettre augmente la longueur, seules certaines augmentent le nombre de voyelles. Ramène les lettres à la même casse avant le test.",
+      "```c\nint c = tolower((unsigned char)word[i]);\n```\nInclus ctype.h. Essaie un Y majuscule et détermine quels compteurs incrémenter dans cet exercice précis.",
       "Ici, y compte. Pour Yy, attends une longueur de 2 et deux voyelles."
     ]
   },
   "reverse-word": {
     "en": [
-      "Leave the terminator where it is.",
-      "Swap the letters at i and length−1−i using a temporary char.",
+      "Leave the terminator where it is. Swap the letters at i and length−1−i using a temporary char.",
+      "```c\nchar temp = word[left];\nword[left] = word[right];\nword[right] = temp;\n```\nStart right on the final letter. Leave the null terminator in its own cell throughout the swaps.",
       "Stop halfway. Visiting each pair twice would undo the reversal."
     ],
     "fr": [
-      "Laisse le terminateur à sa place.",
-      "Échange les lettres en i et longueur−1−i avec un char temporaire.",
+      "Laisse le terminateur à sa place. Échange les lettres en i et longueur−1−i avec un char temporaire.",
+      "```c\nchar temp = word[left];\nword[left] = word[right];\nword[right] = temp;\n```\nPlace right sur la dernière lettre. Laisse le caractère de fin dans sa case pendant tous les échanges.",
       "Arrête à mi-chemin. Un deuxième échange de chaque paire annulerait le premier."
     ]
   },
   "mirror-sign": {
     "en": [
-      "Make a second buffer containing only letters.",
-      "Use the same case for every stored letter.",
+      "Make a second buffer containing only letters. Use the same case for every stored letter.",
+      "```c\nif (sign[left] == '-') {\n    ++left;\n    continue;\n}\n```\nWithin the loop, skip separators at either end before comparing letters. Try A-b-a.",
       "Test a sign with hyphens at both ends."
     ],
     "fr": [
-      "Construis un deuxième tableau qui contient seulement les lettres.",
-      "Range toutes ces lettres dans la même casse.",
+      "Construis un deuxième tableau qui contient seulement les lettres. Range toutes ces lettres dans la même casse.",
+      "```c\nif (sign[left] == '-') {\n    ++left;\n    continue;\n}\n```\nDans la boucle, saute les séparateurs de chaque côté avant de comparer les lettres. Essaie A-b-a.",
       "Essaie une enseigne avec des traits d’union aux deux extrémités."
     ]
   },
   "reverse-label": {
     "en": [
-      "Locate the separator first.",
-      "Reuse one helper that reverses an inclusive range.",
+      "Locate the separator first. Reuse one helper that reverses an inclusive range.",
+      "```c\nint split = 0;\nwhile (label[split] != ':') ++split;\n```\nWith the guaranteed separator located, draw two independent ranges. Which one is empty in :abc?",
       "Empty ranges should perform no swaps."
     ],
     "fr": [
-      "Repère d’abord le séparateur.",
-      "Réutilise une fonction qui inverse un intervalle inclusif.",
+      "Repère d’abord le séparateur. Réutilise une fonction qui inverse un intervalle inclusif.",
+      "```c\nint split = 0;\nwhile (label[split] != ':') ++split;\n```\nUne fois le séparateur garanti localisé, dessine deux intervalles indépendants. Lequel est vide dans :abc ?",
       "Un intervalle vide ne demande aucun échange."
     ]
   },
   "vowel-scanner": {
     "en": [
-      "Read safely using %63s.",
-      "Scan until the null terminator.",
+      "Read safely using %63s. Scan until the null terminator.",
+      "```c\nint c = tolower((unsigned char)word[i]);\nif (c == 'a') ++vowels;\n```\nInclude ctype.h. Extend the comparison to all five vowels. Test Y separately.",
       "Compare after converting to lowercase."
     ],
     "fr": [
-      "Parcours le mot jusqu’au caractère nul.",
-      "Ramène chaque lettre en minuscule avant le test.",
+      "Parcours le mot jusqu’au caractère nul. Ramène chaque lettre en minuscule avant le test.",
+      "```c\nint c = tolower((unsigned char)word[i]);\nif (c == 'a') ++vowels;\n```\nInclus ctype.h. Étends la comparaison aux cinq voyelles. Teste Y séparément.",
       "Ici seules a, e, i, o et u comptent. Teste Y puis A."
     ]
   },
   "vowel-scanner-gold": {
     "en": [
-      "Keep the vowel test unchanged.",
-      "Count each non-vowel as a consonant.",
+      "Keep the vowel test unchanged. Count each non-vowel as a consonant.",
+      "```c\nif (isVowel) ++vowels;\nelse ++consonants;\n```\nFirst compute a flag for the current letter. The two counts together must recover the length of the word.",
       "Use two separate counters."
     ],
     "fr": [
-      "Traite chaque lettre une seule fois.",
-      "Si elle appartient aux cinq voyelles, incrémente leur compteur. Sinon, augmente celui des consonnes.",
+      "Traite chaque lettre une seule fois. Si elle appartient aux cinq voyelles, incrémente leur compteur. Sinon, augmente celui des consonnes.",
+      "```c\nif (isVowel) ++vowels;\nelse ++consonants;\n```\nCalcule d’abord un indicateur pour la lettre courante. La somme des deux compteurs doit donner la longueur du mot.",
       "Vérifie que la somme des deux compteurs donne la longueur du mot."
     ]
   },
   "palindrome-word": {
     "en": [
-      "Find the string length.",
-      "Compare characters from the two ends.",
+      "Find the string length. Compare characters from the two ends.",
+      "```c\nint opposite = length - 1 - i;\n```\nWith four letters, index 0 faces 3 and index 1 faces 2. Compare the characters exactly as written.",
       "Stop as soon as a pair differs."
     ],
     "fr": [
-      "Compare la première et la dernière lettre sans changer la casse.",
-      "Réduis l’intervalle d’une position à chaque extrémité.",
+      "Compare la première et la dernière lettre sans changer la casse. Réduis l’intervalle d’une position à chaque extrémité.",
+      "```c\nint opposite = length - 1 - i;\n```\nAvec quatre lettres, l’indice 0 fait face au 3 et le 1 au 2. Compare les caractères tels quels.",
       "Une paire différente suffit pour NO. Essaie Aa."
     ]
   },
   "palindrome-word-gold": {
     "en": [
-      "Read the full line using fgets.",
-      "Scan inward using left/right indexes, skipping spaces.",
+      "Read the full line using fgets. Scan inward using left/right indexes, skipping spaces.",
+      "```c\nif (fgets(line, sizeof line, stdin)) {\n    /* ... */\n}\n```\nWith line declared as an array, fgets preserves spaces and can retain the final newline. Exclude both when comparing.",
       "Compare corresponding letters using tolower."
     ],
     "fr": [
-      "Lis une ligne entière avec fgets pour conserver les espaces.",
-      "Ignore le retour à la ligne et saute les espaces des deux côtés avant de comparer.",
+      "Lis une ligne entière avec fgets pour conserver les espaces. Ignore le retour à la ligne et saute les espaces des deux côtés avant de comparer.",
+      "```c\nif (fgets(line, sizeof line, stdin)) {\n    /* ... */\n}\n```\nAvec un tableau line, fgets garde les espaces et parfois le saut de ligne final. Écarte-les lors des comparaisons.",
       "Ramène les lettres à la même casse et contrôle le croisement des indices après chaque saut."
     ]
   },
   "final-strings": {
     "en": [
-      "Read the token with scanf(\"%39s\", text).",
-      "Walk until the null character is reached.",
+      "Read the token with scanf(\"%39s\", text). Walk until the null character is reached.",
+      "```c\nchar token[40];\nscanf(\"%39s\", token);\n```\nReserve the last cell for the terminator. For each visible character, decide independently whether it is a digit or a vowel.",
       "Use comparisons for digits and vowels in either case."
     ],
     "fr": [
-      "Prévois 40 cases pour 39 caractères et le terminateur.",
-      "À chaque caractère, incrémente la longueur et distingue les chiffres de '0' à '9'.",
+      "Prévois 40 cases pour 39 caractères et le terminateur. À chaque caractère, incrémente la longueur et distingue les chiffres de '0' à '9'.",
+      "```c\nchar token[40];\nscanf(\"%39s\", token);\n```\nRéserve la dernière case au caractère de fin. Pour chaque caractère visible, vérifie séparément s’il est un chiffre ou une voyelle.",
       "Pour les voyelles, accepte les deux casses de a, e, i, o, u. Les chiffres comptent aussi dans la longueur."
     ]
   },
   "final-strings-gold": {
     "en": [
-      "Keep a counter for repeated adjacent characters.",
-      "Reset the counter when the current character changes.",
+      "Keep a counter for repeated adjacent characters. Reset the counter when the current character changes.",
+      "```c\nif (i > 0 && text[i] == text[i - 1])\n    ++run;\nelse run = 1;\n```\nUse the original character before folding case for vowels. In aAA the first two letters begin different runs.",
       "Track the maximum; a one-character word has a run of 1."
     ],
     "fr": [
-      "Garde le caractère précédent dans sa casse originale.",
-      "À chaque changement, recommence la série à 1.",
+      "Garde le caractère précédent dans sa casse originale. À chaque changement, recommence la série à 1.",
+      "```c\nif (i > 0 && text[i] == text[i - 1])\n    ++run;\nelse run = 1;\n```\nUtilise le caractère original avant de changer la casse pour les voyelles. Dans aAA, les deux premières lettres commencent des séries différentes.",
       "Compare la série au record même sur le dernier caractère. Aa donne deux séries distinctes."
     ]
   },
   "case-swaps": {
     "en": [
-      "Use char text[31] and scanf(\"%30s\", text).",
-      "Walk through the string until '\\0'.",
+      "Use char text[31] and scanf(\"%30s\", text). Walk through the string until '\\0'.",
+      "```c\nif (c >= 'a' && c <= 'z') {\n    /* ... */\n}\n```\nCompute how far c lies after 'a'. Move that same distance from 'A' and store the result in the array.",
       "For 'a'..'z', subtract 'a' and add 'A'."
     ],
     "fr": [
-      "Prévois une case de plus que les 30 caractères possibles.",
-      "Ne transforme que les caractères entre 'a' et 'z'.",
+      "Prévois une case de plus que les 30 caractères possibles. Ne transforme que les caractères entre 'a' et 'z'.",
+      "```c\nif (c >= 'a' && c <= 'z') {\n    /* ... */\n}\n```\nCalcule l’écart entre c et 'a'. Avance de ce même écart depuis 'A' et range le résultat dans le tableau.",
       "Le décalage de 'a' à 'A' fonctionne pour chaque minuscule ASCII. Vérifie que 123 reste intact."
     ]
   },
   "case-swaps-gold": {
     "en": [
-      "Keep the lowercase conversion.",
-      "Also detect 'A'..'Z' and convert them to lowercase.",
+      "Keep the lowercase conversion. Also detect 'A'..'Z' and convert them to lowercase.",
+      "```c\nif (c >= 'a' && c <= 'z') { /* ... */ }\nelse if (c >= 'A' && c <= 'Z') { /* ... */ }\n```\nTwo independent tests could immediately undo a conversion. Which path leaves a digit untouched?",
       "Use mutually exclusive if/else if cases so a converted letter is not converted again."
     ],
     "fr": [
-      "Décide de la transformation à partir du caractère initial.",
-      "Utilise deux branches exclusives pour éviter de convertir deux fois la même lettre.",
+      "Décide de la transformation à partir du caractère initial. Utilise deux branches exclusives pour éviter de convertir deux fois la même lettre.",
+      "```c\nif (c >= 'a' && c <= 'z') { /* ... */ }\nelse if (c >= 'A' && c <= 'Z') { /* ... */ }\n```\nDeux tests indépendants pourraient annuler la conversion. Quel chemin laisse un chiffre intact ?",
       "Inverse le décalage pour les majuscules et laisse les chiffres inchangés."
     ]
   }

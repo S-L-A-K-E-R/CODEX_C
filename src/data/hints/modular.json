@@ -1,145 +1,145 @@
 {
   "split-square": {
     "en": [
-      "Distinguish the promise in maths.h from the calculation in maths.c.",
-      "Include the header in both C files so the signatures agree.",
+      "Distinguish the promise in maths.h from the calculation in maths.c. Include the header in both C files so the signatures agree.",
+      "```c\n/* maths.h */\nint square(int x);\n```\nInclude maths.h in each source. In which file should the semicolon become a function body?",
       "End the prototype with a semicolon. Only maths.c contains the body multiplying x by itself."
     ],
     "fr": [
-      "Sépare la déclaration de maths.h du calcul de maths.c.",
-      "Inclus l’en-tête dans les deux fichiers C pour vérifier les signatures.",
+      "Sépare la déclaration de maths.h du calcul de maths.c. Inclus l’en-tête dans les deux fichiers C pour vérifier les signatures.",
+      "```c\n/* maths.h */\nint square(int x);\n```\nInclus maths.h dans chaque source. Dans quel fichier le point-virgule doit-il laisser place au corps de la fonction ?",
       "Termine le prototype par un point-virgule. Seul maths.c contient le corps qui multiplie x par lui-même."
     ]
   },
   "split-absolute": {
     "en": [
-      "Keep the sign decision inside absolute.",
-      "Declare one int parameter in maths.h and include that header in both source files.",
+      "Keep the sign decision inside absolute. Declare one int parameter in maths.h and include that header in both source files.",
+      "```c\n/* maths.c */\n#include \"maths.h\"\nint absolute(int x) {\n    if (x < 0) return -x;\n    /* ... */\n}\n```\nLook at the path for x equal to zero. It must also return an integer to main.",
       "In maths.c negate only a negative input. Check −12 and zero from main."
     ],
     "fr": [
-      "Garde la décision sur le signe dans absolute.",
-      "Déclare un paramètre int dans maths.h et inclus cet en-tête dans les deux sources.",
+      "Garde la décision sur le signe dans absolute. Déclare un paramètre int dans maths.h et inclus cet en-tête dans les deux sources.",
+      "```c\n/* maths.c */\n#include \"maths.h\"\nint absolute(int x) {\n    if (x < 0) return -x;\n    /* ... */\n}\n```\nSuis le chemin pour x égal à zéro. Il doit aussi renvoyer un entier à main.",
       "Dans maths.c, change le signe uniquement pour une entrée négative. Teste −12 et zéro depuis main."
     ]
   },
   "split-fourth": {
     "en": [
-      "Think of a fourth power as a square of a square.",
-      "Declare both functions in maths.h so fourth can reuse square.",
+      "Think of a fourth power as a square of a square. Declare both functions in maths.h so fourth can reuse square.",
+      "```c\nint squared = square(x);\n```\nWhat power do you obtain by passing squared to square again? Export the new function alongside square.",
       "Trace input 3 through 9 to 81. Multiplying the first result by two would give 18."
     ],
     "fr": [
-      "Une puissance quatre est le carré d’un carré.",
-      "Déclare les deux fonctions dans maths.h pour que fourth réutilise square.",
+      "Une puissance quatre est le carré d’un carré. Déclare les deux fonctions dans maths.h pour que fourth réutilise square.",
+      "```c\nint squared = square(x);\n```\nQuelle puissance obtiens-tu en passant squared à square ? Déclare la nouvelle fonction à côté de square.",
       "Suis 3, puis 9, puis 81. Doubler le premier résultat donnerait 18."
     ]
   },
   "split-sign": {
     "en": [
-      "A sign function has three possible results.",
-      "Keep the prototype and definition consistent and test negatives and positives separately.",
+      "A sign function has three possible results. Keep the prototype and definition consistent and test negatives and positives separately.",
+      "```c\nint sign(int x);\n/* sign(-2), sign(0), sign(5) */\n```\nWrite the three expected results beside these calls before implementing the branches.",
       "If both strict comparisons fail, the value is zero. Print the return value in main."
     ],
     "fr": [
-      "Une fonction signe possède trois résultats possibles.",
-      "Aligne prototype et définition puis teste séparément les négatifs et les positifs.",
+      "Une fonction signe possède trois résultats possibles. Aligne prototype et définition puis teste séparément les négatifs et les positifs.",
+      "```c\nint sign(int x);\n/* sign(-2), sign(0), sign(5) */\n```\nNote les trois résultats attendus à côté de ces appels avant d’écrire les branches.",
       "Si les deux comparaisons strictes échouent, la valeur est nulle. Affiche le retour dans main."
     ]
   },
   "distance-module": {
     "en": [
-      "Declare both functions in the header.",
-      "The difference between the positions may be negative.",
+      "Declare both functions in the header. The difference between the positions may be negative.",
+      "```c\nint distance(int a, int b);\n```\nThe signed difference can be negative. Which helper already makes that difference nonnegative?",
       "Let distance call absolute on that difference."
     ],
     "fr": [
-      "Déclare les deux fonctions dans l’en-tête.",
-      "La différence entre les deux positions peut être négative.",
+      "Déclare les deux fonctions dans l’en-tête. La différence entre les deux positions peut être négative.",
+      "```c\nint distance(int a, int b);\n```\nLa différence signée peut être négative. Quelle fonction sais-tu déjà utiliser pour la rendre positive ou nulle ?",
       "Fais appeler absolute par distance sur cette différence."
     ]
   },
   "sign-changes": {
     "en": [
-      "Keep the last nonzero sign.",
-      "The first nonzero value establishes a starting sign.",
+      "Keep the last nonzero sign. The first nonzero value establishes a starting sign.",
+      "```c\nint now = sign(values[i]);\nif (now == 0) continue;\n```\nTrace −3, 0, 4. After the continue, which nonzero sign should you compare with the positive sign?",
       "Zero must neither count as a change nor replace the previous sign."
     ],
     "fr": [
-      "Garde le dernier signe non nul.",
-      "La première valeur non nulle donne le signe de départ.",
+      "Garde le dernier signe non nul. La première valeur non nulle donne le signe de départ.",
+      "```c\nint now = sign(values[i]);\nif (now == 0) continue;\n```\nDéroule −3, 0, 4. Après le continue, quel signe non nul faut-il comparer au signe positif ?",
       "Un zéro ne compte pas comme changement et ne remplace pas le signe précédent."
     ]
   },
   "square-module": {
     "en": [
-      "Put a prototype inside an include guard.",
-      "Define square in calc.c, including the header.",
+      "Put a prototype inside an include guard. Define square in calc.c, including the header.",
+      "```c\n/* main.c */\n#include \"calc.h\"\n/* ... */\nint result = square(n);\n```\nMake the declaration visible before this call and compile the body from calc.c exactly once.",
       "Compile main.c and calc.c together."
     ],
     "fr": [
-      "Place la déclaration de square dans calc.h avec une garde d’inclusion.",
-      "Inclus calc.h dans calc.c et main.c.",
+      "Place la déclaration de square dans calc.h avec une garde d’inclusion. Inclus calc.h dans calc.c et main.c.",
+      "```c\n/* main.c */\n#include \"calc.h\"\n/* ... */\nint result = square(n);\n```\nRends la déclaration visible avant cet appel et compile le corps de calc.c une seule fois.",
       "Définis le calcul une seule fois dans calc.c. L’éditeur compile les deux fichiers ensemble."
     ]
   },
   "square-module-gold": {
     "en": [
-      "Expose both function prototypes in the guarded header.",
-      "Implement cube in the source file, not in the header.",
+      "Expose both function prototypes in the guarded header. Implement cube in the source file, not in the header.",
+      "```c\n/* calc.h */\nint square(int x);\nint cube(int x);\n```\nIn calc.c, how many more factors of x do you need once square(x) is known?",
       "Call the two exported functions from main."
     ],
     "fr": [
-      "Ajoute cube à côté de square dans la garde de calc.h.",
-      "Définis cube dans calc.c en multipliant le carré par la valeur initiale.",
+      "Ajoute cube à côté de square dans la garde de calc.h. Définis cube dans calc.c en multipliant le carré par la valeur initiale.",
+      "```c\n/* calc.h */\nint square(int x);\nint cube(int x);\n```\nDans calc.c, combien de facteurs x manquent une fois square(x) connu ?",
       "Depuis main, appelle les deux fonctions avec la même valeur."
     ]
   },
   "digits-module": {
     "en": [
-      "Put function prototype in a guarded digits.h.",
-      "Implement the function in digits.c.",
+      "Put function prototype in a guarded digits.h. Implement the function in digits.c.",
+      "```c\nint digit = n % 10;\nn /= 10;\n```\nInside digitSum, keep digit in the total before the next iteration replaces it.",
       "Use %10 and /10 to process digits."
     ],
     "fr": [
-      "Déclare digitSum dans digits.h et garde son corps dans digits.c.",
-      "Le reste par 10 isole le dernier chiffre.",
+      "Déclare digitSum dans digits.h et garde son corps dans digits.c. Le reste par 10 isole le dernier chiffre.",
+      "```c\nint digit = n % 10;\nn /= 10;\n```\nDans digitSum, ajoute digit au cumul avant que le tour suivant ne le remplace.",
       "Ajoute ce chiffre puis retire-le par division entière avant le tour suivant."
     ]
   },
   "digits-module-gold": {
     "en": [
-      "Add the digitCount prototype to digits.h.",
-      "Implement digitCount in digits.c using a do/while loop.",
+      "Add the digitCount prototype to digits.h. Implement digitCount in digits.c using a do/while loop.",
+      "```c\n/* digits.h */\nint digitCount(int n);\n```\nCall each function with the original input. For zero, how many times should the counting step run?",
       "Call both functions from main."
     ],
     "fr": [
-      "Ajoute le prototype de digitCount à l’en-tête existant.",
-      "Une boucle do-while compte aussi le premier chiffre de zéro.",
+      "Ajoute le prototype de digitCount à l’en-tête existant. Une boucle do-while compte aussi le premier chiffre de zéro.",
+      "```c\n/* digits.h */\nint digitCount(int n);\n```\nAppelle chaque fonction avec l’entrée initiale. Pour zéro, combien de fois exécuter l’étape de comptage ?",
       "Passe la valeur initiale aux deux fonctions et affiche la somme avant la longueur."
     ]
   },
   "final-modular": {
     "en": [
-      "Declare prototypes inside the stats.h include guard.",
-      "Define the helpers in stats.c and include stats.h there.",
+      "Declare prototypes inside the stats.h include guard. Define the helpers in stats.c and include stats.h there.",
+      "```c\n#ifndef STATS_H\n#define STATS_H\nint min3(int a, int b, int c);\n/* ... */\n#endif\n```\nAdd the other prototype before #endif. Include this header from stats.c to catch signature mistakes.",
       "Compile main.c and stats.c together; call from main."
     ],
     "fr": [
-      "Place les deux prototypes à trois paramètres dans la garde de stats.h.",
-      "Dans stats.c, compare deux valeurs puis confronte le résultat à la troisième.",
+      "Place les deux prototypes à trois paramètres dans la garde de stats.h. Dans stats.c, compare deux valeurs puis confronte le résultat à la troisième.",
+      "```c\n#ifndef STATS_H\n#define STATS_H\nint min3(int a, int b, int c);\n/* ... */\n#endif\n```\nAjoute l’autre prototype avant #endif. Inclus cet en-tête depuis stats.c pour détecter les signatures incompatibles.",
       "Depuis main, teste un cas où le troisième entier est le minimum."
     ]
   },
   "final-modular-gold": {
     "en": [
-      "Add mean3 and spread3 prototypes to the header.",
-      "Implement mean3 with integer division and spread3 using min3/max3.",
+      "Add mean3 and spread3 prototypes to the header. Implement mean3 with integer division and spread3 using min3/max3.",
+      "```c\nint low = min3(a, b, c);\nint high = max3(a, b, c);\n```\nReuse these results in spread3. For equal inputs the spread is zero but the mean keeps the input value.",
       "Update main.c without duplicating the module's logic."
     ],
     "fr": [
-      "Exporte mean3 et spread3 dans la même garde.",
-      "La moyenne utilise une division entière de la somme des trois entrées.",
+      "Exporte mean3 et spread3 dans la même garde. La moyenne utilise une division entière de la somme des trois entrées.",
+      "```c\nint low = min3(a, b, c);\nint high = max3(a, b, c);\n```\nRéutilise ces résultats dans spread3. Pour trois valeurs identiques, l’étendue vaut zéro et la moyenne garde la valeur saisie.",
       "Réutilise max3 et min3 pour obtenir l’écart dans stats.c."
     ]
   }

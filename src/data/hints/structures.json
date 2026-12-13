@@ -1,145 +1,145 @@
 {
   "point-move": {
     "en": [
-      "Store x and y together but keep the two offsets separate.",
-      "Use the dot operator to update each member with its matching offset.",
+      "Store x and y together but keep the two offsets separate. Use the dot operator to update each member with its matching offset.",
+      "```c\nstruct Point { int x, y; };\nstruct Point p = {3, 4};\np.x += dx;\n```\nRead both coordinates into one record. After moving horizontally, which field still needs to change?",
       "A negative dy decreases y. Trace (3,4) moved by (2,−1)."
     ],
     "fr": [
-      "Regroupe x et y et garde les deux déplacements à part.",
-      "Modifie chaque membre avec le point et le déplacement de son axe.",
+      "Regroupe x et y et garde les deux déplacements à part. Modifie chaque membre avec le point et le déplacement de son axe.",
+      "```c\nstruct Point { int x, y; };\nstruct Point p = {3, 4};\np.x += dx;\n```\nLis les deux coordonnées dans une seule structure. Après le déplacement horizontal, quel champ reste à modifier ?",
       "Un dy négatif réduit y. Déplace (3,4) de (2,−1)."
     ]
   },
   "rectangle-record": {
     "en": [
-      "Put width and height in a single Rect.",
-      "Area uses the product. Perimeter follows all four edges.",
+      "Put width and height in a single Rect. Area uses the product. Perimeter follows all four edges.",
+      "```c\nstruct Rect { int width, height; };\nstruct Rect r = {3, 5};\n```\nDraw this rectangle. Which operation counts the interior cells and which counts the four sides?",
       "For width 5 and height 3, compare 5×3 with 5+3+5+3. Print area first."
     ],
     "fr": [
-      "Regroupe largeur et hauteur dans un Rect.",
-      "L’aire utilise le produit. Le périmètre suit les quatre côtés.",
+      "Regroupe largeur et hauteur dans un Rect. L’aire utilise le produit. Le périmètre suit les quatre côtés.",
+      "```c\nstruct Rect { int width, height; };\nstruct Rect r = {3, 5};\n```\nDessine ce rectangle. Quelle opération compte les cases intérieures et laquelle mesure les quatre côtés ?",
       "Pour 5 et 3, compare 5×3 à 5+3+5+3. Affiche l’aire en premier."
     ]
   },
   "point-route": {
     "en": [
-      "Read the starting point just once, before the route length.",
-      "Each pair is a displacement relative to the current point.",
+      "Read the starting point just once, before the route length. Each pair is a displacement relative to the current point.",
+      "```c\np.x += dx;\np.y += dy;\n```\nRun these lines for each translation. Initialize p only once so the next move starts where the previous one ended.",
       "Keep updating both members. Print only after the final translation."
     ],
     "fr": [
-      "Lis le point de départ une fois avant la longueur du parcours.",
-      "Chaque paire est un déplacement relatif au point courant.",
+      "Lis le point de départ une fois avant la longueur du parcours. Chaque paire est un déplacement relatif au point courant.",
+      "```c\np.x += dx;\np.y += dy;\n```\nExécute ces lignes à chaque translation. Initialise p une seule fois pour repartir du point d’arrivée précédent.",
       "Actualise les deux membres à chaque étape et affiche uniquement la position finale."
     ]
   },
   "top-student": {
     "en": [
-      "Keep the name and score in the same record.",
-      "Choose the first record as leader, then replace it only on a strictly higher score.",
+      "Keep the name and score in the same record. Choose the first record as leader, then replace it only on a strictly higher score.",
+      "```c\nif (students[i].score > best.score)\n    best = students[i];\n```\nInitialize best from the first record. Copying the whole structure keeps the name paired with its score.",
       "If two scores tie, keep the earlier name. Copy the full record or remember its index."
     ],
     "fr": [
-      "Garde le nom et la note dans la même fiche.",
-      "Prends la première fiche comme référence et remplace-la uniquement pour une note supérieure.",
+      "Garde le nom et la note dans la même fiche. Prends la première fiche comme référence et remplace-la uniquement pour une note supérieure.",
+      "```c\nif (students[i].score > best.score)\n    best = students[i];\n```\nInitialise best avec la première fiche. Copier la structure entière garde le nom associé à sa note.",
       "À égalité, garde le premier nom. Copie toute la fiche ou mémorise son indice."
     ]
   },
   "rectangle-overlap": {
     "en": [
-      "Find where the horizontal intervals intersect.",
-      "Repeat on the vertical axis.",
+      "Find where the horizontal intervals intersect. Repeat on the vertical axis.",
+      "```c\nint left = a.x > b.x ? a.x : b.x;\n```\nChoose the smaller right edge next. If it lies at or before left, how wide is the intersection?",
       "If either overlap length is nonpositive, the area is zero."
     ],
     "fr": [
-      "Cherche l’intersection des deux intervalles horizontaux.",
-      "Fais de même sur l’axe vertical.",
+      "Cherche l’intersection des deux intervalles horizontaux. Fais de même sur l’axe vertical.",
+      "```c\nint left = a.x > b.x ? a.x : b.x;\n```\nChoisis ensuite le bord droit le plus petit. S’il est sur left ou avant, quelle est la largeur de l’intersection ?",
       "Si une longueur commune est nulle ou négative, l’aire vaut zéro."
     ]
   },
   "honour-roll": {
     "en": [
-      "Store the records until all scores have been read.",
-      "Find the highest score in a first pass.",
+      "Store the records until all scores have been read. Find the highest score in a first pass.",
+      "```c\nif (students[i].score == highest)\n    puts(students[i].name);\n```\nUse this in a second pass after the winning score is known. How does that preserve register order?",
       "In a second pass print every record with that score."
     ],
     "fr": [
-      "Conserve toutes les fiches après la lecture.",
-      "Trouve la meilleure note lors d’un premier parcours.",
+      "Conserve toutes les fiches après la lecture. Trouve la meilleure note lors d’un premier parcours.",
+      "```c\nif (students[i].score == highest)\n    puts(students[i].name);\n```\nUtilise ceci au second passage une fois la meilleure note connue. Pourquoi l’ordre du registre est-il conservé ?",
       "Parcours à nouveau les fiches et affiche chaque nom qui a cette note."
     ]
   },
   "point-manhattan": {
     "en": [
-      "Create a struct containing x and y.",
-      "Read two Point records.",
+      "Create a struct containing x and y. Read two Point records.",
+      "```c\nint dx = abs(a.x - b.x);\n```\nInclude stdlib.h. Draw the horizontal and vertical legs of the trip. How do you combine their lengths?",
       "Use abs() on coordinate differences."
     ],
     "fr": [
-      "Sépare les déplacements horizontal et vertical.",
-      "Prends la valeur absolue de chaque écart avec abs de stdlib.h.",
+      "Sépare les déplacements horizontal et vertical. Prends la valeur absolue de chaque écart avec abs de stdlib.h.",
+      "```c\nint dx = abs(a.x - b.x);\n```\nInclus stdlib.h. Dessine les trajets horizontal et vertical. Comment réunir leurs longueurs ?",
       "Additionne les deux distances positives. Les directions opposées ne s’annulent pas."
     ]
   },
   "point-manhattan-gold": {
     "en": [
-      "Reuse the struct.",
-      "Find the absolute width and height.",
+      "Reuse the struct. Find the absolute width and height.",
+      "```c\nint width = abs(p.x - q.x);\nint height = abs(p.y - q.y);\n```\nUse the same nonnegative lengths for both answers. Try two points on one horizontal line.",
       "Area is width multiplied by height."
     ],
     "fr": [
-      "Réutilise les deux écarts absolus.",
-      "La distance additionne les côtés, l’aire les multiplie.",
+      "Réutilise les deux écarts absolus. La distance additionne les côtés, l’aire les multiplie.",
+      "```c\nint width = abs(p.x - q.x);\nint height = abs(p.y - q.y);\n```\nUtilise les mêmes longueurs positives ou nulles pour les deux résultats. Essaie deux points sur une même horizontale.",
       "Si les abscisses sont égales, vérifie que l’aire vaut zéro."
     ]
   },
   "student-top": {
     "en": [
-      "Define a struct for each student.",
-      "Track the index with greatest score.",
+      "Define a struct for each student. Track the index with greatest score.",
+      "```c\nint best = 0;\nif (s[i].score > s[best].score) best = i;\n```\nThe index changes during the scan. Which member of the winning record should you print at the end?",
       "Use >, not >=, to preserve the earliest tie."
     ],
     "fr": [
-      "Distingue l’indice dans le tableau et l’identifiant de l’étudiant.",
-      "Change l’indice gagnant seulement pour un score strictement supérieur.",
+      "Distingue l’indice dans le tableau et l’identifiant de l’étudiant. Change l’indice gagnant seulement pour un score strictement supérieur.",
+      "```c\nint best = 0;\nif (s[i].score > s[best].score) best = i;\n```\nL’indice évolue pendant le parcours. Quel membre de la fiche gagnante afficher à la fin ?",
       "Affiche le champ id du gagnant, pas son score."
     ]
   },
   "student-top-gold": {
     "en": [
-      "Accumulate scores while reading records.",
-      "Count scores >= 50.",
+      "Accumulate scores while reading records. Count scores >= 50.",
+      "```c\nsum += s[i].score;\nif (s[i].score >= 50) ++passed;\n```\nUpdate these for every record, even when it loses to the current best. Include a score of exactly 50.",
       "Divide by double to retain the decimal mean."
     ],
     "fr": [
-      "Pendant la recherche du meilleur score, cumule aussi toutes les notes.",
-      "Compte les notes supérieures ou égales à 50, même en cas d’égalité.",
+      "Pendant la recherche du meilleur score, cumule aussi toutes les notes. Compte les notes supérieures ou égales à 50, même en cas d’égalité.",
+      "```c\nsum += s[i].score;\nif (s[i].score >= 50) ++passed;\n```\nMets-les à jour pour chaque fiche, même si elle ne bat pas le record. Inclus une note de 50 exactement.",
       "Convertis la somme en double avant la division et affiche deux décimales."
     ]
   },
   "final-structures": {
     "en": [
-      "Represent each parcel as a struct and create an array.",
-      "Remember the index of the best parcel seen so far.",
+      "Represent each parcel as a struct and create an array. Remember the index of the best parcel seen so far.",
+      "```c\nint tie = p.weight == best.weight;\nint smaller = p.id < best.id;\n```\nThe ID matters only on equal weights. Test a lighter parcel with a smaller ID.",
       "Use a second comparison to break weight ties by id."
     ],
     "fr": [
-      "Choisis une fiche entière comme colis candidat.",
-      "Préfère toujours le poids le plus élevé.",
+      "Choisis une fiche entière comme colis candidat. Préfère toujours le poids le plus élevé.",
+      "```c\nint tie = p.weight == best.weight;\nint smaller = p.id < best.id;\n```\nL’identifiant intervient seulement à poids égal. Teste un colis plus léger avec un identifiant plus petit.",
       "Seulement à poids égal, remplace le candidat si le nouvel identifiant est plus petit."
     ]
   },
   "final-structures-gold": {
     "en": [
-      "Add the priority member to the structure.",
-      "Compare priority before comparing weight.",
+      "Add the priority member to the structure. Compare priority before comparing weight.",
+      "```c\nif (p.priority > best.priority) best = p;\nelse if (p.priority == best.priority) {\n    /* ... */\n}\n```\nPut the previous two-level comparison inside the equality branch. Can a heavier parcel beat higher priority?",
       "Use id to break the final tie consistently."
     ],
     "fr": [
-      "Compare les priorités avant les poids.",
-      "Ne compare les poids qu’à priorité égale.",
+      "Compare les priorités avant les poids. Ne compare les poids qu’à priorité égale.",
+      "```c\nif (p.priority > best.priority) best = p;\nelse if (p.priority == best.priority) {\n    /* ... */\n}\n```\nPlace les deux anciens critères dans la branche d’égalité. Un colis plus lourd peut-il battre une priorité supérieure ?",
       "Si les deux champs sont égaux, le plus petit identifiant gagne. Conserve les trois champs ensemble."
     ]
   }

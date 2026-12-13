@@ -1,145 +1,145 @@
 {
   "recursive-factorial": {
     "en": [
-      "Start with the smallest factorial you know directly.",
-      "Return 1 at zero before making any recursive call.",
+      "Start with the smallest factorial you know directly. Return 1 at zero before making any recursive call.",
+      "```c\nif (n == 0) return 1;\nint smaller = factorial(n - 1);\n```\nAssume smaller already contains 3! when n is 4. Which operation recovers 4!?",
       "Each unfinished call multiplies by its own n as calls return. Trace 3 down to 0 and back."
     ],
     "fr": [
-      "Pars de la plus petite factorielle connue directement.",
-      "Renvoie 1 pour zéro avant tout appel récursif.",
+      "Pars de la plus petite factorielle connue directement. Renvoie 1 pour zéro avant tout appel récursif.",
+      "```c\nif (n == 0) return 1;\nint smaller = factorial(n - 1);\n```\nSi n vaut 4, suppose que smaller contient déjà 3!. Quelle opération redonne 4! ?",
       "À la remontée, chaque appel multiplie par son propre n. Suis 3 jusqu’à 0 puis remonte."
     ]
   },
   "recursive-digits": {
     "en": [
-      "Split 4021 into a final 1 and a remaining 402.",
-      "The remainder by 10 gives one digit. Recurse on the integer quotient.",
+      "Split 4021 into a final 1 and a remaining 402. The remainder by 10 gives one digit. Recurse on the integer quotient.",
+      "```c\nint digit = n % 10;\nint prefix = n / 10;\n```\nFor 203 the prefix is 20. Which part gets the recursive call and which is added on return?",
       "Return zero for zero, then add each saved digit while unwinding."
     ],
     "fr": [
-      "Décompose 4021 en un dernier chiffre 1 et un reste à traiter 402.",
-      "Le modulo 10 isole un chiffre. Rappelle la fonction sur le quotient entier.",
+      "Décompose 4021 en un dernier chiffre 1 et un reste à traiter 402. Le modulo 10 isole un chiffre. Rappelle la fonction sur le quotient entier.",
+      "```c\nint digit = n % 10;\nint prefix = n / 10;\n```\nPour 203, le préfixe vaut 20. Quelle partie passe à l’appel récursif et laquelle s’ajoute au retour ?",
       "Renvoie zéro pour zéro puis ajoute chaque chiffre à la remontée."
     ]
   },
   "factorial-series": {
     "en": [
-      "Use one loop to select the factorials and recursion to compute each one.",
-      "Start at index zero because 0! contributes 1.",
+      "Use one loop to select the factorials and recursion to compute each one. Start at index zero because 0! contributes 1.",
+      "```c\nint term = factorial(i);\n```\nUse this in the outer loop. For n equal to 2, check that you include three terms starting at 0!.",
       "For n=3, verify 1+1+2+6. Add each returned factorial once."
     ],
     "fr": [
-      "Une boucle choisit les factorielles, la récursion calcule chacune.",
-      "Commence à l’indice zéro car 0! apporte 1.",
+      "Une boucle choisit les factorielles, la récursion calcule chacune. Commence à l’indice zéro car 0! apporte 1.",
+      "```c\nint term = factorial(i);\n```\nUtilise ceci dans la boucle externe. Pour n égal à 2, vérifie que tu inclus trois termes à partir de 0!.",
       "Pour n=3, vérifie 1+1+2+6. Ajoute une seule fois chaque factorielle renvoyée."
     ]
   },
   "binary-search": {
     "en": [
-      "Maintain an inclusive interval from 0 to N−1.",
-      "Compare the middle value with the target. Exclude the tested middle from the next interval.",
+      "Maintain an inclusive interval from 0 to N−1. Compare the middle value with the target. Exclude the tested middle from the next interval.",
+      "```c\nint mid = lo + (hi - lo) / 2;\nif (a[mid] < target) lo = mid + 1;\n```\nFor inclusive bounds, discard mid after a failed comparison. What if only one cell remains?",
       "If the lower bound passes the upper, return −1. Try a target between two adjacent values."
     ],
     "fr": [
-      "Garde un intervalle inclusif de 0 à N−1.",
-      "Compare la valeur centrale à la cible. Exclus la position testée du prochain intervalle.",
+      "Garde un intervalle inclusif de 0 à N−1. Compare la valeur centrale à la cible. Exclus la position testée du prochain intervalle.",
+      "```c\nint mid = lo + (hi - lo) / 2;\nif (a[mid] < target) lo = mid + 1;\n```\nAvec des bornes inclusives, élimine mid après une comparaison ratée. Que se passe-t-il s’il reste une seule case ?",
       "Si la borne basse dépasse la borne haute, renvoie −1. Essaie une cible entre deux voisins."
     ]
   },
   "digit-root": {
     "en": [
-      "One complete digit sum is one round.",
-      "Use recursion to sum the digits in each round.",
+      "One complete digit sum is one round. Use recursion to sum the digits in each round.",
+      "```c\nint next = digitSum(n);\n```\nFor 99, the first whole sum gives 18. Count that as one step, then decide if another sum is needed.",
       "Do not start another round once the value is below 10."
     ],
     "fr": [
-      "Une somme complète des chiffres compte pour un tour.",
-      "Utilise la récursivité à l’intérieur de chaque somme.",
+      "Une somme complète des chiffres compte pour un tour. Utilise la récursivité à l’intérieur de chaque somme.",
+      "```c\nint next = digitSum(n);\n```\nPour 99, la première somme complète donne 18. Compte une étape puis décide s’il faut recommencer.",
       "Ne commence plus de tour une fois la valeur inférieure à 10."
     ]
   },
   "binary-bounds": {
     "en": [
-      "Find the first position whose value is at least the target.",
-      "Then find the first position whose value is strictly greater.",
+      "Find the first position whose value is at least the target. Then find the first position whose value is strictly greater.",
+      "```c\nif (a[mid] < target) lo = mid + 1;\nelse hi = mid;\n```\nStart with [0,n). Equality moves the upper bound here. Which side should keep equality in the second search?",
       "Check that the first position actually holds the target before printing."
     ],
     "fr": [
-      "Cherche la première position dont la valeur est supérieure ou égale à la cible.",
-      "Cherche ensuite la première position dont la valeur est strictement supérieure.",
+      "Cherche la première position dont la valeur est supérieure ou égale à la cible. Cherche ensuite la première position dont la valeur est strictement supérieure.",
+      "```c\nif (a[mid] < target) lo = mid + 1;\nelse hi = mid;\n```\nPars de [0,n[. Ici l’égalité déplace la borne haute. Quel côté doit garder l’égalité lors de la seconde recherche ?",
       "Vérifie que la première position contient bien la cible avant d’afficher."
     ]
   },
   "recursive-sum": {
     "en": [
-      "Define the n=0 base case.",
-      "Reduce n by one in each call.",
+      "Define the n=0 base case. Reduce n by one in each call.",
+      "```c\nif (n == 0) return 0;\nint smaller = sumTo(n - 1);\n```\nFor n equal to 4, smaller holds 6. Which term is missing from your return expression?",
       "Return n + sumTo(n-1)."
     ],
     "fr": [
-      "Que vaut la somme sans aucun terme ?",
-      "Renvoie zéro dès que n atteint zéro.",
+      "Que vaut la somme sans aucun terme ? Renvoie zéro dès que n atteint zéro.",
+      "```c\nif (n == 0) return 0;\nint smaller = sumTo(n - 1);\n```\nPour n égal à 4, smaller contient 6. Quel terme manque dans ton expression de retour ?",
       "Ajoute n au résultat de l’appel sur n−1. Déroule le cas n=3."
     ]
   },
   "recursive-sum-gold": {
     "en": [
-      "Use n=0 as the new base case.",
-      "The recurrence adds n*n to squaresTo(n-1).",
+      "Use n=0 as the new base case. The recurrence adds n*n to squaresTo(n-1).",
+      "```c\nint term = n * n;\nint rest = squaresTo(n - 1);\n```\nAfter the base case, combine the square with the sum of smaller squares. Which helper must call itself?",
       "Keep the two recursive functions separate."
     ],
     "fr": [
-      "Garde deux fonctions récursives distinctes.",
-      "Le cas de base vaut zéro pour chacune.",
+      "Garde deux fonctions récursives distinctes. Le cas de base vaut zéro pour chacune.",
+      "```c\nint term = n * n;\nint rest = squaresTo(n - 1);\n```\nAprès le cas de base, combine le carré et la somme des carrés précédents. Quelle fonction doit s’appeler elle-même ?",
       "À la remontée, squaresTo ajoute n au carré et appelle sa propre fonction sur n−1."
     ]
   },
   "recursive-power": {
     "en": [
-      "Return 1 when exponent is zero.",
-      "Return base times power(base,exponent-1).",
+      "Return 1 when exponent is zero. Return base times power(base,exponent-1).",
+      "```c\nif (exponent == 0) return 1;\n```\nFor exponent 3, write out three equal factors. Remove one factor and identify the smaller recursive problem.",
       "Each recursive call must reduce exponent."
     ],
     "fr": [
-      "Une puissance d’exposant nul vaut 1.",
-      "Garde la base fixe et réduis l’exposant d’une unité par appel.",
+      "Une puissance d’exposant nul vaut 1. Garde la base fixe et réduis l’exposant d’une unité par appel.",
+      "```c\nif (exponent == 0) return 1;\n```\nPour l’exposant 3, écris trois facteurs identiques. Retire un facteur et repère le problème récursif réduit.",
       "À la remontée, multiplie une fois par la base à chaque niveau."
     ]
   },
   "recursive-power-gold": {
     "en": [
-      "Use an int* to count function invocations.",
-      "Recurse just once on exponent/2.",
+      "Use an int* to count function invocations. Recurse just once on exponent/2.",
+      "```c\n++(*calls);\nif (exponent == 0) return 1;\n```\nIncrement before the base case. Save a single recursive result for half the exponent and reuse it twice.",
       "Square the half result, then multiply by base if exponent is odd."
     ],
     "fr": [
-      "Compte chaque entrée dans fastPower, y compris le cas de base.",
-      "Calcule une seule fois la puissance d’exposant divisé par deux et élève ce résultat au carré.",
+      "Compte chaque entrée dans fastPower, y compris le cas de base. Calcule une seule fois la puissance d’exposant divisé par deux et élève ce résultat au carré.",
+      "```c\n++(*calls);\nif (exponent == 0) return 1;\n```\nIncrémente avant le cas de base. Garde un seul résultat récursif pour le demi-exposant et réutilise-le deux fois.",
       "Si l’exposant est impair, multiplie encore par la base. Pour 5, suis 5, 2, 1, 0."
     ]
   },
   "final-recursion": {
     "en": [
-      "digitCount has base case n < 10.",
-      "digitSum has base case n < 10.",
+      "digitCount has base case n < 10. digitSum has base case n < 10.",
+      "```c\nif (n < 10) return 1;\n```\nThis base case belongs to digitCount. For digitSum, what should a one-digit input return instead?",
       "For larger n, recurse on n/10 and use n%10 for the last digit."
     ],
     "fr": [
-      "Pour un nombre à un chiffre, la longueur vaut 1 et la somme vaut ce chiffre.",
-      "Dans les deux fonctions, réduis le problème par division entière par 10.",
+      "Pour un nombre à un chiffre, la longueur vaut 1 et la somme vaut ce chiffre. Dans les deux fonctions, réduis le problème par division entière par 10.",
+      "```c\nif (n < 10) return 1;\n```\nCe cas de base appartient à digitCount. Pour digitSum, que doit renvoyer une entrée à un seul chiffre ?",
       "Ajoute 1 au compte et le chiffre extrait à la somme. Teste zéro séparément."
     ]
   },
   "final-recursion-gold": {
     "en": [
-      "The reverse function needs an accumulator argument.",
-      "On each step, do acc=acc*10+n%10 and recurse on n/10.",
+      "The reverse function needs an accumulator argument. On each step, do acc=acc*10+n%10 and recurse on n/10.",
+      "```c\nint next = acc * 10 + n % 10;\n```\nTrace n equal to 120 with acc starting at zero. Pass next alongside the shortened number.",
       "Stop when n==0; N==0 must also return zero."
     ],
     "fr": [
-      "Pars d’un accumulateur nul.",
-      "Décale l’accumulateur d’un rang décimal puis ajoute le dernier chiffre extrait.",
+      "Pars d’un accumulateur nul. Décale l’accumulateur d’un rang décimal puis ajoute le dernier chiffre extrait.",
+      "```c\nint next = acc * 10 + n % 10;\n```\nDéroule n égal à 120 avec acc initialisé à zéro. Transmets next avec le nombre raccourci.",
       "Rappelle la fonction sur le quotient par 10. Quand il reste zéro à traiter, renvoie l’accumulateur."
     ]
   }
