@@ -956,8 +956,13 @@ details[open] > summary {
   flex-wrap: wrap;
   gap: 6px;
 }
-.concept-tags span,
-.concept-tags a {
+.concept-tags > span,
+.concept-tags > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
   border: 1px solid hsl(var(--theme-hue) 25% 88%);
   background: hsl(var(--theme-hue) 37% 96%);
   color: hsl(var(--theme-hue) 12% 46%);
@@ -965,7 +970,7 @@ details[open] > summary {
   padding: 3px 8px;
   border-radius: 4px;
 }
-.concept-tags a:hover {
+.concept-tags > a:hover {
   background: hsl(var(--theme-hue) 37% 89%);
 }
 .lesson-node:before {
@@ -3468,8 +3473,8 @@ details[open] > summary {
   font-size: 11px;
   color: hsl(var(--theme-hue) 13% 45%);
 }
-.concept-tags span,
-.concept-tags a {
+.concept-tags > span,
+.concept-tags > a {
   font-size: 10px;
   color: hsl(var(--theme-hue) 18% 38%);
 }
