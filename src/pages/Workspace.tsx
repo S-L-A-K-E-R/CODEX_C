@@ -26,6 +26,8 @@ import {
   Files,
   LoaderCircle,
 } from "lucide-react";
+import { FloatingGuide } from "../companion/FloatingGuide.tsx";
+import { hintSpot, type Spotlight } from "../companion/location.ts";
 import { CodeEditor } from "../components/CodeEditor.tsx";
 import { ChallengeMetrics, TinyMedals } from "../components/ChallengeMetrics.tsx";
 import { useChapterHints } from "../data/useChapterHints.ts";
@@ -148,6 +150,24 @@ export function Workspace({ id }: { id: string }) {
     return () => clearTimeout(timeout);
   }, [files, input, id]);
   const testedFiles = useRef<Record<string,string> | null>(null);
+  const [parked, park] = useState(false);
+  const [spotlight, point] = useState<Spotlight>();
+  const source = files[filename] ?? "";
+  const currentRun = testedFiles.current === files;
+  const diagnostics = currentRun ? response?.diagnostics || "" : "";
+  const failedCase = currentRun && !response?.error ? checks.findIndex(c => !c.passed) + 1 || undefined : undefined;
+  useEffect(() => { point(undefined); }, [files, filename, language, busy]);
+  const seenHints = useRef(0);
+  useEffect(() => {
+    if (hintCount === seenHints.current) return;
+    seenHints.current = hintCount;
+    if (!parked && hintCount && hints[hintCount-1]) point(hintSpot(source,hints[hintCount-1]));
+  }, [source,hints,hintCount,parked]);
+  function openCoach() {
+    park(false);
+    setPanel(true);
+    setBriefTab("coach");
+  }
   function changeFile(value: string) {
     if (value.length > 50_000) return;
     edited.current = true;
@@ -424,7 +444,7 @@ export function Workspace({ id }: { id: string }) {
             className={"icon-btn " + (panel && briefTab === "coach" ? "selected" : "")}
             title={language === "fr" ? "Compagnon · Aperçu" : "Companion · Preview"}
             aria-label={language === "fr" ? "Compagnon" : "Companion"}
-            onClick={() => {setPanel(true); setBriefTab("coach");}}
+            onClick={openCoach}
           >
             <Bot size={21} />
           </button>
@@ -475,9 +495,9 @@ export function Workspace({ id }: { id: string }) {
               <div className="brief-content">
                 {briefTab === "coach" ? (
                   <Suspense fallback={<p role="status">…</p>}>
-                    <Companion key={language} source={files[filename] ?? ""} filename={filename}
-                      exercise={exercise} diagnostics={testedFiles.current === files ? response?.diagnostics || "" : ""}
-                      failedCase={testedFiles.current === files ? checks.findIndex(c => !c.passed) + 1 || undefined : undefined}
+                    <Companion key={language} source={source} filename={filename}
+                      exercise={exercise} diagnostics={diagnostics} point={point}
+                      failedCase={failedCase}
                       hintCount={hintCount} reveal={()=>setHintCount(n=>n+1)} />
                   </Suspense>
                 ) : briefTab === "brief" ? (
@@ -694,15 +714,28 @@ export function Workspace({ id }: { id: string }) {
             {filename}
             <span>UTF-8</span>
           </div>
-          <CodeEditor
-            colors={syntax.colors}
-            value={files[filename] ?? ""}
-            filename={filename}
-            onChange={changeFile}
-            fontSize={progress.settings.fontSize}
-            diagnostics={response?.diagnostics || ""}
-            onRun={() => void run()}
-          />
+          <div className="guide-stage">
+            <CodeEditor
+              spotlight={spotlight}
+              colors={syntax.colors}
+              value={files[filename] ?? ""}
+              filename={filename}
+              onChange={changeFile}
+              fontSize={progress.settings.fontSize}
+              diagnostics={diagnostics}
+              onRun={() => void run()}
+            />
+            {!parked && <FloatingGuide
+              source={source} filename={filename} diagnostics={diagnostics}
+              firstHint={hints[0]} failedCase={failedCase} point={point}
+              active={busy} hide={()=>park(true)} showChat={openCoach}
+              onHint={exercise ? () => {
+                setPanel(true);
+                setBriefTab("hints");
+                if (!hintCount && hints.length) setHintCount(1);
+              } : undefined}
+            />}
+          </div>
           <div
             className="splitter horizontal"
             role="separator"

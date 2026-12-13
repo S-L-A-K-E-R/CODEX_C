@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLanguage } from "../i18n/Language.tsx";
+import { pointAt, spotlightField } from "../editor/spotlight.ts";
+import type { Spotlight } from "../companion/location.ts";
 import { frenchEditor } from "../i18n/editor.ts";
 import { Compartment, EditorState } from "@codemirror/state";
 import {
@@ -180,6 +182,7 @@ export function compilerDiagnostics(
 }
 export function CodeEditor({
   colors,
+  spotlight,
   value,
   filename,
   onChange,
@@ -187,6 +190,7 @@ export function CodeEditor({
   diagnostics,
   onRun,
 }: {
+  spotlight?: Spotlight;
   colors: typeof defaults;
   value: string;
   filename: string;
@@ -213,6 +217,7 @@ export function CodeEditor({
         doc: value,
         extensions: [
           theme,
+          spotlightField,
           palette.current.of(syntax(colors)),
           indentUnit.of("    "),
           EditorState.tabSize.of(4),
@@ -321,5 +326,25 @@ export function CodeEditor({
       effects: palette.current.reconfigure(syntax(colors)),
     });
   }, [colors]);
+  useEffect(() => {
+    const editor = view.current;
+    if (!editor) return;
+    if (
+      !spotlight ||
+      spotlight.line < 1 ||
+      spotlight.line > editor.state.doc.lines
+    ) {
+      editor.dispatch({ effects: pointAt.of(undefined) });
+      return;
+    }
+    const from = editor.state.doc.line(spotlight.line).from;
+    // Keep the selection, history and keyboard focus exactly where they are.
+    editor.dispatch({
+      effects: [
+        pointAt.of(spotlight),
+        EditorView.scrollIntoView(from, { y: "center" }),
+      ],
+    });
+  }, [spotlight, filename]);
   return <div className="code-editor" ref={host} />;
 }

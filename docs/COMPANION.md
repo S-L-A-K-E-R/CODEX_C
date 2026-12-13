@@ -1,6 +1,10 @@
 # Local companion preview
 
-Open the robot in the workspace activity bar. Review file checks the active C file on demand. Try a four-element array with an inclusive loop ending at index four. Ask about the last iteration, then request the next hint. The normal hint panel shares this counter. The companion cannot run, edit, submit or award credit.
+Select the floating robot in the editor for an immediate local suggestion. On a starter, it offers the first chapter hint. On a failed run it can point at the first compiler error in the active file or help trace a failed case. A mint line suggests a starting point, amber marks a possible logic issue and coral locates an error reported by Clang. Labels and line numbers accompany the colours. Editing, changing file or running again clears the mark. The editor keeps its selection and undo history.
+
+Drag the robot with a mouse or touch, or focus it and use the arrow keys. Home restores wandering. Only the relative position is saved locally. Movement pauses while coding and respects reduced motion. Escape closes a suggestion. The eye button parks the robot until you reopen the companion in the activity bar or change exercise.
+
+Choose **Ask me** or open the robot in the activity bar. Review file checks the active C file on demand. Try a four-element array with an inclusive loop ending at index four. Ask about the last iteration, then request the next hint. The normal hint panel shares this counter. The companion cannot run, edit, submit or award credit.
 
 ## Roles
 
