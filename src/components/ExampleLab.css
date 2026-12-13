@@ -1,0 +1,55 @@
+.example-lab .lab-actions,
+.example-lab .lab-adjust {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.example-lab :is(button, select) {
+  background: #283641;
+  border: 1px solid #495963;
+  color: #dce7ef;
+  padding: 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  max-width: 100%;
+}
+.example-lab select {
+  flex: 1;
+  min-width: 76px;
+}
+.example-lab button[aria-pressed="true"] {
+  color: #fff;
+  border-color: var(--accent-light);
+}
+.example-lab small {
+  display: block;
+  color: #a6e2d4;
+  font-size: 11px;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.example-lab input {
+  flex: 1;
+  min-width: 64px;
+  width: 50%;
+  accent-color: var(--accent-light);
+}
+.example-lab output {
+  font: 13px monospace;
+  color: #c6efff;
+}
+.example-lab textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  background: #15202e;
+  color: #eef6ff;
+  font: 13px/1.5 monospace;
+  padding: 10px;
+}
+.example-lab pre {
+  overflow: auto;
+  tab-size: 4;
+  max-height: 230px;
+}
