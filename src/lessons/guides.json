@@ -1,0 +1,868 @@
+{
+  "first-programs": [
+    {
+      "code": "#include <stdio.h>",
+      "en": [
+        "Declare the input and output functions.",
+        "This header gives the compiler the declarations of printf and scanf. Put it above main, with no semicolon. A missing declaration can produce a diagnostic even if you spell the function correctly."
+      ],
+      "fr": [
+        "Déclare les fonctions d’entrée et de sortie.",
+        "Cet en-tête fournit au compilateur les déclarations de printf et scanf. Place-le avant main, sans point-virgule. Même une fonction bien orthographiée peut provoquer un diagnostic si sa déclaration manque."
+      ]
+    },
+    {
+      "code": "int main(void) {\n    return 0;\n}",
+      "en": [
+        "Put statements before return.",
+        "The braces delimit the body. void here means no parameters. The integer returned by main is an exit status. Returning 0 signals success without printing a zero."
+      ],
+      "fr": [
+        "Place les instructions avant return.",
+        "Les accolades délimitent le corps. Ici void indique une absence de paramètre. L’entier renvoyé par main est un code de sortie. Renvoyer 0 signale un succès sans afficher de zéro."
+      ]
+    },
+    {
+      "code": "printf(\"A\\tB\\nC\\n\");",
+      "en": [
+        "\\t inserts a tab. \\n starts a new line.",
+        "This displays A and B on one row, C on the next. A tab is one character whose visible width depends on the next tab stop. Four spaces can look identical but fail an exact comparison. Use Whitespace in the example to inspect it."
+      ],
+      "fr": [
+        "\\t insère une tabulation. \\n passe à la ligne.",
+        "A et B sont sur la première ligne, C sur la suivante. Une tabulation est un caractère dont la largeur dépend du prochain taquet. Quatre espaces peuvent sembler identiques mais échouer à une comparaison exacte. Observe les espaces dans l’exemple."
+      ]
+    },
+    {
+      "code": "printf(\"\\\"Hi\\\" \\\\ 50%%\\n\");",
+      "en": [
+        "Use \\\" for a quote, \\\\ for a backslash and %% for a literal percent in printf.",
+        "The C compiler interprets backslash escapes inside the string. printf then interprets percent signs. The output contains two quotes around Hi, one backslash and 50% on one line."
+      ],
+      "fr": [
+        "Utilise \\\" pour un guillemet, \\\\ pour une barre oblique inverse et %% pour un pourcentage dans printf.",
+        "Le compilateur interprète les séquences précédées d’une barre oblique inverse dans la chaîne. Ensuite printf interprète les signes %. On lit les deux guillemets autour de Hi, une barre oblique inverse puis 50% sur une ligne."
+      ]
+    },
+    {
+      "code": "int n;\nif (scanf(\"%d\", &n) != 1) return 1;\nprintf(\"%02d\\n\", n);",
+      "en": [
+        "Read an integer by address. Print its value with at least two digits for a positive number.",
+        "scanf returns the number of successful assignments. The guard stops before using an unread value. %d shows 7, %2d pads with a space, %02d shows 07. Width is a minimum, so 123 stays 123."
+      ],
+      "fr": [
+        "Lis un entier par son adresse. Affiche sa valeur sur au moins deux chiffres pour un nombre positif.",
+        "scanf renvoie le nombre d’affectations réussies. Le test arrête le programme avant d’utiliser une valeur non lue. %d affiche 7, %2d ajoute une espace, %02d affiche 07. La largeur est minimale, donc 123 reste 123."
+      ]
+    },
+    {
+      "code": "char a, b;\nif (scanf(\" %c %c\", &a, &b) != 2) return 1;\nprintf(\"%c %c\\n\", a, b);",
+      "en": [
+        "A space before %c skips whitespace. Use one address per conversion.",
+        "Without a leading space, %c can read a pending newline. For two numbers use two %d conversions with two int addresses. Match the return count to the number of destinations. Avoid trailing whitespace in a scanf format because it can wait for another non-space character."
+      ],
+      "fr": [
+        "Une espace avant %c saute les blancs. Donne une adresse par conversion.",
+        "Sans espace avant %c, on peut lire un retour à la ligne restant. Pour deux nombres, utilise deux %d avec deux adresses de type int*. Vérifie que le nombre de lectures correspond. Un blanc final dans le format de scanf peut faire attendre le prochain caractère non blanc."
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "code": "int q = 17 / 5, r = 17 % 5;",
+      "en": [
+        "Integer division truncates toward zero. % gives the remainder.",
+        "17 = 3 × 5 + 2. For positive totals, q counts complete groups and r counts leftovers. For −17 the quotient is −3 and the remainder is −2. The divisor must be nonzero."
+      ],
+      "fr": [
+        "La division entière tronque vers zéro. % donne le reste.",
+        "17 = 3 × 5 + 2. Pour un total positif, q compte les groupes complets et r les unités restantes. Pour −17, le quotient vaut −3 et le reste −2. Le diviseur doit être non nul."
+      ]
+    },
+    {
+      "code": "double x;\nif (scanf(\"%lf\", &x) != 1) return 1;\nprintf(\"%.2f\\n\", x);",
+      "en": [
+        "Read a double with %lf. Print two decimal places with %.2f.",
+        "A float destination takes %f in scanf. For printf, a float is promoted to double. %.1f displays one decimal place. Formatting rounds the display while leaving the stored value alone."
+      ],
+      "fr": [
+        "Lis un double avec %lf. Affiche deux décimales avec %.2f.",
+        "Dans scanf, une destination float demande %f. Dans printf, un float est promu en double. %.1f affiche une décimale. Le format arrondit l’affichage sans modifier la valeur mémorisée."
+      ]
+    },
+    {
+      "code": "double mean = (a + b) / 2.0;",
+      "en": [
+        "Make the division floating-point before it happens.",
+        "5/2 gives 2 even if stored in a double. 5/2.0 gives 2.5. For a weighted mean multiply each reading by its weight, add, then divide by the nonzero sum of the weights."
+      ],
+      "fr": [
+        "Rends la division réelle avant de l’effectuer.",
+        "5/2 donne 2 même dans un double. 5/2.0 donne 2,5. Pour une moyenne pondérée, additionne les produits de chaque mesure par son poids puis divise par la somme non nulle des poids."
+      ]
+    },
+    {
+      "code": "int hours = minutes / 60;\nint rest = minutes % 60;",
+      "en": [
+        "Convert to one unit before splitting time.",
+        "A duration of 1500 minutes is 25 hours. A clock instead wraps after 1440 minutes. Starting at 23:50 and adding 25 minutes crosses midnight once even though only 25 minutes elapsed."
+      ],
+      "fr": [
+        "Convertis dans une seule unité avant de décomposer une durée.",
+        "Une durée de 1500 minutes correspond à 25 heures. Une horloge revient à zéro après 1440 minutes. Un départ à 23 h 50 suivi de 25 minutes franchit minuit une fois, même si seules 25 minutes se sont écoulées."
+      ]
+    },
+    {
+      "code": "int share = cents / 3;\nint extra = cents % 3;",
+      "en": [
+        "Use integer cents to distribute money exactly.",
+        "For 101 cents, three equal shares of 33 leave two single cents. Give those to two different people. To truncate a percentage, multiply before integer division. Check that the product fits the type."
+      ],
+      "fr": [
+        "Travaille en centimes entiers pour répartir exactement une somme.",
+        "Pour 101 centimes, trois parts de 33 laissent deux centimes à distribuer séparément. Pour tronquer un pourcentage, multiplie avant la division entière. Vérifie que le type peut contenir le produit."
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "code": "if (x < 0) { sign = -1; }\nelse if (x == 0) { sign = 0; }\nelse { sign = 1; }",
+      "en": [
+        "An if chain takes the first true branch.",
+        "The assignment operator = changes a value. The comparison == produces 0 or 1. In a chain, later branches inherit the information that all previous tests failed. Put the narrower case first."
+      ],
+      "fr": [
+        "Une chaîne if choisit la première branche vraie.",
+        "L’affectation = modifie une valeur. La comparaison == produit 0 ou 1. Dans une chaîne, chaque branche sait que les tests précédents ont échoué. Place le cas le plus spécifique en premier."
+      ]
+    },
+    {
+      "code": "int open = h >= 8 && h < 20;",
+      "en": [
+        "Use two comparisons joined by && for an interval.",
+        "8 <= h < 20 compares the first comparison’s 0 or 1 with 20, so it always succeeds. Test 7, 8, 19 and 20. Both sides of && must be true. With || one true side suffices."
+      ],
+      "fr": [
+        "Relie deux comparaisons par && pour un intervalle.",
+        "8 <= h < 20 compare le résultat 0 ou 1 du premier test à 20, donc réussit toujours. Teste 7, 8, 19 et 20. Les deux côtés de && doivent être vrais. Avec || un seul suffit."
+      ]
+    },
+    {
+      "code": "if (d != 0 && n % d == 0) { ++count; }",
+      "en": [
+        "Check divisibility with a zero remainder.",
+        "Short-circuit evaluation skips the remainder when d is zero. When rules overlap, handle exceptions first. For leap years compare 1900, divisible by 100, with 2000, also divisible by 400."
+      ],
+      "fr": [
+        "Teste la divisibilité avec un reste nul.",
+        "L’évaluation s’arrête avant le modulo si d est nul. Quand les règles se chevauchent, traite les exceptions en premier. Pour les années bissextiles, compare 1900, divisible par 100, et 2000, également divisible par 400."
+      ]
+    },
+    {
+      "code": "int blocks = (extra + 59) / 60;",
+      "en": [
+        "For nonnegative minutes, charge each started hour.",
+        "For 0, 1, 60 and 61 minutes you need 0, 1, 1 and 2 blocks. Calculate the base price first, apply a discount only once, then enforce a floor of zero."
+      ],
+      "fr": [
+        "Pour des minutes positives ou nulles, compte chaque heure commencée.",
+        "Pour 0, 1, 60 et 61 minutes, il faut 0, 1, 1 et 2 blocs. Calcule le tarif initial, applique une seule fois la remise puis impose un minimum de zéro."
+      ]
+    },
+    {
+      "code": "if (a + b > c) { /* one check */ }",
+      "en": [
+        "Validate inputs before classifying them.",
+        "A valid triangle needs three positive lengths and three strict inequalities, one for each possible longest side. Only then distinguish three equal sides, one pair, or no equal pair."
+      ],
+      "fr": [
+        "Valide les données avant de les classer.",
+        "Un triangle valide exige trois longueurs positives et trois inégalités strictes, une pour chaque côté potentiellement le plus long. Ensuite distingue trois côtés égaux, une paire ou aucune paire."
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "code": "for (int i = 0; i < n; ++i) {\n    total += i;\n}",
+      "en": [
+        "Initialize once, test before each turn, update after the body.",
+        "For n=3 the visited indices are 0, 1, 2. The next test fails at 3. To add 1 through n instead, change both the starting point and the comparison. Initialize total before the loop."
+      ],
+      "fr": [
+        "Initialise une fois, teste avant chaque tour, actualise après le corps.",
+        "Pour n=3, les indices visités sont 0, 1, 2. Le test échoue à 3. Pour additionner de 1 à n, change le départ et la comparaison. Initialise total avant la boucle."
+      ]
+    },
+    {
+      "code": "while (n > 0) {\n    n -= step;\n}",
+      "en": [
+        "Use a positive step to approach a stopping condition.",
+        "For 7 and step 3 the values go 7, 4, 1, −2. A condition testing only inequality with zero would miss the stop. Place output before the subtraction to include the starting value."
+      ],
+      "fr": [
+        "Rapproche-toi de la condition d’arrêt avec un pas positif.",
+        "Pour 7 et un pas de 3, on passe par 7, 4, 1, −2. Tester seulement la différence avec zéro manquerait l’arrêt. Affiche avant la soustraction pour inclure le départ."
+      ]
+    },
+    {
+      "code": "do {\n    int digit = n % 10;\n    n /= 10;\n} while (n > 0);",
+      "en": [
+        "A do-while body runs at least once.",
+        "For 305 the extracted digits are 5, 0, 3. Count every iteration for length, or only matches for frequency. An initial zero still has a digit. Keep the final semicolon."
+      ],
+      "fr": [
+        "Le corps de do-while s’exécute au moins une fois.",
+        "Pour 305, les chiffres extraits sont 5, 0, 3. Compte chaque tour pour la longueur ou seulement les égalités pour la fréquence. Zéro a aussi un chiffre. Garde le point-virgule final."
+      ]
+    },
+    {
+      "code": "while (scanf(\"%d\", &v) == 1) {\n    if (v == 0) break;\n    sum += v;\n}",
+      "en": [
+        "A sentinel ends the loop before processing.",
+        "A failed read also exits the loop. Increment a count once per accepted value. For a longest streak, keep a current count, reset it when the condition fails, and update a separate maximum on every increase."
+      ],
+      "fr": [
+        "Une sentinelle arrête la boucle avant le traitement.",
+        "Un échec de lecture termine aussi la boucle. Compte chaque valeur acceptée. Pour une série maximale, garde une longueur courante, remets-la à zéro en cas d’échec et actualise un maximum séparé à chaque augmentation."
+      ]
+    },
+    {
+      "code": "for (int r = 0; r < h; ++r) {\n    for (int c = 0; c < w; ++c) putchar('*');\n    putchar('\\n');\n}",
+      "en": [
+        "The outer loop selects a row. The inner loop visits its columns.",
+        "For h=2 and w=3 the inner counter restarts twice and prints six stars. putchar writes one character. A border cell has row 0 or h−1 or column 0 or w−1."
+      ],
+      "fr": [
+        "La boucle externe choisit la ligne. La boucle interne parcourt ses colonnes.",
+        "Pour h=2 et w=3, le compteur interne repart deux fois et affiche six étoiles. putchar écrit un caractère. Une case de bord a pour ligne 0 ou h−1 ou pour colonne 0 ou w−1."
+      ]
+    }
+  ],
+  "arrays": [
+    {
+      "code": "int a[5] = {4, 8, 2, 8, 1};",
+      "en": [
+        "Five cells have indexes 0 through 4.",
+        "a[5] would access a sixth cell outside this array. C does not check bounds for you. When the input supplies n, ensure it fits the allocated capacity and visit only the n filled elements."
+      ],
+      "fr": [
+        "Cinq cases ont les indices 0 à 4.",
+        "a[5] viserait une sixième case hors du tableau. C ne vérifie pas les bornes. Quand l’entrée fournit n, vérifie la capacité et visite uniquement les n éléments remplis."
+      ]
+    },
+    {
+      "code": "for (int i = 0; i < n; ++i)\n    sum += a[i];",
+      "en": [
+        "Use the index for a position and a[i] for its value.",
+        "Initialize sum to zero. For minimum or maximum use the first actual value when n is positive. Strict comparisons preserve the first index on ties. For an above-average count, compute the mean before a second pass."
+      ],
+      "fr": [
+        "Utilise l’indice pour la position et a[i] pour la valeur.",
+        "Initialise sum à zéro. Pour un minimum ou maximum, pars de la première valeur réelle si n est positif. Une comparaison stricte conserve le premier indice en cas d’égalité. Calcule la moyenne avant un second passage."
+      ]
+    },
+    {
+      "code": "int first = -1;\nif (a[i] == target && first == -1) first = i;",
+      "en": [
+        "Use −1 to represent a missing index.",
+        "Initialize first before the loop and put the test inside. For 4,8,2,8,1 the value 8 occurs at 1 and 3. Update last on every match. For adjacent pairs begin at 1 so the previous cell exists."
+      ],
+      "fr": [
+        "Utilise −1 pour signaler l’absence d’indice.",
+        "Initialise first avant la boucle et place le test dedans. Dans 4,8,2,8,1, la valeur 8 apparaît en 1 et 3. Actualise le dernier indice à chaque égalité. Pour des voisins, commence à 1 afin que la case précédente existe."
+      ]
+    },
+    {
+      "code": "int tmp = a[l];\na[l] = a[r];\na[r] = tmp;",
+      "en": [
+        "Save a value before overwriting it.",
+        "Reverse an inclusive window by moving both endpoints inward after each swap until they meet or cross. For a rotation, shifting in the wrong direction destroys unread values. A full rotation of n positions changes nothing when n is positive."
+      ],
+      "fr": [
+        "Sauve une valeur avant de l’écraser.",
+        "Pour inverser un intervalle inclusif, rapproche les extrémités après chaque échange jusqu’au croisement. Pour une rotation, décaler dans le mauvais sens détruit les valeurs à lire. Une rotation de n positions ne change rien pour n positif."
+      ]
+    },
+    {
+      "code": "int grid[2][3] = {0};\ngrid[1][2] = 9;",
+      "en": [
+        "Index a matrix by row, then column.",
+        "Two rows of three integers occupy six consecutive slots. Row 1 column 2 is the final cell. During traversal, finish the columns of one row before increasing the row index. Follow both counters in the lab."
+      ],
+      "fr": [
+        "Parcours une matrice par ligne puis colonne.",
+        "Deux lignes de trois entiers occupent six cases consécutives. Ligne 1, colonne 2 est la dernière case. Termine les colonnes d’une ligne avant d’augmenter son indice. Suis les deux compteurs dans la simulation."
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "code": "int twice(int x);\nint twice(int x) { return 2 * x; }",
+      "en": [
+        "A prototype announces a signature. A definition supplies the body.",
+        "Place a declaration before the first call. Both signatures must agree. The parameter x is local to this invocation. Changing it leaves the caller’s integer untouched."
+      ],
+      "fr": [
+        "Le prototype annonce la signature. La définition fournit le corps.",
+        "Place une déclaration avant le premier appel. Les signatures doivent correspondre. Le paramètre x est local à cet appel. Le modifier laisse intact l’entier de la fonction appelante."
+      ]
+    },
+    {
+      "code": "int y = twice(twice(3));",
+      "en": [
+        "A return value can feed a second call.",
+        "The inner call returns 6. The outer call receives 6 and returns 12. Keep calculations in helpers and print in main so composing functions adds no extra output."
+      ],
+      "fr": [
+        "Un résultat peut servir d’argument à un autre appel.",
+        "L’appel interne renvoie 6. L’appel externe reçoit 6 et renvoie 12. Garde les calculs dans les fonctions et affiche dans main pour éviter les sorties parasites."
+      ]
+    },
+    {
+      "code": "int positive(int x) { return x > 0; }",
+      "en": [
+        "A predicate returns 1 for true and 0 for false.",
+        "A comparison works as an integer result. A caller can use it in if or add it to a count. For a streak reset the current count on false, while keeping the record separately."
+      ],
+      "fr": [
+        "Un prédicat renvoie 1 pour vrai et 0 pour faux.",
+        "Une comparaison donne un entier. L’appelant peut l’utiliser dans if ou l’ajouter à un compteur. Pour une série, remets le compteur courant à zéro si le test échoue, sans effacer le record."
+      ]
+    },
+    {
+      "code": "if (x < lo) return lo;\nif (x > hi) return hi;\nreturn x;",
+      "en": [
+        "Early returns handle the outer cases of a clamp.",
+        "With limits 0 and 10 the inputs −2, 4 and 11 become 0, 4 and 10. Clamp each input before taking an average or sorting three values for the median. The order of operations changes the answer."
+      ],
+      "fr": [
+        "Les retours anticipés traitent les dépassements de bornes.",
+        "Avec des bornes 0 et 10, les entrées −2, 4 et 11 deviennent 0, 4 et 10. Borne chaque entrée avant de calculer la moyenne ou de trier trois valeurs pour la médiane. L’ordre change le résultat."
+      ]
+    },
+    {
+      "code": "int r = a % b;",
+      "en": [
+        "Use a remainder to reduce a gcd problem when b is nonzero.",
+        "For positive integers a common divisor of a and b also divides their remainder. Replace the pair by b and r until the second value is zero. Divide both fraction components by the same positive gcd and normalize the denominator sign."
+      ],
+      "fr": [
+        "Utilise un reste pour réduire un calcul de PGCD quand b est non nul.",
+        "Pour des entiers positifs, un diviseur commun divise aussi le reste. Remplace le couple par b et r jusqu’à ce que le second soit nul. Divise les deux termes de la fraction par le même PGCD positif et normalise le signe du dénominateur."
+      ]
+    }
+  ],
+  "pointers": [
+    {
+      "code": "int x = 7;\nint *p = &x;\n*p = 9;",
+      "en": [
+        "& obtains an address. * accesses the object there.",
+        "After the write, x is 9. In a declaration the star makes p a pointer. In an expression it dereferences p. Only dereference a valid address of a live object. NULL marks absence."
+      ],
+      "fr": [
+        "& obtient une adresse. * accède à l’objet désigné.",
+        "Après l’écriture, x vaut 9. Dans une déclaration, l’étoile fait de p un pointeur. Dans une expression, elle le déréférence. Ne déréférence qu’une adresse valide d’un objet vivant. NULL indique une absence."
+      ]
+    },
+    {
+      "code": "void reset(int *v) { *v = 0; }\n/* in main */ reset(&x);",
+      "en": [
+        "Pass an address to modify the caller’s variable.",
+        "The address itself is copied. Assigning to the local pointer changes only that copy. Writing through it changes the original integer. To swap two integers, save one value before either write."
+      ],
+      "fr": [
+        "Passe une adresse pour modifier la variable de l’appelant.",
+        "L’adresse elle-même est copiée. Affecter le pointeur local modifie seulement cette copie. Écrire à travers lui change l’entier initial. Pour échanger deux entiers, sauve une valeur avant toute écriture."
+      ]
+    },
+    {
+      "code": "(*p)++;",
+      "en": [
+        "Increment the pointed-to value.",
+        "Postfix ++ binds more tightly than *. The expression *p++ advances the pointer and yields the old pointed-to value. On a single integer use parentheses to keep the pointer fixed."
+      ],
+      "fr": [
+        "Incrémente la valeur pointée.",
+        "Le suffixe ++ est prioritaire sur *. L’expression *p++ avance le pointeur et donne l’ancienne valeur pointée. Pour un entier isolé, les parenthèses maintiennent le pointeur fixe."
+      ]
+    },
+    {
+      "code": "const int *end = a + n;\nprintf(\"%td\", end - a);",
+      "en": [
+        "Pointer differences within one array count elements.",
+        "You may form the one-past pointer but never read through it. With a first and last minimum at indexes 1 and 4, their distance is 3. A new lower minimum resets both positions."
+      ],
+      "fr": [
+        "Une différence de pointeurs dans un tableau compte des éléments.",
+        "Tu peux former l’adresse juste après le tableau sans jamais la lire. Si le premier et le dernier minimum sont en 1 et 4, leur distance vaut 3. Un nouveau minimum réinitialise les deux positions."
+      ]
+    },
+    {
+      "code": "void range(const int *a, int n,\n           int *low, int *high);",
+      "en": [
+        "Read through const input and write through output parameters.",
+        "const prevents modifying elements through a. Supply the addresses of two distinct writable integers for low and high. Initialize both outputs before comparing. The caller must guarantee at least one reading if the first initializes them."
+      ],
+      "fr": [
+        "Lis via l’entrée const et écris via les paramètres de sortie.",
+        "const interdit la modification des éléments via a. Passe les adresses de deux entiers modifiables distincts pour low et high. Initialise les deux sorties avant comparaison. Si la première mesure les initialise, l’appelant doit garantir qu’elle existe."
+      ]
+    }
+  ],
+  "strings": [
+    {
+      "code": "char word[40];\nif (scanf(\"%39s\", word) != 1) return 1;",
+      "en": [
+        "Reserve one byte for the terminating '\\0'.",
+        "%s stops at whitespace. The field width limits the data bytes. The array name already supplies a pointer to its first element. With ASCII each letter uses one byte, unlike many accented characters."
+      ],
+      "fr": [
+        "Réserve un octet pour le terminateur '\\0'.",
+        "%s s’arrête au premier blanc. La largeur limite le nombre d’octets lus. Le nom du tableau fournit déjà un pointeur vers sa première case. En ASCII une lettre occupe un octet, contrairement à beaucoup de caractères accentués."
+      ]
+    },
+    {
+      "code": "int n = 0;\nwhile (word[n] != '\\0') ++n;",
+      "en": [
+        "The first null character marks the length in bytes.",
+        "For cat the terminator is at 3 and the final letter at 2. Compare positions i and n−1−i only until halfway. Reverse by swapping those pairs, leaving the terminator untouched."
+      ],
+      "fr": [
+        "Le premier caractère nul donne la longueur en octets.",
+        "Pour cat, le terminateur est en 3 et la dernière lettre en 2. Compare i et n−1−i jusqu’au milieu. Pour inverser, échange ces paires sans déplacer le terminateur."
+      ]
+    },
+    {
+      "code": "if (fgets(line, sizeof line, stdin)) {\n    /* inspect line */\n}",
+      "en": [
+        "Read a whole line, spaces included.",
+        "fgets in stdio.h reads at most capacity−1 bytes and retains a newline if it fits. Check for success before scanning. For a palindrome, exclude the newline and skip only the separators named in the task."
+      ],
+      "fr": [
+        "Lis une ligne entière, espaces compris.",
+        "fgets dans stdio.h lit au plus capacité−1 octets et conserve le retour à la ligne s’il tient. Vérifie le succès avant le parcours. Pour un palindrome, exclus le retour et ignore uniquement les séparateurs demandés."
+      ]
+    },
+    {
+      "code": "#include <ctype.h>\nint lower = tolower((unsigned char)c);",
+      "en": [
+        "Normalize case before comparing when requested.",
+        "isalpha and isdigit classify characters. With ASCII, c between '0' and '9' is a digit. Use mutually exclusive branches to swap case. Check whether the task counts y, since the two vowel exercises use different definitions."
+      ],
+      "fr": [
+        "Harmonise la casse avant comparaison si demandé.",
+        "isalpha et isdigit classent les caractères. En ASCII, un caractère entre '0' et '9' est un chiffre. Pour inverser la casse, utilise des branches exclusives. Vérifie si y compte, car les deux exercices de voyelles diffèrent."
+      ]
+    },
+    {
+      "code": "int left = 0, right = split - 1;",
+      "en": [
+        "Treat each side of a separator as its own interval.",
+        "For ab:c the colon has index 2. The left field uses 0 to 1 and the right field starts at 3. With a leading colon the first field is empty. Check bounds before reading either endpoint."
+      ],
+      "fr": [
+        "Traite chaque côté d’un séparateur comme un intervalle.",
+        "Dans ab:c, le deux-points est en 2. Le champ gauche va de 0 à 1 et le droit commence en 3. Si le séparateur est au début, le premier champ est vide. Vérifie les bornes avant tout accès."
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "code": "typedef struct { int x, y; } Point;\nPoint p = {2, 5};",
+      "en": [
+        "Group related members under a single type name.",
+        "typedef creates a name for the type. Each Point variable owns its own coordinates. A tagged declaration such as struct Point uses the struct keyword unless you also define an alias."
+      ],
+      "fr": [
+        "Regroupe des champs liés sous un nom de type.",
+        "typedef crée un nom de type. Chaque Point possède ses coordonnées. Une déclaration étiquetée comme struct Point utilise le mot struct sauf si tu définis aussi un alias."
+      ]
+    },
+    {
+      "code": "p.x += dx;\np.y += dy;",
+      "en": [
+        "Use a dot to select a member.",
+        "A translation changes the current position. Read the start once, then apply offsets in order. Manhattan distance adds the absolute horizontal and vertical differences. abs from stdlib.h handles int values in the exercise range."
+      ],
+      "fr": [
+        "Utilise le point pour sélectionner un champ.",
+        "Une translation modifie la position courante. Lis le départ une fois puis applique les déplacements. La distance de Manhattan additionne les écarts horizontaux et verticaux absolus. abs de stdlib.h convient aux entiers de l’exercice."
+      ]
+    },
+    {
+      "code": "Student list[30];\nStudent best = list[0];",
+      "en": [
+        "Copy a complete initialized record to keep its fields together.",
+        "Fill list before selecting the leader. Compare scores, then store a record or its index. A strict increase preserves the first tie. A second pass over the array lets you report every student who tied for first."
+      ],
+      "fr": [
+        "Copie une fiche initialisée entière pour conserver tous ses champs.",
+        "Remplis list avant de choisir la meilleure fiche. Compare les scores puis garde une fiche ou son indice. Une hausse stricte préserve le premier ex æquo. Un second parcours permet de retrouver tous les gagnants."
+      ]
+    },
+    {
+      "code": "if (p.weight == best.weight && p.id < best.id)\n    best = p;",
+      "en": [
+        "Apply a tie-break only when the primary fields match.",
+        "Handle a greater weight separately. For a priority queue of parcels, compare priority first, then weight only on a tie, then id only if both tie. A light high-priority parcel can win."
+      ],
+      "fr": [
+        "Départage seulement en cas d’égalité sur le premier critère.",
+        "Traite séparément un poids supérieur. Pour les colis prioritaires, compare d’abord la priorité, puis le poids en cas d’égalité et enfin l’identifiant si les deux sont égaux. Un colis léger peut gagner."
+      ]
+    },
+    {
+      "code": "int right = rect.x + rect.width;",
+      "en": [
+        "Convert dimensions to interval endpoints.",
+        "Area is width times height and perimeter is twice their sum. For overlap, subtract the larger left edge from the smaller right edge. Clamp negative widths to zero. Repeat vertically before multiplying."
+      ],
+      "fr": [
+        "Convertis les dimensions en bornes d’intervalles.",
+        "L’aire est le produit des dimensions et le périmètre le double de leur somme. Pour le recouvrement, retranche le plus grand bord gauche du plus petit bord droit. Ramène une largeur négative à zéro. Recommence verticalement avant le produit."
+      ]
+    }
+  ],
+  "dynamic-memory": [
+    {
+      "code": "#include <stdlib.h>\nint *a = malloc(n * sizeof *a);\nif (!a) return 1;",
+      "en": [
+        "Allocate storage for n elements after validating n.",
+        "malloc takes bytes and leaves them uninitialized. sizeof *a follows the element type even if it changes. Check for a positive count and that the byte product fits before allocation. Read each cell before using its value."
+      ],
+      "fr": [
+        "Alloue de la place pour n éléments après validation de n.",
+        "malloc reçoit des octets et ne les initialise pas. sizeof *a suit le type d’élément même s’il change. Vérifie que le nombre est positif et que le produit tient avant l’allocation. Remplis chaque case avant d’utiliser sa valeur."
+      ]
+    },
+    {
+      "code": "int *counts = calloc(n, sizeof *counts);",
+      "en": [
+        "calloc zeroes the allocated bytes.",
+        "Use a checked block of integer counters for a histogram. If a filtered result has no elements, skip its allocation. A zero-size allocation can return NULL or a pointer that must not be dereferenced."
+      ],
+      "fr": [
+        "calloc met à zéro les octets alloués.",
+        "Un bloc vérifié de compteurs entiers convient à un histogramme. Si un résultat filtré est vide, saute son allocation. Une allocation de taille nulle peut renvoyer NULL ou un pointeur à ne pas déréférencer."
+      ]
+    },
+    {
+      "code": "int *tmp = realloc(a, newN * sizeof *a);\nif (!tmp) { free(a); return 1; }\na = tmp;",
+      "en": [
+        "Resize through a temporary pointer for a positive new size.",
+        "Failure keeps the original block valid. Success may move it, invalidating old addresses into it. The preserved prefix is available immediately, but the added elements must be written before being read."
+      ],
+      "fr": [
+        "Redimensionne avec un pointeur temporaire pour une nouvelle taille positive.",
+        "En cas d’échec, le bloc initial reste valide. En cas de succès, il peut se déplacer et invalider les anciennes adresses. Le début est conservé mais les nouvelles cases doivent être remplies avant lecture."
+      ]
+    },
+    {
+      "code": "copy[i] = a[left + i];",
+      "en": [
+        "A separate copy needs its own allocation.",
+        "The half-open interval [left,right) contains right−left values. Mapping index 0 to left lets you change the copy independently. Assigning the original pointer would alias the same block."
+      ],
+      "fr": [
+        "Une copie indépendante demande sa propre allocation.",
+        "L’intervalle semi-ouvert [left,right) contient right−left valeurs. Faire correspondre 0 à left permet de modifier la copie indépendamment. Affecter le pointeur initial partagerait le bloc."
+      ]
+    },
+    {
+      "code": "free(a);\na = NULL;",
+      "en": [
+        "Release each owned block once, including error paths.",
+        "Only pass the allocation’s base pointer or NULL to free. If a second allocation fails, release the first. For a weighted mean guard against zero total weight and keep cleanup on both branches."
+      ],
+      "fr": [
+        "Libère chaque bloc possédé une fois, même en cas d’erreur.",
+        "Passe à free uniquement l’adresse initiale du bloc ou NULL. Si la seconde allocation échoue, libère la première. Pour une moyenne pondérée, traite le poids total nul et prévois la libération dans les deux branches."
+      ]
+    }
+  ],
+  "modular": [
+    {
+      "code": "#ifndef CALC_H\n#define CALC_H\nint cube(int n);\n#endif",
+      "en": [
+        "Protect a header against repeated inclusion.",
+        "The preprocessor replaces an include with the header’s contents. A unique guard macro makes subsequent inclusions in this translation unit harmless. Give different headers different guards."
+      ],
+      "fr": [
+        "Protège un en-tête des inclusions répétées.",
+        "Le préprocesseur remplace l’inclusion par le contenu de l’en-tête. Une macro de garde unique neutralise les inclusions suivantes dans cette unité. Donne des gardes distinctes aux en-têtes."
+      ]
+    },
+    {
+      "code": "#include \"calc.h\"\nint cube(int n) { return n * n * n; }",
+      "en": [
+        "Define the function once in calc.c.",
+        "Including the same header in the implementation lets the compiler detect a mismatched parameter or return type. The declaration ends with a semicolon. The definition contains the calculation."
+      ],
+      "fr": [
+        "Définis la fonction une seule fois dans calc.c.",
+        "Inclure le même en-tête dans l’implémentation permet de détecter un paramètre ou retour incompatible. La déclaration finit par un point-virgule. La définition contient le calcul."
+      ]
+    },
+    {
+      "code": "#include \"calc.h\"\n/* inside main */\nint result = cube(3);",
+      "en": [
+        "Include the header in main.c and call by name.",
+        "The workspace compiles all .c files, then links the objects. An unknown declaration suggests a missing header. An undefined symbol suggests a missing or misspelled definition. Including calc.c directly can duplicate the definition."
+      ],
+      "fr": [
+        "Inclus l’en-tête dans main.c puis appelle la fonction par son nom.",
+        "L’atelier compile chaque .c puis lie les objets. Une déclaration inconnue indique souvent un en-tête absent. Un symbole non défini suggère une définition absente ou mal nommée. Inclure directement calc.c peut dupliquer la définition."
+      ]
+    },
+    {
+      "code": "int spread = high - low;",
+      "en": [
+        "Compose helpers instead of repeating their calculations.",
+        "The caller needs only the public signature. In the implementation, reuse absolute value for distances or extrema for range. Keep input and output in main so tests of a helper have no extra text."
+      ],
+      "fr": [
+        "Combine des fonctions pour réutiliser leurs calculs.",
+        "L’appelant a seulement besoin de la signature publique. Dans l’implémentation, réutilise la valeur absolue pour les distances ou les extrêmes pour l’étendue. Garde les entrées et sorties dans main pour éviter tout texte parasite."
+      ]
+    },
+    {
+      "code": "int lastSign = 0;",
+      "en": [
+        "Keep persistent information outside the scan loop.",
+        "When skipping zeros, update the previous sign only for a nonzero value. In −3, 0, 4 there is one transition. For digit helpers use a remainder to extract and integer division to advance, counting zero as one digit."
+      ],
+      "fr": [
+        "Place les informations à conserver avant la boucle de parcours.",
+        "Si les zéros sont ignorés, actualise le signe précédent seulement pour une valeur non nulle. Dans −3, 0, 4, il y a une transition. Pour les chiffres, utilise le reste pour extraire et la division entière pour avancer. Zéro a un chiffre."
+      ]
+    }
+  ],
+  "randomness": [
+    {
+      "code": "#include <stdlib.h>\nsrand(seed);\nint x = rand();",
+      "en": [
+        "Seed once, then draw successive values.",
+        "rand returns an integer between 0 and RAND_MAX. Reusing the same seed on the same implementation reproduces the sequence. Resetting before every draw repeats the first value. Different libraries may use different sequences."
+      ],
+      "fr": [
+        "Initialise une fois puis tire les valeurs successives.",
+        "rand renvoie un entier de 0 à RAND_MAX. Réutiliser la graine sur la même implémentation reproduit la suite. Réinitialiser avant chaque tirage répète la première valeur. Les bibliothèques peuvent employer des suites différentes."
+      ]
+    },
+    {
+      "code": "state = (state * 5 + 1) % 97;",
+      "en": [
+        "A recurrence uses the previous state to compute the next.",
+        "Starting with 1 gives 6 and then 31. The seed precedes the first draw. Copy the constants from the task carefully. Changing even the increment changes the whole sequence."
+      ],
+      "fr": [
+        "Une récurrence utilise l’état précédent pour calculer le suivant.",
+        "Avec 1, on obtient 6 puis 31. La graine précède le premier tirage. Relève les constantes de l’exercice avec soin. Changer seulement l’incrément modifie toute la suite."
+      ]
+    },
+    {
+      "code": "int face = 1 + state % 6;",
+      "en": [
+        "Map a nonnegative state to faces 1 through 6.",
+        "For state 6 the face is 1. Feeding that 1 back would corrupt the generator. Keep state and face separate. If the number of possible states is not divisible by six, the faces can have unequal frequencies."
+      ],
+      "fr": [
+        "Associe un état positif ou nul aux faces 1 à 6.",
+        "Pour l’état 6, la face vaut 1. Réinjecter ce 1 fausserait le générateur. Sépare état et face. Si le nombre d’états possibles n’est pas divisible par six, les fréquences peuvent être inégales."
+      ]
+    },
+    {
+      "code": "int counts[6] = {0};\n++counts[face - 1];",
+      "en": [
+        "Convert each face to an index from 0 to 5.",
+        "Initialize before the loop and increment inside it. The counts should sum to the number of rolls. Track the first face once, compare each new face to its predecessor and keep the longest streak separately."
+      ],
+      "fr": [
+        "Convertis chaque face en indice de 0 à 5.",
+        "Initialise avant la boucle et incrémente dedans. La somme des effectifs doit égaler le nombre de tirages. Garde la première face, compare chaque nouvelle face à la précédente et mémorise le record séparément."
+      ]
+    }
+  ],
+  "files": [
+    {
+      "code": "FILE *f = fopen(\"log.txt\", \"w\");\nif (!f) return 1;",
+      "en": [
+        "Use stdio.h. w replaces, a appends and r reads.",
+        "Check every open, even a reopen. Opening in w truncates existing data. The workspace uses virtual files. Inspect them after a run and remember that a new run starts from your workspace files."
+      ],
+      "fr": [
+        "Utilise stdio.h. w remplace, a ajoute et r lit.",
+        "Vérifie chaque ouverture, même la suivante. Le mode w efface le contenu existant. L’atelier utilise des fichiers virtuels. Consulte-les après exécution. Chaque lancement repart des fichiers de l’atelier."
+      ]
+    },
+    {
+      "code": "fprintf(f, \"%d\\n\", n);\nif (fclose(f) != 0) return 1;",
+      "en": [
+        "Write to the stream and close it before reopening.",
+        "fprintf uses printf formatting with a file as its first argument. Newlines separate records. A successful close flushes pending output. To append, close the first writer, reopen with a, then close again before reading."
+      ],
+      "fr": [
+        "Écris dans le flux puis ferme-le avant de le rouvrir.",
+        "fprintf reprend les formats de printf avec le fichier en premier argument. Les retours séparent les données. Une fermeture réussie vide le tampon. Pour ajouter, ferme, rouvre en mode a puis ferme avant la lecture."
+      ]
+    },
+    {
+      "code": "while (fscanf(f, \"%d\", &x) == 1) {\n    sum += x;\n}",
+      "en": [
+        "Process only successful conversions.",
+        "Testing feof before reading can process a stale value after a failed read. Record the first number on the first success and the last on every success. Use ferror to check whether an I/O error ended the loop."
+      ],
+      "fr": [
+        "Traite uniquement les conversions réussies.",
+        "Tester feof avant la lecture risque de retraiter une ancienne valeur après échec. Conserve le premier nombre à la première réussite et le dernier à chaque réussite. Vérifie ferror pour détecter une erreur de lecture."
+      ]
+    },
+    {
+      "code": "int ch;\nwhile ((ch = fgetc(f)) != EOF) ++bytes;",
+      "en": [
+        "Keep fgetc’s result in int to distinguish EOF.",
+        "Every stored space or newline adds a byte in this ASCII workspace. fputs adds no newline. To count words, count transitions from outside a word into a letter, so several spaces in a row form only one gap."
+      ],
+      "fr": [
+        "Garde le résultat de fgetc dans un int pour distinguer EOF.",
+        "Chaque espace ou retour stocké ajoute un octet dans ces fichiers ASCII. fputs n’ajoute pas de retour. Pour compter les mots, compte les entrées dans une suite de lettres. Plusieurs espaces consécutives forment un seul intervalle."
+      ]
+    },
+    {
+      "code": "FILE *out = fopen(\"kept.txt\", \"w\");",
+      "en": [
+        "Give a filtered stream a separate handle.",
+        "Check both handles and close any already opened if another open fails. Copy matching values only. Close the output before reading it to compute a new sum. For the last k of n records, skip at most the first n−k when k is smaller than n."
+      ],
+      "fr": [
+        "Utilise un flux distinct pour le fichier filtré.",
+        "Vérifie les deux flux et ferme ceux déjà ouverts si une ouverture échoue. Copie uniquement les valeurs retenues. Ferme la sortie avant de la relire pour une nouvelle somme. Pour les k dernières entrées, saute les n−k premières si k est inférieur à n."
+      ]
+    }
+  ],
+  "recursion": [
+    {
+      "code": "int sum(int n) {\n    if (n == 0) return 0;\n    return n + sum(n - 1);\n}",
+      "en": [
+        "For n ≥ 0, stop at zero and reduce n at every call.",
+        "sum(3) waits for sum(2), then sum(1), then sum(0). Returns climb through 0, 1, 3, 6. Each pending call needs stack space. Check the input domain before descending."
+      ],
+      "fr": [
+        "Pour n ≥ 0, arrête à zéro et réduis n à chaque appel.",
+        "sum(3) attend sum(2), puis sum(1), puis sum(0). Les retours donnent 0, 1, 3, 6. Chaque appel en attente occupe la pile. Vérifie le domaine avant la descente."
+      ]
+    },
+    {
+      "code": "if (n == 0) return 1;",
+      "en": [
+        "Use a multiplicative identity for factorial and powers.",
+        "A zero return would erase every pending product. For factorial multiply by the current n. For power keep the base fixed and decrease the exponent. Factorials grow quickly, so respect the specified input range."
+      ],
+      "fr": [
+        "Utilise l’élément neutre de la multiplication pour factorielles et puissances.",
+        "Un retour nul annulerait chaque produit en attente. Pour la factorielle, multiplie par n. Pour la puissance, garde la base et diminue l’exposant. Les factorielles croissent vite, respecte les bornes."
+      ]
+    },
+    {
+      "code": "int last = n % 10;\nint prefix = n / 10;",
+      "en": [
+        "Split a nonnegative integer into a digit and a smaller prefix.",
+        "For 120, the last digit is 0 and the prefix 12. Count a single digit, including zero, as one. For reversal carry a partial result and multiply it by 10 before appending each extracted digit."
+      ],
+      "fr": [
+        "Sépare un entier positif ou nul en chiffre et préfixe.",
+        "Pour 120, le dernier chiffre est 0 et le préfixe 12. Un chiffre isolé, même zéro, compte pour un. Pour inverser, transporte un résultat partiel et multiplie-le par 10 avant chaque ajout."
+      ]
+    },
+    {
+      "code": "int mid = lo + (hi - lo) / 2;",
+      "en": [
+        "Binary search needs sorted values and shrinking bounds.",
+        "For inclusive bounds stop when lo exceeds hi. Exclude mid when discarding a half. To find the first duplicate, remember a match and continue left. Repeat to the right for the last duplicate."
+      ],
+      "fr": [
+        "La recherche dichotomique exige un tableau trié et des bornes qui se rapprochent.",
+        "Pour des bornes inclusives, arrête quand lo dépasse hi. Exclus mid quand tu élimines une moitié. Pour le premier doublon, mémorise la rencontre puis continue à gauche. Recommence à droite pour le dernier."
+      ]
+    },
+    {
+      "code": "int half = power(x, e / 2);",
+      "en": [
+        "Reuse one recursive result for an exponent halved.",
+        "Square half and multiply once more by x for odd e. Repeating the recursive expression twice loses the benefit. A shared call counter must increment before the base-case test."
+      ],
+      "fr": [
+        "Réutilise un seul résultat récursif pour un exposant divisé par deux.",
+        "Élève half au carré puis multiplie encore par x si e est impair. Répéter deux fois l’expression récursive ferait perdre le bénéfice. Incrémente le compteur partagé avant le test d’arrêt."
+      ]
+    }
+  ],
+  "data-structures": [
+    {
+      "code": "stack[size++] = value;\nint last = stack[--size];",
+      "en": [
+        "A stack is last in, first out. Check capacity before push and size before pop.",
+        "With two occupied cells the next free index is 2 and the current top is 1. Post-increment uses the old size for insertion. Pre-decrement selects the occupied index on removal. Never decrement an empty stack."
+      ],
+      "fr": [
+        "Une pile sort le dernier entré. Vérifie la capacité avant l’ajout et la taille avant le retrait.",
+        "Avec deux cases occupées, l’indice libre est 2 et le sommet est en 1. Le suffixe utilise l’ancienne taille pour l’ajout. Le préfixe choisit l’indice occupé au retrait. Ne décrémente jamais une pile vide."
+      ]
+    },
+    {
+      "code": "tail = (head + size) % capacity;",
+      "en": [
+        "A queue serves the oldest ticket first.",
+        "Keep size to distinguish empty and full. In capacity 5, head 4 and size 2 mean occupied positions 4 and 0, with the next free slot at 1. On service advance head modulo capacity and decrease size."
+      ],
+      "fr": [
+        "Une file sert le ticket le plus ancien en premier.",
+        "Garde la taille pour distinguer vide et plein. Avec capacité 5, tête 4 et taille 2, les positions 4 et 0 sont occupées et la prochaine libre est 1. Au service, avance la tête modulo capacité et diminue la taille."
+      ]
+    },
+    {
+      "code": "head = (head + capacity - 1) % capacity;",
+      "en": [
+        "Move backward around a ring before restoring a ticket.",
+        "Undo needs the most recently served ticket from a stack. Check that the stack has a value and the queue has room. Moving backward from zero should reach the final cell. In C a negative remainder can produce an invalid index."
+      ],
+      "fr": [
+        "Recule dans l’anneau avant de restaurer un ticket.",
+        "L’annulation récupère le dernier ticket servi dans une pile. Vérifie que la pile contient une valeur et que la file a une place. Depuis zéro, reculer doit mener à la dernière case. En C un reste négatif peut produire un indice invalide."
+      ]
+    },
+    {
+      "code": "#include <string.h>\nif (strcmp(cmd, \"pop\") == 0) { /* pop */ }",
+      "en": [
+        "Compare command strings with strcmp. Zero means equal.",
+        "For a single command character use a leading space in the %c input format. Always consume a command’s argument even when the structure is full. Otherwise the next read mistakes a number for a command."
+      ],
+      "fr": [
+        "Compare les commandes avec strcmp. Zéro indique l’égalité.",
+        "Pour un caractère de commande, ajoute une espace avant %c. Consomme toujours l’argument d’une commande même si la structure est pleine. Sinon la prochaine lecture confond un nombre et une commande."
+      ]
+    },
+    {
+      "code": "struct Node { int value; struct Node *next; };\nnode->next = head;\nhead = node;",
+      "en": [
+        "Link a newly allocated node before replacing the head.",
+        "Start with a NULL head. Check the allocation and set the value before insertion. The arrow accesses a member through a pointer. Inserting 1 then 2 at the head gives 2 followed by 1. Stop traversal at NULL."
+      ],
+      "fr": [
+        "Relie le nouveau nœud alloué avant de remplacer la tête.",
+        "Pars d’une tête NULL. Vérifie l’allocation et renseigne la valeur avant l’insertion. La flèche accède à un champ par un pointeur. Insérer 1 puis 2 en tête donne 2 puis 1. Termine le parcours à NULL."
+      ]
+    },
+    {
+      "code": "struct Node *next = node->next;\nfree(node);\nnode = next;",
+      "en": [
+        "Save the successor before freeing a node.",
+        "When deleting matches, reconnect the previous link or update head before freeing. After removing a node, keep the same predecessor for the next comparison. Test consecutive matches at the head and a list where everything is removed."
+      ],
+      "fr": [
+        "Garde le successeur avant de libérer un nœud.",
+        "Pour supprimer, rétablis le lien précédent ou actualise la tête avant de libérer. Après une suppression, conserve le même prédécesseur pour la comparaison suivante. Teste des correspondances successives en tête et une suppression totale."
+      ]
+    }
+  ]
+}

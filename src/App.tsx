@@ -27,6 +27,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
+import { DepthSwitch, Reference, SheetButton, useDepth } from "./lessons/Depth.tsx";
 import type { Chapter } from "./data/curriculum.ts";
 import { ChapterTrail } from "./components/ChapterTrail.tsx";
 import { WorldOverview } from "./components/WorldOverview.tsx";
@@ -625,6 +626,7 @@ function ChapterCard({
       {expanded && (
         <div className="chapter-body">
           <div className="concept-tags">
+            <SheetButton chapter={c} />
             {c.concepts.map((x) => (
               <span key={x}>{x}</span>
             ))}
@@ -636,6 +638,7 @@ function ChapterCard({
   );
 }
 function Lesson({ chapter: c }: { chapter: Chapter }) {
+  const depth = useDepth();
   const {
     t,
     course: { chapters, byChapter },
@@ -648,7 +651,7 @@ function Lesson({ chapter: c }: { chapter: Chapter }) {
         {t("← Back to your path")}
       </a>
       <div className="eyebrow">
-        {t("CHAPTER {n} · THE QUICK INTRODUCTION", {
+        {t("CHAPTER {n} · LESSON", {
           n: String(chapters.indexOf(c) + 1).padStart(2, "0"),
         })}
       </div>
@@ -658,9 +661,10 @@ function Lesson({ chapter: c }: { chapter: Chapter }) {
           <p>{c.subtitle}</p>
         </div>
       </div>
-      <div className="lesson-layout">
+      <DepthSwitch depth={depth} chapter={c} />
+      <div className={"lesson-layout " + depth.mode}>
         <article className="lesson-article">
-          <div className="learning-objectives">
+          {depth.mode !== "fast" && <div className="learning-objectives">
             <GraduationCap size={23} />
             <div>
               <b>{t("By the end, you’ll be able to work with…")}</b>
@@ -670,8 +674,8 @@ function Lesson({ chapter: c }: { chapter: Chapter }) {
                 ))}
               </div>
             </div>
-          </div>
-          {c.lesson.map(([heading, body], i) => (
+          </div>}
+          {depth.mode !== "fast" && c.lesson.map(([heading, body], i) => (
             <section className="lesson-section" key={heading}>
               <span className="lesson-section-num">0{i + 1}</span>
               <div>
@@ -680,7 +684,8 @@ function Lesson({ chapter: c }: { chapter: Chapter }) {
               </div>
             </section>
           ))}
-          <InteractiveLesson key={c.id} chapterId={c.id} />
+          <Reference chapter={c} mode={depth.mode} />
+          {depth.mode !== "fast" && <InteractiveLesson key={c.id} chapterId={c.id} />}
           <section className="runnable-example">
             <div>
               <span>
@@ -731,7 +736,7 @@ function Lesson({ chapter: c }: { chapter: Chapter }) {
             </button>
           </div>
         </article>
-        <aside>
+        {depth.mode !== "fast" && <aside>
           {["variables", "loops", "pointers", "dynamic-memory"].includes(
             c.id,
           ) ? (
@@ -764,7 +769,7 @@ function Lesson({ chapter: c }: { chapter: Chapter }) {
               </small>
             </p>
           </div>
-        </aside>
+        </aside>}
       </div>
     </div>
   );
