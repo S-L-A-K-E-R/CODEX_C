@@ -1,4 +1,10 @@
-import { useState, useMemo } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useMemo,
+  type ReactNode,
+} from "react";
 import { Paintbrush } from "lucide-react";
 import { Modal } from "../components/shared.tsx";
 import { useLanguage } from "../i18n/Language.tsx";
@@ -12,7 +18,7 @@ import {
 } from "./palette.ts";
 
 const preference = "codex-c:syntax";
-export function useSyntax() {
+function usePalette() {
   const { theme } = useAccentTheme();
   const [values, set] = useState<Palette>(() => {
     try {
@@ -38,6 +44,23 @@ export function useSyntax() {
     change,
   };
 }
+const PaletteContext = createContext<ReturnType<typeof usePalette> | null>(
+  null,
+);
+export function SyntaxProvider({ children }: { children: ReactNode }) {
+  const palette = usePalette();
+  return (
+    <PaletteContext.Provider value={palette}>
+      {children}
+    </PaletteContext.Provider>
+  );
+}
+export function useSyntax() {
+  const palette = useContext(PaletteContext);
+  if (!palette) throw new Error("Missing syntax provider");
+  return palette;
+}
+
 const labels = [
   "Fonctions",
   "Mots-clés",

@@ -152,3 +152,10 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* The modal lives inside the chapter tag row. Its tokens are plain text. */
+.guide-sheet pre code > span {
+  font: inherit;
+  background: none;
+  padding: 0;
+  border: none;
+}
