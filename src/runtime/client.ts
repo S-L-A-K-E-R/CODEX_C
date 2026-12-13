@@ -6,7 +6,15 @@ interface LiveConsole {
 }
 let worker: Worker | undefined;
 let cancelPending: (() => void) | undefined;
+let idle: ReturnType<typeof setTimeout> | undefined;
+
+// Reuse a prepared worker across adjacent exercises, releasing its memory
+// after two minutes. Unmounting must still cancel active code and prompts.
+export function leaveWorkspace() {
+  if (cancelPending) stopProgram();
+}
 export function stopProgram() {
+  clearTimeout(idle);
   cancelPending?.();
   worker?.terminate();
   worker = undefined;
@@ -18,7 +26,7 @@ export function runProgram(
   onDownload: (progress: DownloadProgress) => void = () => {},
   terminal?: LiveConsole,
 ): Promise<RunResponse> {
-  // Reuse the prepared compiler for successive runs in the same workspace.
+  clearTimeout(idle);
   // A stop or timeout still kills its worker, including any while(1) {}.
   if (cancelPending) stopProgram();
   worker ??= new Worker(new URL("./compiler.worker.ts", import.meta.url), {
@@ -39,7 +47,8 @@ export function runProgram(
       cancelPending = undefined;
       current.onmessage = null;
       current.onerror = null;
-      if (!keepWorker) {
+      if (keepWorker) idle = setTimeout(stopProgram, 120_000);
+      else {
         current.terminate();
         if (worker === current) worker = undefined;
       }

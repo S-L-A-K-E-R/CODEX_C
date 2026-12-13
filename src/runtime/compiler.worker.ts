@@ -14,12 +14,13 @@ self.onmessage = async (
     return;
   }
   try {
+    const { assetBase } = request;
     engine ??= new CEngine((name, onProgress) => {
       const size =
         COMPILER_ASSET_BYTES[name as keyof typeof COMPILER_ASSET_BYTES];
       if (!size) throw new Error(`Unknown compiler asset: ${name}`);
       return loadCachedCompilerAsset(
-        new URL(name, request.assetBase).href,
+        new URL(name, assetBase).href,
         size,
         (loaded, total) => onProgress?.(loaded, total),
         () =>

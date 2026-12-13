@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { gzipSync, gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
@@ -15,12 +16,13 @@ const files = {
 const directory = fileURLToPath(new URL("../public/runtime/", import.meta.url));
 await mkdir(directory, { recursive: true });
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
-for (const [name, expected] of Object.entries(files)) {
+async function verifiedFile(name, expected) {
   const path = directory + "/" + name;
   try {
-    if (hash(await readFile(path)) === expected) {
+    const contents = await readFile(path);
+    if (hash(contents) === expected) {
       console.log(`Verified ${name}`);
-      continue;
+      return contents;
     }
   } catch {}
   console.log(`Downloading pinned ${name}…`);
@@ -34,4 +36,31 @@ for (const [name, expected] of Object.entries(files)) {
     throw new Error(`${name}: SHA-256 mismatch; refusing this asset.`);
   await writeFile(path, bytes);
   console.log(`Verified ${name}: ${bytes.byteLength} bytes`);
+  return bytes;
 }
+
+// Build the transfer manifest from the exact artifacts in this deployment.
+// Keep decoded modules for the Node verifier and previously deployed workers.
+const transfers = {};
+for (const [name, sha256] of Object.entries(files)) {
+  const bytes = await verifiedFile(name, sha256);
+  if (name.endsWith(".wasm")) {
+    const packed = gzipSync(bytes, { level: 9 });
+    await writeFile(directory + name + ".gz", packed);
+    transfers[name] = { size: packed.length, sha256, gzip: true };
+  } else {
+    const tar = gunzipSync(bytes);
+    transfers[name] = {
+      size: bytes.length,
+      sha256,
+      tarSize: tar.length,
+      tarHash: hash(tar),
+    };
+  }
+}
+await writeFile(directory + "transfers.json", JSON.stringify(transfers));
+console.log(
+  "First run payload",
+  Object.values(transfers).reduce((n, file) => n + file.size, 0),
+  "bytes",
+);
