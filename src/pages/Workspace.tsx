@@ -40,6 +40,7 @@ import {
   useProgress,
   useStorageIssue,
 } from "../state/store.ts";
+import { WorkspaceGuide } from "../lessons/Depth.tsx";
 import { lockedBy } from "../state/path.ts";
 import { markComplete, recordComparison, now } from "../state/progress.ts";
 import { runProgram, stopProgram } from "../runtime/client.ts";
@@ -519,16 +520,7 @@ export function Workspace({ id }: { id: string }) {
                 ) : briefTab === "lesson" ? (
                   <>
                     {chapter ? (
-                      <>
-                        <div className="eyebrow">{t("KEEP THIS NEARBY")}</div>
-                        {chapter.lesson.map(([heading, body]) => (
-                          <section key={heading}>
-                            <h3>{heading}</h3>
-                            <p>{body}</p>
-                          </section>
-                        ))}
-                        <pre className="mini-code">{chapter.example}</pre>
-                      </>
+                      <WorkspaceGuide chapter={chapter} />
                     ) : (
                       <>
                         <h3>{t("A few essentials")}</h3>
