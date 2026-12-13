@@ -16,6 +16,7 @@ import { cpp } from "@codemirror/lang-cpp";
 import {
   bracketMatching,
   indentOnInput,
+  indentUnit,
   foldGutter,
   foldKeymap,
   syntaxHighlighting,
@@ -32,22 +33,38 @@ import {
   closeBrackets,
   closeBracketsKeymap,
   autocompletion,
+  acceptCompletion,
+  ifNotIn,
   completionKeymap,
   snippetCompletion,
 } from "@codemirror/autocomplete";
 import { searchKeymap, highlightSelectionMatches } from "@codemirror/search";
 import { lintGutter, setDiagnostics, type Diagnostic } from "@codemirror/lint";
 
-const highlight = HighlightStyle.define([
-  { tag: tags.keyword, color: "#c5a0ee" },
-  { tag: tags.typeName, color: "#ebc27d" },
-  { tag: tags.string, color: "#b8d58b" },
-  { tag: tags.number, color: "#efa878" },
-  { tag: tags.comment, color: "#8b989a", fontStyle: "italic" },
-  { tag: tags.meta, color: "#86c4d2" },
-  { tag: tags.function(tags.variableName), color: "#8acbdc" },
-  { tag: tags.operator, color: "#d3dadb" },
-]);
+import { functions } from "../editor/library.ts";
+import type { defaults } from "../editor/palette.ts";
+function syntax(c: typeof defaults) {
+  return [
+    EditorView.theme({
+      "&.cm-editor": { backgroundColor: c.background, color: c.foreground },
+      ".cm-content": { caretColor: c.function },
+      ".cm-cursor": { borderLeftColor: c.function },
+      ".cm-activeLine": { backgroundColor: c.foreground + "12" },
+    }),
+    syntaxHighlighting(
+      HighlightStyle.define([
+        { tag: tags.keyword, color: c.keyword },
+        { tag: tags.typeName, color: c.type },
+        { tag: tags.string, color: c.string },
+        { tag: tags.number, color: c.number },
+        { tag: tags.comment, color: c.comment, fontStyle: "italic" },
+        { tag: tags.meta, color: c.directive },
+        { tag: tags.function(tags.variableName), color: c.function },
+        { tag: tags.operator, color: c.operator },
+      ]),
+    ),
+  ];
+}
 const theme = EditorView.theme(
   {
     "&": { height: "100%", backgroundColor: "#151c20", color: "#dce2e1" },
@@ -120,11 +137,10 @@ const completions = [
     "sizeof",
     "NULL",
   ].map((label) => ({ label, type: "keyword" })),
-  snippetCompletion('printf("${text}\\n"${});', {
-    label: "printf",
-    detail: "formatted output",
-    type: "function",
-  }),
+  ...functions,
+  ..."auto case default do else enum extern goto register restrict signed static switch union volatile _Bool bool true false size_t FILE EOF stdin stdout stderr"
+    .split(" ")
+    .map((label) => ({ label, type: "keyword" })),
   snippetCompletion("if (${condition}) {\n    ${}\n}", {
     label: "if",
     type: "keyword",
@@ -163,6 +179,7 @@ export function compilerDiagnostics(
   return result;
 }
 export function CodeEditor({
+  colors,
   value,
   filename,
   onChange,
@@ -170,6 +187,7 @@ export function CodeEditor({
   diagnostics,
   onRun,
 }: {
+  colors: typeof defaults;
   value: string;
   filename: string;
   onChange: (value: string) => void;
@@ -183,6 +201,7 @@ export function CodeEditor({
     view = useRef<EditorView | null>(null),
     callback = useRef(onChange),
     run = useRef(onRun);
+  const palette = useRef(new Compartment());
   const size = useRef(new Compartment());
   callback.current = onChange;
   run.current = onRun;
@@ -194,7 +213,9 @@ export function CodeEditor({
         doc: value,
         extensions: [
           theme,
-          syntaxHighlighting(highlight),
+          palette.current.of(syntax(colors)),
+          indentUnit.of("    "),
+          EditorState.tabSize.of(4),
           lineNumbers(),
           highlightActiveLineGutter(),
           highlightActiveLine(),
@@ -211,12 +232,19 @@ export function CodeEditor({
           lintGutter(),
           autocompletion({
             override: [
-              (context) => {
-                const word = context.matchBefore(/\w*/);
-                if (!word || (word.from === word.to && !context.explicit))
-                  return null;
-                return { from: word.from, options: completions };
-              },
+              ifNotIn(
+                ["LineComment", "BlockComment", "String", "CharLiteral"],
+                (context) => {
+                  const word = context.matchBefore(/\w*/);
+                  if (!word || (word.from === word.to && !context.explicit))
+                    return null;
+                  return {
+                    from: word.from,
+                    options: completions,
+                    validFor: /^\w*$/,
+                  };
+                },
+              ),
             ],
           }),
           keymap.of([
@@ -233,6 +261,7 @@ export function CodeEditor({
             ...historyKeymap,
             ...foldKeymap,
             ...searchKeymap,
+            { key: "Tab", run: acceptCompletion },
             indentWithTab,
           ]),
           size.current.of(
@@ -287,5 +316,10 @@ export function CodeEditor({
         ),
       );
   }, [diagnostics, filename]);
+  useEffect(() => {
+    view.current?.dispatch({
+      effects: palette.current.reconfigure(syntax(colors)),
+    });
+  }, [colors]);
   return <div className="code-editor" ref={host} />;
 }

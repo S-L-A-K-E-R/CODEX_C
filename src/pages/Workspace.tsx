@@ -1,3 +1,4 @@
+import { SyntaxSettings, useSyntax } from "../editor/SyntaxSettings.tsx";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -48,6 +49,7 @@ import {
 } from "../runtime/types.ts";
 
 export function Workspace({ id }: { id: string }) {
+  const syntax = useSyntax();
   const {
     t,
     course: { getExercise, getChapter, projects, byChapter, goldFor },
@@ -660,6 +662,7 @@ export function Workspace({ id }: { id: string }) {
               <Plus size={16} />
             </button>
             <div className="file-tools">
+              <SyntaxSettings {...syntax} />
               <button
                 className="icon-btn"
                 aria-label={t("Download current file")}
@@ -684,6 +687,7 @@ export function Workspace({ id }: { id: string }) {
             <span>UTF-8</span>
           </div>
           <CodeEditor
+            colors={syntax.colors}
             value={files[filename] ?? ""}
             filename={filename}
             onChange={changeFile}
