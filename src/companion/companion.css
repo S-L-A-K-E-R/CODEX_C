@@ -1,0 +1,68 @@
+.coach h2,
+.coach-actions,
+.coach form,
+.coach-actions button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.coach .coach-local {
+  border-radius: 10px;
+  padding: 12px;
+  background: #1a3033;
+  border: 1px solid #335459;
+  color: #99e5d1;
+  font-size: 12px;
+  margin: 12px 0;
+}
+.coach small {
+  display: block;
+  color: #a6babb;
+  font-size: 11px;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+.coach .coach-thread > div:has(b) {
+  padding: 11px 12px;
+  border-left: 2px solid #92dbc6;
+  border-radius: 4px;
+  background: #172126;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.coach-thread b {
+  font-size: 12px;
+  color: #a7e8dc;
+}
+.coach .coach-thread p {
+  color: #dce7ed;
+  margin: 6px 0;
+  font-size: 13px;
+}
+.coach :is(form, .coach-actions) button {
+  padding: 9px;
+  font-size: 12px;
+  color: #c8ede1;
+  border: 1px solid #466a68;
+  border-radius: 8px;
+  background: #1d3339;
+}
+.coach :is(form, .coach-actions) button:hover {
+  border-color: #bce9dc;
+}
+.coach-actions {
+  flex-wrap: wrap;
+}
+.coach form {
+  margin: 12px 0;
+}
+.coach form input {
+  min-width: 0;
+  flex: 1;
+  background: #151e26;
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid #466a68;
+  color: #deeeef;
+  font-size: 12px;
+}

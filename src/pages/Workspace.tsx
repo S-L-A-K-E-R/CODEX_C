@@ -18,6 +18,7 @@ import {
   Check,
   X,
   LockKeyhole,
+  Bot,
   Maximize2,
   Terminal,
   Award,
@@ -38,6 +39,7 @@ import {
   useStorageIssue,
 } from "../state/store.ts";
 import { lockedBy } from "../state/path.ts";
+import { lazy, Suspense } from "react";
 import { markComplete, recordComparison, now } from "../state/progress.ts";
 import { runProgram, stopProgram } from "../runtime/client.ts";
 import {
@@ -47,9 +49,12 @@ import {
   type CheckResult,
 } from "../runtime/types.ts";
 
+const Companion = lazy(() => import("../companion/Companion.tsx"));
+
 export function Workspace({ id }: { id: string }) {
   const {
     t,
+    language,
     course: { getExercise, getChapter, projects, byChapter, goldFor },
   } = useLanguage();
   const exercise = getExercise(id),
@@ -130,6 +135,7 @@ export function Workspace({ id }: { id: string }) {
     }, 350);
     return () => clearTimeout(timeout);
   }, [files, input, id]);
+  const testedFiles = useRef<Record<string,string> | null>(null);
   function changeFile(value: string) {
     if (value.length > 50_000) return;
     edited.current = true;
@@ -153,6 +159,7 @@ export function Workspace({ id }: { id: string }) {
     setVerified(false);
     setPhase("Preparing your program");
     const snapshot = structuredClone(draftRef.current);
+    testedFiles.current = draftRef.current.files;
     saveDraft(id, snapshot);
     setSaved(true);
     if (exercise)
@@ -390,6 +397,14 @@ export function Workspace({ id }: { id: string }) {
             <Lightbulb size={21} />
           </button>
           <button
+            className={"icon-btn " + (panel && briefTab === "coach" ? "selected" : "")}
+            title={language === "fr" ? "Compagnon · Aperçu" : "Companion · Preview"}
+            aria-label={language === "fr" ? "Compagnon" : "Companion"}
+            onClick={() => {setPanel(true); setBriefTab("coach");}}
+          >
+            <Bot size={21} />
+          </button>
+          <button
             className="icon-btn"
             aria-label={t("Focus editor")}
             onClick={() => {
@@ -434,7 +449,14 @@ export function Workspace({ id }: { id: string }) {
                 </button>
               </div>
               <div className="brief-content">
-                {briefTab === "brief" ? (
+                {briefTab === "coach" ? (
+                  <Suspense fallback={<p role="status">…</p>}>
+                    <Companion key={language} source={files[filename] ?? ""} filename={filename}
+                      exercise={exercise} diagnostics={testedFiles.current === files ? response?.diagnostics || "" : ""}
+                      failedCase={testedFiles.current === files ? checks.findIndex(c => !c.passed) + 1 || undefined : undefined}
+                      hintCount={hintCount} reveal={()=>setHintCount(n=>n+1)} />
+                  </Suspense>
+                ) : briefTab === "brief" ? (
                   <>
                     <div className="eyebrow">
                       {exercise

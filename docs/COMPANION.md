@@ -1,0 +1,19 @@
+# Local companion preview
+
+Open the robot in the workspace activity bar. Review file checks the active C file on demand. Try a four-element array with an inclusive loop ending at index four. Ask about the last iteration, then request the next hint. The normal hint panel shares this counter. The companion cannot run, edit, submit or award credit.
+
+## Roles
+
+- The coordinator routes requests to review, a concept question or the next exercise hint. It discards stale evidence after edits and keeps up to six turns in component memory. Changing source, switching panels or leaving clears the conversation.
+- The reviewer walks C syntax nodes using the existing C/C++ parser. It looks for suspicious conditions, empty loops, literal integer division assigned to floating-point variables and potential array boundary mistakes. It also checks the first compiler error and failing case number where available. A suggestion can be wrong, especially with shadowed names, deliberate assignments, complex macros or custom loop bounds.
+- The tutor asks a guided question or offers one of the authored hints. The preview has a bounded vocabulary. It cannot provide arbitrary explanations. Extend coach.ts with bilingual questions and test new patterns in companion.test.ts.
+
+## Optional model
+
+A compatible browser may expose the [Prompt API](https://developer.chrome.com/docs/ai/prompt-api). The checkbox is off by default. An explicit review or question after opt-in can trigger a large browser-managed download. The three roles share one on-device model to limit resource usage. Availability depends on device, browser, language and storage. Unsupported devices, inference failures and invalid model output fall back to local rules.
+
+The model receives the exercise brief, question, previous topic, up to 6,000 characters from the current file, finding labels and failing case number. No reference solution or private test data is supplied. Its structured output is checked against allowed decisions. Arbitrary generated text is never rendered. Each turn destroys its session. Cancel or edit to abort. There is no app network endpoint, key or stored conversation.
+
+## Verification
+
+Run the unit tests and open the preview with AI disabled. Verify that strings and comments do not trigger the syntax checks, that the first hint is shared and that editing clears the review. With an installed model, enable AI and ask about a boundary. Check the on-device label, cancel a turn and test offline after the model is installed. Always compare recommendations with the actual tests.
