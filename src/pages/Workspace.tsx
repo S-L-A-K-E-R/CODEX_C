@@ -29,6 +29,7 @@ import { ChallengeMetrics, TinyMedals } from "../components/ChallengeMetrics.tsx
 import { analyzeSource } from "../analysis/metrics.ts";
 import { Badge, Modal, go, External, download as downloadFile, AsciiCMark } from "../components/shared.tsx";
 import { useLanguage, LanguageSwitch } from "../i18n/Language.tsx";
+import { ExampleLab } from "../components/ExampleLab.tsx";
 import { ThemeSwitch } from "../theme/Theme.tsx";
 import {
   readProgress,
@@ -476,35 +477,7 @@ export function Workspace({ id }: { id: string }) {
                           <h3>{t("What it should produce")}</h3>
                           <p>{exercise.output}</p>
                         </section>
-                        <div className="example">
-                          <div>{t("EXAMPLE INPUT")}</div>
-                          <pre>
-                            {exercise.tests[0].input || t("(no input)")}
-                          </pre>
-                          <div>{t("EXPECTED OUTPUT")}</div>
-                          <pre>
-                            {exercise.tests[0].output || t("(no output)")}
-                          </pre>
-                        </div>
-                        {exercise.tests.length > 1 && (
-                          <details>
-                            <summary>
-                              {t("See all {n} cases", {
-                                n: exercise.tests.length,
-                              })}
-                            </summary>
-                            {exercise.tests.slice(1).map((test, i) => (
-                              <div className="example" key={i}>
-                                <div>
-                                  {t(test.label)} · {t("INPUT")}
-                                </div>
-                                <pre>{test.input || t("(no input)")}</pre>
-                                <div>{t("OUTPUT")}</div>
-                                <pre>{test.output || t("(no output)")}</pre>
-                              </div>
-                            ))}
-                          </details>
-                        )}
+                        <ExampleLab exercise={exercise} />
                         <p className="small muted">
                           {t(
                             exercise.tests.every((test) => test.comparison === "line-fields")
