@@ -35,7 +35,7 @@ import { useLanguage, LanguageSwitch } from "./i18n/Language.tsx";
 import { ThemeSwitch } from "./theme/Theme.tsx";
 import { useProgress, updateProgress, useStorageIssue } from "./state/store.ts";
 import { now } from "./state/progress.ts";
-import { Profile, Settings, timeLabel } from "./pages/Profile.tsx";
+import { timeLabel } from "./state/timeLabel.ts";
 import {
   Brand,
   AsciiCMark,
@@ -46,10 +46,21 @@ import {
   External,
   Done,
 } from "./components/shared.tsx";
-import { ConceptLab } from "./components/ConceptLab.tsx";
-import { InteractiveLesson } from "./components/InteractiveLesson.tsx";
+
 import { SiteStatus } from "./components/SiteStatus.tsx";
 
+const ConceptLab = lazy(() =>
+  import("./components/ConceptLab.tsx").then((m) => ({ default: m.ConceptLab })),
+);
+const InteractiveLesson = lazy(() =>
+  import("./components/InteractiveLesson.tsx").then((m) => ({ default: m.InteractiveLesson })),
+);
+const Profile = lazy(() =>
+  import("./pages/Profile.tsx").then((m) => ({ default: m.Profile })),
+);
+const Settings = lazy(() =>
+  import("./pages/Profile.tsx").then((m) => ({ default: m.Settings })),
+);
 const nav = [
   { route: "path", label: "Learning path", icon: GitBranch },
   { route: "practice", label: "Practice library", icon: Code2 },
@@ -272,6 +283,7 @@ export default function App() {
           </div>
         )}
         <main id="main-content" tabIndex={-1}>
+          <Suspense fallback={<p role="status">{t("Loading…")}</p>}>
           {page === "path" ? (
             <LearningPath key={route} chapterId={route.slice(5)} />
           ) : route === "practice" ? (
@@ -293,6 +305,7 @@ export default function App() {
               </a>
             </div>
           )}
+          </Suspense>
         </main>
         <footer className="site-footer">
           <span>

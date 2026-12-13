@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import { BookOpen, Check, Code2, Compass, Crown, LockKeyhole, Star } from "lucide-react";
 import type { Chapter, Exercise } from "../data/curriculum.ts";
 import {
@@ -96,15 +96,15 @@ export function ChapterTrail({
     course: { goldFor },
   } = useLanguage();
   const progress = useProgress();
-  const core = items.filter((item) => item.kind === "core" && !item.finale);
-  const sides = items.filter((item) => item.kind === "optional");
-  const finale = items.find((item) => item.finale && item.kind === "core");
-  const world = buildAsciiWorld(
-    chapter.id,
-    core.map((item) => item.id),
-    sides.map((item) => item.id),
-    finale?.id,
-  );
+  const { world, terrain } = useMemo(() => {
+    const world = buildAsciiWorld(
+      chapter.id,
+      items.filter((e) => e.kind === "core" && !e.finale).map((e) => e.id),
+      items.filter((e) => e.kind === "optional").map((e) => e.id),
+      items.find((e) => e.finale && e.kind === "core")?.id,
+    );
+    return { world, terrain: terrainRows(world.tiles) };
+  }, [chapter.id, items]);
   const exercises = new Map(items.map((item) => [item.id, item]));
   const entries = world.markers.map((marker): MapEntry => {
     if (marker.kind === "lesson") {
@@ -201,7 +201,7 @@ export function ChapterTrail({
             <span className="chapter-map-region-subtitle">{chapter.title}</span>
           </header>
           <div className="chapter-map-board" style={{ width: world.width + "ch", height: (world.height * 18) + "px" }}>
-            <pre className="ascii-map-grid" aria-hidden="true">{terrainRows(world.tiles)}</pre>
+            <pre className="ascii-map-grid" aria-hidden="true">{terrain}</pre>
             {entries.map((entry) => <CircleMarker key={entry.marker.key} entry={entry} />)}
           </div>
         </nav>

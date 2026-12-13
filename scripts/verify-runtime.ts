@@ -7,6 +7,10 @@ const { exercises, chapters } = JSON.parse(
 const solutions = JSON.parse(
   await readFile("tests/fixtures/solutions.json", "utf8"),
 );
+for (const pack of ["expansion-1","expansion-2","expansion-3","expansion-4","expansion-5","chapter-finales","map-extras"]) {
+  exercises.push(...JSON.parse(await readFile("src/data/" + pack + ".json", "utf8")));
+  Object.assign(solutions, JSON.parse(await readFile("tests/fixtures/" + pack + "-solutions.json", "utf8")));
+}
 const engine = new CEngine(
   async (name) => new Uint8Array(await readFile("public/runtime/" + name)),
 );
@@ -19,6 +23,8 @@ for (const exercise of exercises) {
   if (result.error || result.results.length !== exercise.tests.length)
     throw new Error(`${exercise.id}: ${result.error} ${result.diagnostics}`);
   result.results.forEach((actual, i) => {
+    if (actual.durationMs === undefined || !Number.isFinite(actual.durationMs) || actual.durationMs < 0)
+      throw new Error("Missing execution duration for " + exercise.id);
     if (
       actual.exitCode !== 0 ||
       !matchesOutput(actual.stdout, exercise.tests[i].output, exercise.tests[i].comparison)

@@ -124,6 +124,15 @@ function catalogue(
   exercises: Exercise[],
   projectsInLanguage: typeof projects,
 ) {
+  // Stable chapter slices let the map reuse its terrain across progress updates.
+  const groups = new Map<string, Exercise[]>();
+  const variants = new Map<string, Exercise>();
+  const tasks = new Map(exercises.map((e) => [e.id, e]));
+  for (const task of exercises) {
+    if (!groups.has(task.chapter)) groups.set(task.chapter, []);
+    groups.get(task.chapter)!.push(task);
+    if (task.base) variants.set(task.base, task);
+  }
   return {
     chapters,
     exercises,
@@ -131,9 +140,9 @@ function catalogue(
     projects: projectsInLanguage,
     coreTotal: exercises.filter((e) => e.kind === "core").length,
     goldTotal: exercises.filter((e) => e.kind === "gold").length,
-    goldFor: (id: string) => exercises.find((e) => e.base === id),
-    byChapter: (id: string) => exercises.filter((e) => e.chapter === id),
-    getExercise: (id: string) => exercises.find((e) => e.id === id),
+    goldFor: (id: string) => variants.get(id),
+    byChapter: (id: string) => groups.get(id) ?? [],
+    getExercise: (id: string) => tasks.get(id),
     getChapter: (id: string) => chapters.find((c) => c.id === id),
   };
 }
