@@ -1,0 +1,130 @@
+{
+  "coin-change-gold": {
+    "sourceInstructions": 16,
+    "workUnits": 40
+  },
+  "times-table": {
+    "sourceInstructions": 8,
+    "workUnits": 20
+  },
+  "times-table-gold": {
+    "sourceInstructions": 10,
+    "workUnits": 22
+  },
+  "first-threshold": {
+    "sourceInstructions": 18,
+    "workUnits": 42
+  },
+  "first-threshold-gold": {
+    "sourceInstructions": 20,
+    "workUnits": 44
+  },
+  "rotate-right": {
+    "sourceInstructions": 15,
+    "workUnits": 39
+  },
+  "rotate-right-gold": {
+    "sourceInstructions": 17,
+    "workUnits": 41
+  },
+  "vowel-scanner": {
+    "sourceInstructions": 12,
+    "workUnits": 24
+  },
+  "vowel-scanner-gold": {
+    "sourceInstructions": 13,
+    "workUnits": 25
+  },
+  "heap-reverse": {
+    "sourceInstructions": 19,
+    "workUnits": 43
+  },
+  "heap-reverse-gold": {
+    "sourceInstructions": 34,
+    "workUnits": 70
+  },
+  "triangular-helper": {
+    "sourceInstructions": 11,
+    "workUnits": 23
+  },
+  "triangular-helper-gold": {
+    "sourceInstructions": 17,
+    "workUnits": 41
+  },
+  "pointer-summation": {
+    "sourceInstructions": 14,
+    "workUnits": 38
+  },
+  "pointer-summation-gold": {
+    "sourceInstructions": 21,
+    "workUnits": 45
+  },
+  "palindrome-word": {
+    "sourceInstructions": 12,
+    "workUnits": 24
+  },
+  "student-top": {
+    "sourceInstructions": 18,
+    "workUnits": 42
+  },
+  "student-top-gold": {
+    "sourceInstructions": 18,
+    "workUnits": 30
+  },
+  "heap-positives": {
+    "sourceInstructions": 17,
+    "workUnits": 29
+  },
+  "heap-positives-gold": {
+    "sourceInstructions": 33,
+    "workUnits": 69
+  },
+  "lcg-checkpoint": {
+    "sourceInstructions": 9,
+    "workUnits": 21
+  },
+  "lcg-checkpoint-gold": {
+    "sourceInstructions": 12,
+    "workUnits": 24
+  },
+  "file-first-last": {
+    "sourceInstructions": 27,
+    "workUnits": 51
+  },
+  "file-first-last-gold": {
+    "sourceInstructions": 41,
+    "workUnits": 77
+  },
+  "command-stack": {
+    "sourceInstructions": 16,
+    "workUnits": 28
+  },
+  "command-stack-gold": {
+    "sourceInstructions": 20,
+    "workUnits": 32
+  },
+  "deterministic-dice": {
+    "sourceInstructions": 10,
+    "workUnits": 22
+  },
+  "deterministic-dice-gold": {
+    "sourceInstructions": 17,
+    "workUnits": 41
+  },
+  "file-positive-count": {
+    "sourceInstructions": 24,
+    "workUnits": 48
+  },
+  "file-positive-count-gold": {
+    "sourceInstructions": 39,
+    "workUnits": 75
+  },
+  "circular-queue": {
+    "sourceInstructions": 19,
+    "workUnits": 31
+  },
+  "circular-queue-gold": {
+    "sourceInstructions": 23,
+    "workUnits": 35
+  }
+}

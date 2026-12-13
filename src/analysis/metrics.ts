@@ -1,9 +1,12 @@
 // Lightweight, deterministic classroom comparison — NOT a C interpreter or instruction profiler.
-export interface SourceMetrics { sourceInstructions: number; workUnits: number }
+export interface SourceMetrics { sourceInstructions: number; workUnits: number; complexity?: number }
 export interface MetricSample extends SourceMetrics { timeMs: number; recordedAt: string }
 export interface ChallengeComparison {
   first: MetricSample;
   latest: MetricSample;
+  /** Up to seven earlier verified submissions, oldest first. */
+  previous?: MetricSample[];
+  lowestComplexity?: number;
   fastest: number;
   leastWork: number;
   shortest: number;
@@ -11,10 +14,13 @@ export interface ChallengeComparison {
 }
 export const analyzeSource: (files: Record<string, string>) => SourceMetrics = function analyze(files) {
   const sources=Object.entries(files).filter(([name])=>/\.(?:c|h)$/.test(name)).map(([,s])=>s);
-  let sourceInstructions=0,workUnits=0;
+  let sourceInstructions=0,workUnits=0,complexity=1;
   for (let source of sources) {
     source=source.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,match=>match[0]==='"'||match[0]==="'" ? '""' : ' ');
     source=source.replace(/^\s*#.*$/gm," ");
+    // A structural score across all source files, separate from loop-weighted
+    // work. A do/while contributes just its while test. Older saves lack it.
+    complexity += source.match(/\b(?:if|for|while|case)\b|&&|\|\||\?/g)?.length ?? 0;
     const tokens=source.match(/[A-Za-z_]\w*|\d+|<=|>=|==|!=|\+\+|--|[{}();<>+\-=!&|[\],]/g)||[];
     const factors=[1];let pending=1,parens=0;
     const current=()=>factors[factors.length-1];
@@ -41,7 +47,7 @@ export const analyzeSource: (files: Record<string, string>) => SourceMetrics = f
       else if(t===";"&&parens===0){sourceInstructions++;workUnits+=Math.min(1_000_000,current()*pending);pending=1;}
     }
   }
-  return {sourceInstructions:Math.min(100000,sourceInstructions),workUnits:Math.min(100000000,Math.round(workUnits))};
+  return {complexity:Math.min(1_000_000, complexity),sourceInstructions:Math.min(100000,sourceInstructions),workUnits:Math.min(100000000,Math.round(workUnits))};
 };
 
 /** The platform's two medals are device-independent. */

@@ -27,7 +27,8 @@ import {
   LoaderCircle,
 } from "lucide-react";
 import { CodeEditor } from "../components/CodeEditor.tsx";
-import { ChallengeMetrics, TinyMedals } from "../components/ChallengeMetrics.tsx";
+import { ChallengeMetrics } from "../components/ChallengeMetrics.tsx";
+import { TinyMedals } from "../components/TinyMedals.tsx";
 import { useChapterHints } from "../data/useChapterHints.ts";
 import { analyzeSource } from "../analysis/metrics.ts";
 import { Badge, Modal, go, External, download as downloadFile, AsciiCMark } from "../components/shared.tsx";

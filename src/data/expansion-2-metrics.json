@@ -1,42 +1,52 @@
 {
   "clamp-helper": {
+    "complexity": 4,
     "sourceInstructions": 10,
     "workUnits": 10
   },
   "clamp-helper-gold": {
+    "complexity": 4,
     "sourceInstructions": 11,
     "workUnits": 11
   },
   "compare-swap": {
+    "complexity": 3,
     "sourceInstructions": 10,
     "workUnits": 10
   },
   "compare-swap-gold": {
+    "complexity": 3,
     "sourceInstructions": 12,
     "workUnits": 12
   },
   "vowel-scanner": {
-    "sourceInstructions": 12,
-    "workUnits": 24
+    "complexity": 8,
+    "sourceInstructions": 10,
+    "workUnits": 43
   },
   "vowel-scanner-gold": {
-    "sourceInstructions": 13,
-    "workUnits": 25
+    "complexity": 8,
+    "sourceInstructions": 11,
+    "workUnits": 55
   },
   "point-manhattan": {
+    "complexity": 2,
     "sourceInstructions": 7,
     "workUnits": 7
   },
   "point-manhattan-gold": {
+    "complexity": 2,
     "sourceInstructions": 8,
     "workUnits": 8
   },
   "heap-reverse": {
-    "sourceInstructions": 19,
-    "workUnits": 43
+    "complexity": 7,
+    "sourceInstructions": 15,
+    "workUnits": 48
   },
   "heap-reverse-gold": {
-    "sourceInstructions": 34,
-    "workUnits": 70
+    "complexity": 12,
+    "sourceInstructions": 28,
+    "workUnits": 83
   }
 }

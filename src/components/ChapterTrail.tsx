@@ -7,7 +7,7 @@ import {
   type MapTile,
 } from "../data/asciiMap.ts";
 import { useLanguage } from "../i18n/Language.tsx";
-import { TinyMedals } from "./ChallengeMetrics.tsx";
+import { TinyMedals } from "./TinyMedals.tsx";
 import { lockedBy } from "../state/path.ts";
 import { useProgress } from "../state/store.ts";
 

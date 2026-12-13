@@ -1,42 +1,52 @@
 {
   "square-module": {
+    "complexity": 2,
     "sourceInstructions": 7,
     "workUnits": 7
   },
   "square-module-gold": {
+    "complexity": 2,
     "sourceInstructions": 9,
     "workUnits": 9
   },
   "lcg-checkpoint": {
-    "sourceInstructions": 9,
-    "workUnits": 21
+    "complexity": 3,
+    "sourceInstructions": 7,
+    "workUnits": 18
   },
   "lcg-checkpoint-gold": {
-    "sourceInstructions": 12,
-    "workUnits": 24
+    "complexity": 4,
+    "sourceInstructions": 10,
+    "workUnits": 54
   },
   "file-first-last": {
-    "sourceInstructions": 27,
-    "workUnits": 51
+    "complexity": 9,
+    "sourceInstructions": 25,
+    "workUnits": 113
   },
   "file-first-last-gold": {
-    "sourceInstructions": 41,
-    "workUnits": 77
+    "complexity": 14,
+    "sourceInstructions": 37,
+    "workUnits": 169
   },
   "recursive-sum": {
+    "complexity": 3,
     "sourceInstructions": 8,
     "workUnits": 8
   },
   "recursive-sum-gold": {
+    "complexity": 4,
     "sourceInstructions": 11,
     "workUnits": 11
   },
   "command-stack": {
-    "sourceInstructions": 16,
-    "workUnits": 28
+    "complexity": 7,
+    "sourceInstructions": 14,
+    "workUnits": 91
   },
   "command-stack-gold": {
-    "sourceInstructions": 20,
-    "workUnits": 32
+    "complexity": 9,
+    "sourceInstructions": 18,
+    "workUnits": 139
   }
 }

@@ -1,161 +1,201 @@
 {
   "final-first-programs": {
+    "complexity": 3,
     "sourceInstructions": 9,
     "workUnits": 9
   },
   "final-first-programs-gold": {
+    "complexity": 3,
     "sourceInstructions": 9,
     "workUnits": 9
   },
   "final-variables": {
+    "complexity": 3,
     "sourceInstructions": 10,
     "workUnits": 10
   },
   "final-variables-gold": {
+    "complexity": 3,
     "sourceInstructions": 10,
     "workUnits": 10
   },
   "final-decisions": {
+    "complexity": 12,
     "sourceInstructions": 11,
     "workUnits": 11
   },
   "final-decisions-gold": {
+    "complexity": 12,
     "sourceInstructions": 11,
     "workUnits": 11
   },
   "final-loops": {
+    "complexity": 9,
     "sourceInstructions": 19,
     "workUnits": 129
   },
   "final-loops-gold": {
+    "complexity": 9,
     "sourceInstructions": 19,
     "workUnits": 129
   },
   "final-arrays": {
+    "complexity": 9,
     "sourceInstructions": 22,
     "workUnits": 121
   },
   "final-arrays-gold": {
+    "complexity": 9,
     "sourceInstructions": 22,
     "workUnits": 121
   },
   "final-functions": {
+    "complexity": 8,
     "sourceInstructions": 30,
     "workUnits": 30
   },
   "final-functions-gold": {
+    "complexity": 8,
     "sourceInstructions": 30,
     "workUnits": 30
   },
   "final-pointers": {
+    "complexity": 7,
     "sourceInstructions": 23,
     "workUnits": 23
   },
   "final-pointers-gold": {
+    "complexity": 7,
     "sourceInstructions": 23,
     "workUnits": 23
   },
   "final-strings": {
+    "complexity": 18,
     "sourceInstructions": 19,
     "workUnits": 118
   },
   "final-strings-gold": {
+    "complexity": 18,
     "sourceInstructions": 19,
     "workUnits": 118
   },
   "final-structures": {
+    "complexity": 14,
     "sourceInstructions": 22,
     "workUnits": 110
   },
   "final-structures-gold": {
+    "complexity": 14,
     "sourceInstructions": 22,
     "workUnits": 110
   },
   "final-dynamic-memory": {
+    "complexity": 12,
     "sourceInstructions": 35,
     "workUnits": 134
   },
   "final-dynamic-memory-gold": {
+    "complexity": 12,
     "sourceInstructions": 35,
     "workUnits": 134
   },
   "final-modular": {
+    "complexity": 6,
     "sourceInstructions": 17,
     "workUnits": 17
   },
   "final-modular-gold": {
+    "complexity": 6,
     "sourceInstructions": 17,
     "workUnits": 17
   },
   "final-randomness": {
+    "complexity": 8,
     "sourceInstructions": 20,
     "workUnits": 141
   },
   "final-randomness-gold": {
+    "complexity": 8,
     "sourceInstructions": 20,
     "workUnits": 141
   },
   "final-files": {
+    "complexity": 13,
     "sourceInstructions": 41,
     "workUnits": 151
   },
   "final-files-gold": {
+    "complexity": 13,
     "sourceInstructions": 41,
     "workUnits": 151
   },
   "final-recursion": {
+    "complexity": 5,
     "sourceInstructions": 12,
     "workUnits": 12
   },
   "final-recursion-gold": {
+    "complexity": 5,
     "sourceInstructions": 12,
     "workUnits": 12
   },
   "final-data-structures": {
+    "complexity": 10,
     "sourceInstructions": 26,
     "workUnits": 224
   },
   "final-data-structures-gold": {
+    "complexity": 10,
     "sourceInstructions": 26,
     "workUnits": 224
   },
   "itinerary-clock": {
+    "complexity": 2,
     "sourceInstructions": 9,
     "workUnits": 9
   },
   "itinerary-clock-gold": {
+    "complexity": 2,
     "sourceInstructions": 9,
     "workUnits": 9
   },
   "collatz-trail": {
+    "complexity": 5,
     "sourceInstructions": 14,
     "workUnits": 58
   },
   "collatz-trail-gold": {
+    "complexity": 5,
     "sourceInstructions": 14,
     "workUnits": 58
   },
   "text-tile": {
+    "complexity": 8,
     "sourceInstructions": 9,
     "workUnits": 317
   },
   "text-tile-gold": {
+    "complexity": 8,
     "sourceInstructions": 9,
     "workUnits": 317
   },
   "adjacent-readings": {
+    "complexity": 7,
     "sourceInstructions": 19,
     "workUnits": 96
   },
   "adjacent-readings-gold": {
+    "complexity": 7,
     "sourceInstructions": 19,
     "workUnits": 96
   },
   "case-swaps": {
+    "complexity": 7,
     "sourceInstructions": 10,
     "workUnits": 54
   },
   "case-swaps-gold": {
+    "complexity": 7,
     "sourceInstructions": 10,
     "workUnits": 54
   }
