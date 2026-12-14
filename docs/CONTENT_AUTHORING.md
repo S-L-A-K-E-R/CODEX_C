@@ -1,6 +1,6 @@
 # Authoring and reviewing teaching content
 
-The catalogue now contains 15 chapters and 190 exercises, plus three open project briefs. Its purpose is to establish the teaching format and complete technical path. Each chapter retains three regular core tasks, one cumulative finale, and two or more optional side quests. Every base task has a gold extension. Some maps have more branches, so chapters now contain 12, 14, or 16 exercises including gold versions support additional practice beyond the initial prototype.
+The catalogue contains 200 exercises across 15 chapters, plus three open projects. Each chapter offers three regular core tasks, a cumulative finale and at least two optional side quests. Each core and optional task unlocks its own gold extension.
 
 ## Files to change
 

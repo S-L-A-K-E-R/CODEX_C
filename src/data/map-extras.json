@@ -343,5 +343,497 @@
     "minutes": 25,
     "base": "case-swaps",
     "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
+  },
+  {
+    "id": "shared-room",
+    "chapter": "decisions",
+    "title": "Can both clubs meet?",
+    "kind": "optional",
+    "brief": "Two clubs book the same room from a to b and from c to d. Decide whether they share at least one minute. A booking ends just before its end minute.",
+    "input": "Four integers a b c d in minutes since midnight, with 0 ≤ a < b ≤ 1440 and 0 ≤ c < d ≤ 1440.",
+    "output": "Print OVERLAP or CLEAR on one line.",
+    "tests": [
+      {
+        "label": "Example",
+        "input": "60 90 75 110\n",
+        "output": "OVERLAP\n"
+      },
+      {
+        "label": "Case 2",
+        "input": "20 30 30 40\n",
+        "output": "CLEAR\n"
+      },
+      {
+        "label": "Case 3",
+        "input": "50 60 10 20\n",
+        "output": "CLEAR\n"
+      },
+      {
+        "label": "Case 4",
+        "input": "120 180 130 140\n",
+        "output": "OVERLAP\n"
+      },
+      {
+        "label": "Case 5",
+        "input": "0 1440 0 1440\n",
+        "output": "OVERLAP\n"
+      },
+      {
+        "label": "Case 6",
+        "input": "90 110 75 95\n",
+        "output": "OVERLAP\n"
+      }
+    ],
+    "starter": {
+      "main.c": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c, d;\n    if (scanf(\"%d%d%d%d\", &a, &b, &c, &d) != 4) return 1;\n    return 0;\n}\n"
+    },
+    "minutes": 15,
+    "base": null,
+    "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
+  },
+  {
+    "id": "shared-room-gold",
+    "chapter": "decisions",
+    "title": "How long is the room shared?",
+    "kind": "gold",
+    "brief": "Report the start and duration of the shared part of the bookings [a,b) and [c,d). If they share no minute, print NONE.",
+    "input": "Four integers a b c d in minutes since midnight, with 0 ≤ a < b ≤ 1440 and 0 ≤ c < d ≤ 1440.",
+    "output": "Print the first shared minute and the number of shared minutes, separated by one space, or NONE.",
+    "tests": [
+      {
+        "label": "Example",
+        "input": "60 90 75 110\n",
+        "output": "75 15\n"
+      },
+      {
+        "label": "Case 2",
+        "input": "20 30 30 40\n",
+        "output": "NONE\n"
+      },
+      {
+        "label": "Case 3",
+        "input": "50 60 10 20\n",
+        "output": "NONE\n"
+      },
+      {
+        "label": "Case 4",
+        "input": "120 180 130 140\n",
+        "output": "130 10\n"
+      },
+      {
+        "label": "Case 5",
+        "input": "0 1440 0 1440\n",
+        "output": "0 1440\n"
+      },
+      {
+        "label": "Case 6",
+        "input": "90 110 75 95\n",
+        "output": "90 5\n"
+      }
+    ],
+    "starter": {
+      "main.c": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c, d;\n    if (scanf(\"%d%d%d%d\", &a, &b, &c, &d) != 4) return 1;\n    return 0;\n}\n"
+    },
+    "minutes": 25,
+    "base": "shared-room",
+    "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
+  },
+  {
+    "id": "beacon-streak",
+    "chapter": "loops",
+    "title": "The beacon stayed on",
+    "kind": "optional",
+    "brief": "Each sample is 1 when a beacon is on and 0 when it is off. Find its longest uninterrupted run of on samples.",
+    "input": "An integer n (1–40), then n integers, each 0 or 1. Positions start at 1.",
+    "output": "Print the longest run length, or 0 if all samples are off.",
+    "tests": [
+      {
+        "label": "Example",
+        "input": "8\n1 1 0 1 1 1 0 1\n",
+        "output": "3\n"
+      },
+      {
+        "label": "Case 2",
+        "input": "1\n0\n",
+        "output": "0\n"
+      },
+      {
+        "label": "Case 3",
+        "input": "1\n1\n",
+        "output": "1\n"
+      },
+      {
+        "label": "Case 4",
+        "input": "5\n0 0 1 1 1\n",
+        "output": "3\n"
+      },
+      {
+        "label": "Case 5",
+        "input": "6\n1 1 0 0 1 1\n",
+        "output": "2\n"
+      },
+      {
+        "label": "Case 6",
+        "input": "5\n1 1 1 1 1\n",
+        "output": "5\n"
+      }
+    ],
+    "starter": {
+      "main.c": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    return 0;\n}\n"
+    },
+    "minutes": 15,
+    "base": null,
+    "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
+  },
+  {
+    "id": "beacon-streak-gold",
+    "chapter": "loops",
+    "title": "When did the longest streak start?",
+    "kind": "gold",
+    "brief": "Find the earliest longest run of 1s in the beacon samples. Report its starting position as well as its length.",
+    "input": "An integer n (1–40), then n integers, each 0 or 1. Positions start at 1.",
+    "output": "Print start length. Print 0 0 when there are no 1s.",
+    "tests": [
+      {
+        "label": "Example",
+        "input": "8\n1 1 0 1 1 1 0 1\n",
+        "output": "4 3\n"
+      },
+      {
+        "label": "Case 2",
+        "input": "1\n0\n",
+        "output": "0 0\n"
+      },
+      {
+        "label": "Case 3",
+        "input": "1\n1\n",
+        "output": "1 1\n"
+      },
+      {
+        "label": "Case 4",
+        "input": "5\n0 0 1 1 1\n",
+        "output": "3 3\n"
+      },
+      {
+        "label": "Case 5",
+        "input": "6\n1 1 0 0 1 1\n",
+        "output": "1 2\n"
+      },
+      {
+        "label": "Case 6",
+        "input": "5\n1 1 1 1 1\n",
+        "output": "1 5\n"
+      }
+    ],
+    "starter": {
+      "main.c": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    return 0;\n}\n"
+    },
+    "minutes": 25,
+    "base": "beacon-streak",
+    "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/01_Variables_IF_Loops.pdf"
+  },
+  {
+    "id": "gallery-columns",
+    "chapter": "arrays",
+    "title": "Count visitors by gallery",
+    "kind": "optional",
+    "brief": "A museum records one row per day and one column per gallery. Add the visitor counts down each column and print one total per gallery.",
+    "input": "Two integers r and c (1–6 each), followed by r rows of c integer counts (0–20). Columns are numbered from 1.",
+    "output": "Print the column totals from left to right on one line, separated by single spaces.",
+    "tests": [
+      {
+        "label": "Example",
+        "input": "2 3\n1 3 0\n4 0 5\n",
+        "output": "5 3 5\n"
+      },
+      {
+        "label": "Case 2",
+        "input": "1 1\n0\n",
+        "output": "0\n"
+      },
+      {
+        "label": "Case 3",
+        "input": "3 1\n2\n7\n1\n",
+        "output": "10\n"
+      },
+      {
+        "label": "Case 4",
+        "input": "1 4\n0 2 4 8\n",
+        "output": "0 2 4 8\n"
+      },
+      {
+        "label": "Case 5",
+        "input": "2 3\n0 0 0\n0 0 0\n",
+        "output": "0 0 0\n"
+      },
+      {
+        "label": "Case 6",
+        "input": "3 2\n1 4\n2 3\n1 2\n",
+        "output": "4 9\n"
+      }
+    ],
+    "starter": {
+      "main.c": "#include <stdio.h>\n\nint main(void) {\n    int rows, cols;\n    if (scanf(\"%d%d\", &rows, &cols) != 2) return 1;\n    return 0;\n}\n"
+    },
+    "minutes": 15,
+    "base": null,
+    "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
+  },
+  {
+    "id": "gallery-columns-gold",
+    "chapter": "arrays",
+    "title": "Which gallery was busiest?",
+    "kind": "gold",
+    "brief": "Rank galleries by their column totals across all days. Report the first gallery with the highest total, its total and how many galleries tie for that total.",
+    "input": "Two integers r and c (1–6 each), followed by r rows of c integer counts (0–20). Columns are numbered from 1.",
+    "output": "Print three integers on one line: first gallery number, winning total, and number of tied galleries (including the first).",
+    "tests": [
+      {
+        "label": "Example",
+        "input": "2 3\n1 3 0\n4 0 5\n",
+        "output": "1 5 2\n"
+      },
+      {
+        "label": "Case 2",
+        "input": "1 1\n0\n",
+        "output": "1 0 1\n"
+      },
+      {
+        "label": "Case 3",
+        "input": "3 1\n2\n7\n1\n",
+        "output": "1 10 1\n"
+      },
+      {
+        "label": "Case 4",
+        "input": "1 4\n0 2 4 8\n",
+        "output": "4 8 1\n"
+      },
+      {
+        "label": "Case 5",
+        "input": "2 3\n0 0 0\n0 0 0\n",
+        "output": "1 0 3\n"
+      },
+      {
+        "label": "Case 6",
+        "input": "3 2\n1 4\n2 3\n1 2\n",
+        "output": "2 9 1\n"
+      }
+    ],
+    "starter": {
+      "main.c": "#include <stdio.h>\n\nint main(void) {\n    int rows, cols;\n    if (scanf(\"%d%d\", &rows, &cols) != 2) return 1;\n    return 0;\n}\n"
+    },
+    "minutes": 25,
+    "base": "gallery-columns",
+    "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/06_Sort-Search-Lists.pdf"
+  },
+  {
+    "id": "shelf-labels",
+    "chapter": "strings",
+    "title": "Do the shelf labels match?",
+    "kind": "optional",
+    "brief": "Compare two shelf labels character by character, including capitalization and every hyphen. Practise finding the end of a C string without string.h.",
+    "input": "Two space-separated shelf labels, each 1–30 ASCII letters or hyphens and containing at least one letter.",
+    "output": "Print SAME if the labels match exactly, otherwise DIFFERENT.",
+    "tests": [
+      {
+        "label": "Example",
+        "input": "AB-cd AB-cd\n",
+        "output": "SAME\n"
+      },
+      {
+        "label": "Case 2",
+        "input": "ABC ABc\n",
+        "output": "DIFFERENT\n"
+      },
+      {
+        "label": "Case 3",
+        "input": "a ab\n",
+        "output": "DIFFERENT\n"
+      },
+      {
+        "label": "Case 4",
+        "input": "A-B ab\n",
+        "output": "DIFFERENT\n"
+      },
+      {
+        "label": "Case 5",
+        "input": "ab--C -ABC-\n",
+        "output": "DIFFERENT\n"
+      },
+      {
+        "label": "Case 6",
+        "input": "a-b a-c\n",
+        "output": "DIFFERENT\n"
+      },
+      {
+        "label": "Case 7",
+        "input": "a ab-\n",
+        "output": "DIFFERENT\n"
+      },
+      {
+        "label": "Case 8",
+        "input": "-A- A\n",
+        "output": "DIFFERENT\n"
+      }
+    ],
+    "starter": {
+      "main.c": "#include <stdio.h>\n\nint main(void) {\n    char left[31], right[31];\n    if (scanf(\"%30s%30s\", left, right) != 2) return 1;\n    return 0;\n}\n"
+    },
+    "minutes": 15,
+    "base": null,
+    "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
+  },
+  {
+    "id": "shelf-labels-gold",
+    "chapter": "strings",
+    "title": "Match labels from two printers",
+    "kind": "gold",
+    "brief": "One printer inserts hyphens and uses mixed case. Compare the sequence of letters after ignoring every hyphen and treating upper- and lowercase letters as equal.",
+    "input": "Two space-separated shelf labels, each 1–30 ASCII letters or hyphens and containing at least one letter.",
+    "output": "Print SAME if the remaining letters match in order, otherwise DIFFERENT.",
+    "tests": [
+      {
+        "label": "Example",
+        "input": "AB-cd AB-cd\n",
+        "output": "SAME\n"
+      },
+      {
+        "label": "Case 2",
+        "input": "ABC ABc\n",
+        "output": "SAME\n"
+      },
+      {
+        "label": "Case 3",
+        "input": "a ab\n",
+        "output": "DIFFERENT\n"
+      },
+      {
+        "label": "Case 4",
+        "input": "A-B ab\n",
+        "output": "SAME\n"
+      },
+      {
+        "label": "Case 5",
+        "input": "ab--C -ABC-\n",
+        "output": "SAME\n"
+      },
+      {
+        "label": "Case 6",
+        "input": "a-b a-c\n",
+        "output": "DIFFERENT\n"
+      },
+      {
+        "label": "Case 7",
+        "input": "a ab-\n",
+        "output": "DIFFERENT\n"
+      },
+      {
+        "label": "Case 8",
+        "input": "-A- A\n",
+        "output": "SAME\n"
+      }
+    ],
+    "starter": {
+      "main.c": "#include <stdio.h>\n\nint main(void) {\n    char left[31], right[31];\n    if (scanf(\"%30s%30s\", left, right) != 2) return 1;\n    return 0;\n}\n"
+    },
+    "minutes": 25,
+    "base": "shelf-labels",
+    "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/03_Pointers.pdf"
+  },
+  {
+    "id": "stock-ledger",
+    "chapter": "files",
+    "title": "Read the stock ledger",
+    "kind": "optional",
+    "brief": "Open ledger.txt and sum the changes for the requested bin. Other bins are interleaved in the same file.",
+    "input": "Standard input supplies a bin number (1–99). The provided ledger.txt contains pairs of integers: bin number and signed stock change, in chronological order.",
+    "output": "Print the signed total as a decimal integer (no leading +). A bin with no entries has total 0.",
+    "tests": [
+      {
+        "label": "Example",
+        "input": "1\n",
+        "output": "-2\n"
+      },
+      {
+        "label": "Case 2",
+        "input": "2\n",
+        "output": "6\n"
+      },
+      {
+        "label": "Case 3",
+        "input": "3\n",
+        "output": "0\n"
+      },
+      {
+        "label": "Case 4",
+        "input": "4\n",
+        "output": "-5\n"
+      },
+      {
+        "label": "Case 5",
+        "input": "5\n",
+        "output": "4\n"
+      },
+      {
+        "label": "Case 6",
+        "input": "99\n",
+        "output": "0\n"
+      }
+    ],
+    "starter": {
+      "main.c": "#include <stdio.h>\n\nint main(void) {\n    int wanted;\n    if (scanf(\"%d\", &wanted) != 1) return 1;\n    return 0;\n}\n",
+      "ledger.txt": "2 -3\n1 5\n2 1\n3 0\n1 -8\n2 8\n1 1\n4 -2\n4 -3\n5 4\n"
+    },
+    "minutes": 15,
+    "base": null,
+    "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/05_Files.pdf"
+  },
+  {
+    "id": "stock-ledger-gold",
+    "chapter": "files",
+    "title": "How much opening stock is needed?",
+    "kind": "gold",
+    "brief": "Replay one bin’s changes in file order. Find the smallest nonnegative opening stock that keeps its balance at or above zero after every change, then compute its closing stock.",
+    "input": "Standard input supplies a bin number (1–99). The provided ledger.txt contains pairs of integers: bin number and signed stock change, in chronological order.",
+    "output": "Print opening and closing stock separated by one space. For an absent bin, print 0 0.",
+    "tests": [
+      {
+        "label": "Example",
+        "input": "1\n",
+        "output": "3 1\n"
+      },
+      {
+        "label": "Case 2",
+        "input": "2\n",
+        "output": "3 9\n"
+      },
+      {
+        "label": "Case 3",
+        "input": "3\n",
+        "output": "0 0\n"
+      },
+      {
+        "label": "Case 4",
+        "input": "4\n",
+        "output": "5 0\n"
+      },
+      {
+        "label": "Case 5",
+        "input": "5\n",
+        "output": "0 4\n"
+      },
+      {
+        "label": "Case 6",
+        "input": "99\n",
+        "output": "0 0\n"
+      }
+    ],
+    "starter": {
+      "main.c": "#include <stdio.h>\n\nint main(void) {\n    int wanted;\n    if (scanf(\"%d\", &wanted) != 1) return 1;\n    return 0;\n}\n",
+      "ledger.txt": "2 -3\n1 5\n2 1\n3 0\n1 -8\n2 8\n1 1\n4 -2\n4 -3\n5 4\n"
+    },
+    "minutes": 25,
+    "base": "stock-ledger",
+    "reference": "https://github.com/S-L-A-K-E-R/C_courses/blob/main/EXERCISES/LAB_GENERAL/05_Files.pdf"
   }
 ]

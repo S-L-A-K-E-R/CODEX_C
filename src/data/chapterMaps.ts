@@ -71,9 +71,9 @@ export const CHAPTER_MAPS: Readonly<Record<string, ChapterMap>> = {
     sides: [
       [13, 17],
       [48, 18],
-      [61, 16],
+      [32, 4],
     ],
-    sideOrigins: [0, 2, 2],
+    sideOrigins: [0, 2, 1],
   },
   loops: {
     name: "THE WINDING RIVER",
@@ -89,8 +89,9 @@ export const CHAPTER_MAPS: Readonly<Record<string, ChapterMap>> = {
       [57, 17],
       [39, 20],
       [11, 17],
+      [30, 3],
     ],
-    sideOrigins: [0, 2, 1, 0],
+    sideOrigins: [0, 2, 1, 0, 1],
   },
   arrays: {
     name: "THE ISLAND CHAIN",
@@ -105,8 +106,9 @@ export const CHAPTER_MAPS: Readonly<Record<string, ChapterMap>> = {
       [18, 18],
       [53, 18],
       [38, 19],
+      [30, 3],
     ],
-    sideOrigins: [0, 2, 1],
+    sideOrigins: [0, 2, 1, 1],
   },
   functions: {
     name: "THE LIBRARY DISTRICT",
@@ -153,8 +155,9 @@ export const CHAPTER_MAPS: Readonly<Record<string, ChapterMap>> = {
       [22, 18],
       [52, 18],
       [40, 4],
+      [10, 20],
     ],
-    sideOrigins: [0, 2, 1],
+    sideOrigins: [0, 2, 1, 0],
   },
   structures: {
     name: "THE MARKET SQUARE",

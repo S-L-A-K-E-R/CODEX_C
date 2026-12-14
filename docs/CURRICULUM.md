@@ -4,7 +4,7 @@ This document defines the content direction for CODEX C. The initial content ban
 
 ## Initial content structure
 
-The 15 chapters each have a bilingual lesson, three core exercises, two optional exercises and a gold version of each exercise. The catalogue contains 150 challenges.
+The 15 bilingual chapters contain 60 core exercises (including one finale per chapter), 40 optional exercises and 100 gold extensions. Optional practice includes comparing room bookings, measuring beacon streaks, summing gallery columns, matching shelf labels and replaying a stock ledger.
 
 | Stage             | Chapters                                                         | Teaching emphasis                                                                 |
 | ----------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------- |

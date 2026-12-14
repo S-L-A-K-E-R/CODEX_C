@@ -58,5 +58,65 @@
     "brief": "Inverse la casse de toutes les lettres ASCII : minuscules vers majuscules et majuscules vers minuscules. Ne modifie pas les chiffres.",
     "input": "Le même mot.",
     "output": "text=TRANSFORMED (casse inversée)."
+  },
+  "shared-room": {
+    "title": "Les clubs partagent-ils la salle ?",
+    "brief": "Deux clubs réservent la salle de a à b et de c à d. Détermine s’ils ont au moins une minute en commun. La minute de fin est exclue.",
+    "input": "Quatre entiers a b c d en minutes depuis minuit, avec 0 ≤ a < b ≤ 1440 et 0 ≤ c < d ≤ 1440.",
+    "output": "Affiche OVERLAP ou CLEAR sur une ligne."
+  },
+  "shared-room-gold": {
+    "title": "Combien de temps en commun ?",
+    "brief": "Donne le début et la durée de la partie commune aux réservations [a,b) et [c,d). Si elles ne partagent aucune minute, affiche NONE.",
+    "input": "Quatre entiers a b c d en minutes depuis minuit, avec 0 ≤ a < b ≤ 1440 et 0 ≤ c < d ≤ 1440.",
+    "output": "Affiche la première minute commune et le nombre de minutes partagées, séparés par un espace, ou NONE."
+  },
+  "beacon-streak": {
+    "title": "La balise reste allumée",
+    "brief": "Chaque mesure vaut 1 si la balise est allumée et 0 si elle est éteinte. Trouve sa plus longue série de mesures allumées consécutives.",
+    "input": "Un entier n (1 à 40), puis n entiers égaux à 0 ou 1. Les positions commencent à 1.",
+    "output": "Affiche la longueur maximale, ou 0 si la balise reste éteinte."
+  },
+  "beacon-streak-gold": {
+    "title": "Quand la meilleure série commence-t-elle ?",
+    "brief": "Trouve la première des séries de 1 de longueur maximale. Donne sa position de départ et sa longueur.",
+    "input": "Un entier n (1 à 40), puis n entiers égaux à 0 ou 1. Les positions commencent à 1.",
+    "output": "Affiche début longueur. Affiche 0 0 si aucun 1 n’apparaît."
+  },
+  "gallery-columns": {
+    "title": "Compter les visiteurs par galerie",
+    "brief": "Un musée enregistre une ligne par jour et une colonne par galerie. Additionne les effectifs de chaque colonne et affiche un total par galerie.",
+    "input": "Deux entiers r et c (de 1 à 6), puis r lignes de c effectifs entiers (de 0 à 20). Les colonnes sont numérotées à partir de 1.",
+    "output": "Affiche les totaux des colonnes de gauche à droite sur une ligne, avec un espace entre eux."
+  },
+  "gallery-columns-gold": {
+    "title": "Quelle galerie arrive en tête ?",
+    "brief": "Compare les totaux des galeries sur tous les jours. Donne la première galerie en tête, son total et le nombre de galeries qui partagent ce total.",
+    "input": "Deux entiers r et c (de 1 à 6), puis r lignes de c effectifs entiers (de 0 à 20). Les colonnes sont numérotées à partir de 1.",
+    "output": "Affiche trois entiers sur une ligne : numéro de la première galerie en tête, total maximal et nombre de galeries ex æquo (première comprise)."
+  },
+  "shelf-labels": {
+    "title": "Les étiquettes sont-elles identiques ?",
+    "brief": "Compare deux étiquettes caractère par caractère, en tenant compte des majuscules et des tirets. Repère la fin des chaînes C sans string.h.",
+    "input": "Deux étiquettes séparées par une espace, de 1 à 30 caractères chacune (lettres ASCII ou tirets), avec au moins une lettre par étiquette.",
+    "output": "Affiche SAME si les étiquettes sont identiques, sinon DIFFERENT."
+  },
+  "shelf-labels-gold": {
+    "title": "Comparer deux imprimantes d’étiquettes",
+    "brief": "Une imprimante insère des tirets et mélange majuscules et minuscules. Compare les suites de lettres en ignorant tous les tirets et la casse.",
+    "input": "Deux étiquettes séparées par une espace, de 1 à 30 caractères chacune (lettres ASCII ou tirets), avec au moins une lettre par étiquette.",
+    "output": "Affiche SAME si les lettres restantes sont les mêmes dans le même ordre, sinon DIFFERENT."
+  },
+  "stock-ledger": {
+    "title": "Lire le journal des stocks",
+    "brief": "Ouvre ledger.txt et additionne les variations du casier demandé. Les mouvements de plusieurs casiers sont mélangés dans le fichier.",
+    "input": "L’entrée standard fournit un numéro de casier (1 à 99). Le fichier ledger.txt fourni contient des paires d’entiers dans l’ordre chronologique : numéro de casier et variation de stock signée.",
+    "output": "Affiche le total en décimal, sans signe + initial. Le total d’un casier absent vaut 0."
+  },
+  "stock-ledger-gold": {
+    "title": "Quel stock prévoir au départ ?",
+    "brief": "Rejoue les variations d’un casier dans l’ordre du fichier. Trouve le plus petit stock initial positif ou nul qui garantit un solde jamais négatif, puis calcule le stock final.",
+    "input": "L’entrée standard fournit un numéro de casier (1 à 99). Le fichier ledger.txt fourni contient des paires d’entiers dans l’ordre chronologique : numéro de casier et variation de stock signée.",
+    "output": "Affiche le stock initial et le stock final séparés par un espace. Pour un casier absent, affiche 0 0."
   }
 }

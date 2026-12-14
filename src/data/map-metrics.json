@@ -198,5 +198,55 @@
     "complexity": 7,
     "sourceInstructions": 10,
     "workUnits": 54
+  },
+  "shared-room": {
+    "complexity": 4,
+    "sourceInstructions": 5,
+    "workUnits": 5
+  },
+  "shared-room-gold": {
+    "complexity": 5,
+    "sourceInstructions": 9,
+    "workUnits": 9
+  },
+  "beacon-streak": {
+    "complexity": 6,
+    "sourceInstructions": 13,
+    "workUnits": 79
+  },
+  "beacon-streak-gold": {
+    "complexity": 6,
+    "sourceInstructions": 15,
+    "workUnits": 92
+  },
+  "gallery-columns": {
+    "complexity": 7,
+    "sourceInstructions": 16,
+    "workUnits": 632
+  },
+  "gallery-columns-gold": {
+    "complexity": 8,
+    "sourceInstructions": 19,
+    "workUnits": 657
+  },
+  "shelf-labels": {
+    "complexity": 5,
+    "sourceInstructions": 8,
+    "workUnits": 19
+  },
+  "shelf-labels-gold": {
+    "complexity": 11,
+    "sourceInstructions": 23,
+    "workUnits": 474
+  },
+  "stock-ledger": {
+    "complexity": 5,
+    "sourceInstructions": 13,
+    "workUnits": 35
+  },
+  "stock-ledger-gold": {
+    "complexity": 6,
+    "sourceInstructions": 16,
+    "workUnits": 71
   }
 }

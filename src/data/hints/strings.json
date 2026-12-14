@@ -166,5 +166,29 @@
       "```c\nif (c >= 'a' && c <= 'z') { /* ... */ }\nelse if (c >= 'A' && c <= 'Z') { /* ... */ }\n```\nDeux tests indépendants pourraient annuler la conversion. Quel chemin laisse un chiffre intact ?",
       "Inverse le décalage pour les majuscules et laisse les chiffres inchangés."
     ]
+  },
+  "shelf-labels": {
+    "en": [
+      "Compare letters at the same index and stop at the first difference. After a matching prefix, check whether both labels ended.",
+      "```c\nchar tag[] = \"AB\";\nchar end = tag[2];\n```\nWhat character sits just beyond B? Compare this with position 2 in ABC.",
+      "Use both a ab and ab a. A comparison that accepts one of these has mistaken a prefix for a complete match."
+    ],
+    "fr": [
+      "Compare les caractères de même indice et arrête-toi à la première différence. Après un préfixe commun, vérifie si les deux étiquettes sont terminées.",
+      "```c\nchar tag[] = \"AB\";\nchar end = tag[2];\n```\nQuel caractère se trouve juste après B ? Compare-le avec la position 2 dans ABC.",
+      "Teste a ab puis ab a. Si l’un est accepté, ton programme confond un préfixe avec une correspondance complète."
+    ]
+  },
+  "shelf-labels-gold": {
+    "en": [
+      "Use a separate read position for each label, or copy each normalized sequence into a new buffer. Hyphens do not consume a letter in the other label.",
+      "```c\nchar lower = 'G' - 'A' + 'a';\n```\nWhich characters can you transform this way? Think about lowercase letters and the end marker before applying it.",
+      "Try -A- and A, then -A- and AB. Ignore trailing hyphens before deciding whether both sequences have ended."
+    ],
+    "fr": [
+      "Utilise un indice de lecture par étiquette, ou copie les lettres normalisées dans deux nouveaux tableaux. Un tiret ne consomme aucune lettre de l’autre étiquette.",
+      "```c\nchar lower = 'G' - 'A' + 'a';\n```\nÀ quels caractères appliquer cette opération ? Pense aux minuscules et au marqueur de fin avant de la faire.",
+      "Teste -A- avec A, puis avec AB. Saute les tirets finaux avant de décider si les deux suites sont terminées."
+    ]
   }
 }
