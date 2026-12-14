@@ -6,6 +6,7 @@ CODEX C combines a guided learning path with short lessons, runnable examples, c
 
 ## Start here
 
+- Printable exercise catalog · [English](public/catalog/CODEX_C_Exercises_EN.pdf) · [Français](public/catalog/CODEX_C_Exercises_FR.pdf)
 - [Open the classroom preview](https://s-l-a-k-e-r.github.io/CODEX_C/)
 - [Complete product and teaching specification](docs/PRODUCT_SPECIFICATION.md)
 - [Architecture and runtime limits](docs/ARCHITECTURE.md)
