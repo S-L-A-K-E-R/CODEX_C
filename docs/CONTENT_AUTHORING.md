@@ -103,3 +103,7 @@ Add each exercise ID to `src/data/hints/<chapter-id>.json`. The workspace loads 
 The second string starts with a single fenced C block. For example, ``"```c\nprintf(\"Practice!\\n\");\n```\nWhich part appears on screen?"``. Keep the same C in both languages and localize the explanation. Use illustrative inputs or partial operations. Students should still have to complete the algorithm. The renderer treats the fragment as text, highlights it locally, and never executes it or inserts it into the editor.
 
 Check that the advice matches the actual comparator. The test suite rejects a missing translation or a duplicated sequence. There is no default hint fallback.
+
+## Printable exercise catalogs
+
+After changing an exercise, its hints or a project brief, run `python3 scripts/exercise-catalog.py` from the checkout and commit both PDFs in `public/catalog/`. The generator reads both published curricula through Vite. It needs `npm ci`, Python 3, ReportLab 4 and the DejaVu Sans and Sans Mono fonts. Use `--font-dir` to select their directory on another system. Students can download the edition for their current language from the practice page.

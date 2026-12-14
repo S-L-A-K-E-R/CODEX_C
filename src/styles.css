@@ -1152,6 +1152,12 @@ details[open] > summary {
   color: hsl(var(--theme-hue) 27% 49%);
   flex-shrink: 0;
 }
+.catalog-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
 .practice-filters {
   display: flex;
   gap: 12px;
