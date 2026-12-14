@@ -190,5 +190,29 @@
       "```c\nint edge = row == 0 || row == h - 1;\n```\nCeci couvre les bords horizontaux. Ajoute les tests sur les colonnes et essaie une largeur de 1.",
       "Affiche un point uniquement si aucune des quatre limites n’est atteinte."
     ]
+  },
+  "beacon-streak": {
+    "en": [
+      "Keep two counters on paper, one for the open streak and one for the longest streak so far. Which one survives a zero?",
+      "```c\nif (signal == 0) streak = 0;\n```\nTrace 1 0 1. What must the other branch do to streak each time it sees a 1?",
+      "Try a sequence ending in three ones. If the record changes only when you see zero, the final streak disappears."
+    ],
+    "fr": [
+      "Suis deux compteurs sur papier, l’un pour la série en cours et l’autre pour le record. Lequel survit à un zéro ?",
+      "```c\nif (signal == 0) streak = 0;\n```\nDéroule 1 0 1. Que doit faire l’autre branche avec streak quand elle lit un 1 ?",
+      "Essaie une suite qui finit par trois 1. Si tu actualises le record seulement sur un zéro, la dernière série disparaît."
+    ]
+  },
+  "beacon-streak-gold": {
+    "en": [
+      "Record a position at the moment a streak beats the previous record. On a tie, which streak was seen first?",
+      "```c\nint end = 7;\nint length = 3;\n```\nNumber these three samples on paper. Which calculation gives the first position from end and length?",
+      "Compare 1 1 0 1 1 and 0 0. Check both the tie rule and the special start for an empty record."
+    ],
+    "fr": [
+      "Note une position quand une série bat le record. En cas d’égalité, quelle série a été vue en premier ?",
+      "```c\nint end = 7;\nint length = 3;\n```\nNumérote ces trois mesures sur papier. Quel calcul donne la première position à partir de end et length ?",
+      "Compare 1 1 0 1 1 et 0 0. Vérifie le traitement des égalités et la position spéciale en l’absence de série."
+    ]
   }
 }

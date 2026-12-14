@@ -142,5 +142,29 @@
       "```c\nFILE *in = fopen(\"positives.txt\", \"r\");\nif (!in) return 1;\n```\nCommence cette lecture après fermeture du flux d’écriture filtré. Un fichier sans valeur positive doit laisser la nouvelle somme à zéro.",
       "Ferme puis rouvre ce fichier pour calculer positive_sum indépendamment du total."
     ]
+  },
+  "stock-ledger": {
+    "en": [
+      "Read the requested number from stdin once. Open the ledger for reading and take each pair from that file.",
+      "```c\nint fields = fscanf(ledger, \"%d%d\", &bin, &change);\n```\nWhich return value tells you that this row contains both numbers you need?",
+      "Bin 1 has three entries separated by other bins. Continue reading after a match, and close the handle when you finish."
+    ],
+    "fr": [
+      "Lis une seule fois le numéro demandé sur l’entrée standard. Ouvre le journal en lecture et lis chaque paire dans ce fichier.",
+      "```c\nint fields = fscanf(ledger, \"%d%d\", &bin, &change);\n```\nQuelle valeur de retour garantit que tu disposes des deux nombres de cette ligne ?",
+      "Le casier 1 apparaît trois fois, entre d’autres casiers. Poursuis la lecture après une correspondance et ferme le fichier à la fin."
+    ]
+  },
+  "stock-ledger-gold": {
+    "en": [
+      "First pretend the opening stock is zero. Track the balance after each matching row and the lowest balance seen, including the initial zero.",
+      "```c\nint balance = 0;\nbalance -= 4;\nbalance += 6;\n```\nThe balance finishes positive here. How many units would have been needed before the first change?",
+      "A positive last balance can hide an earlier shortage. Add the opening stock you found to the final running balance."
+    ],
+    "fr": [
+      "Commence avec un stock fictif de zéro. Suis le solde après chaque ligne du casier ainsi que le solde minimal atteint, zéro initial compris.",
+      "```c\nint balance = 0;\nbalance -= 4;\nbalance += 6;\n```\nLe solde finit positif ici. Combien d’unités aurait-il fallu avant la première variation ?",
+      "Un solde final positif peut masquer un manque antérieur. Ajoute le stock initial trouvé au dernier solde cumulé."
+    ]
   }
 }

@@ -166,5 +166,29 @@
       "```c\nint run = 1, best = 1;\nif (a[i] != a[i - 1]) run = 1;\n```\nUn changement démarre une série de longueur 1. En cas d’égalité, prolonge la série et compte séparément une paire de plus.",
       "Compare la longueur au record après chaque paire, sans remettre le total des paires à zéro."
     ]
+  },
+  "gallery-columns": {
+    "en": [
+      "Draw a small rectangle. Give each column its own total below the last row. Which total receives the second value of each row?",
+      "```c\nint totals[6] = {0};\nint col = 1;\ntotals[col] += 4;\n```\nWhich gallery changed? Track this same cell again when the next row arrives.",
+      "Try a three-row, one-column grid. It must produce just one number. Put the output phase after reading the entire grid."
+    ],
+    "fr": [
+      "Dessine un petit rectangle et place un total sous chaque colonne. Quel total reçoit la deuxième valeur de chaque ligne ?",
+      "```c\nint totals[6] = {0};\nint col = 1;\ntotals[col] += 4;\n```\nQuelle galerie a changé ? Observe la même case à la lecture de la ligne suivante.",
+      "Essaie trois lignes et une colonne. Tu dois obtenir un seul nombre. Place l’affichage après la lecture de toute la grille."
+    ]
+  },
+  "gallery-columns-gold": {
+    "en": [
+      "Finish summing every column before comparing them. The largest single cell need not belong to the busiest gallery.",
+      "```c\nint winner = 0;\nint tied = 1;\n```\nIf the next gallery beats the leader, what happens to the ties you counted for the previous leader?",
+      "With totals 4 9 9, the first winning column has index 1 but gallery number 2. A row of zeros also has a winner."
+    ],
+    "fr": [
+      "Termine toutes les sommes avant de les comparer. La plus grande case isolée n’appartient pas forcément à la galerie en tête.",
+      "```c\nint winner = 0;\nint tied = 1;\n```\nSi la galerie suivante prend la tête, que deviennent les égalités comptées pour la précédente ?",
+      "Avec les totaux 4 9 9, la première colonne en tête a l’indice 1 et le numéro 2. Même une ligne de zéros a un gagnant."
+    ]
   }
 }

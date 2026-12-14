@@ -28,5 +28,37 @@
   },
   "case-swaps-gold": {
     "main.c": "#include <stdio.h>\n#define GOLD 1\nint main(void) {\n    char text[31];\n    if (scanf(\"%30s\", text) != 1) return 1;\n    for (int i = 0; text[i] != '\\0'; i++) {\n        if (text[i] >= 'a' && text[i] <= 'z')\n            text[i] = (char)(text[i] - 'a' + 'A');\n#if GOLD\n        else if (text[i] >= 'A' && text[i] <= 'Z')\n            text[i] = (char)(text[i] - 'A' + 'a');\n#endif\n    }\n    printf(\"text=%s\\n\", text);\n    return 0;\n}\n"
+  },
+  "shared-room": {
+    "main.c": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c, d;\n    if (scanf(\"%d%d%d%d\", &a, &b, &c, &d) != 4) return 1;\n    puts(a < d && c < b ? \"OVERLAP\" : \"CLEAR\");\n    return 0;\n}\n"
+  },
+  "shared-room-gold": {
+    "main.c": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c, d;\n    if (scanf(\"%d%d%d%d\", &a, &b, &c, &d) != 4) return 1;\n    int start = a > c ? a : c;\n    int end = b < d ? b : d;\n    if (end > start) printf(\"%d %d\\n\", start, end - start);\n    else puts(\"NONE\");\n    return 0;\n}\n"
+  },
+  "beacon-streak": {
+    "main.c": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int streak = 0, longest = 0;\n    for (int position = 1; position <= n; ++position) {\n        int signal;\n        if (scanf(\"%d\", &signal) != 1) return 1;\n        streak = signal ? streak + 1 : 0;\n        if (streak > longest) longest = streak;\n    }\n    printf(\"%d\\n\", longest);\n    return 0;\n}\n"
+  },
+  "beacon-streak-gold": {
+    "main.c": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int streak = 0, longest = 0;\n    int start = 0;\n    for (int position = 1; position <= n; ++position) {\n        int signal;\n        if (scanf(\"%d\", &signal) != 1) return 1;\n        streak = signal ? streak + 1 : 0;\n        if (streak > longest) {\n            longest = streak;\n            start = position - streak + 1;\n        }\n    }\n    printf(\"%d %d\\n\", start, longest);\n    return 0;\n}\n"
+  },
+  "gallery-columns": {
+    "main.c": "#include <stdio.h>\n\nint main(void) {\n    int rows, cols;\n    if (scanf(\"%d%d\", &rows, &cols) != 2) return 1;\n    int totals[6] = {0};\n    for (int row = 0; row < rows; ++row) {\n        for (int col = 0; col < cols; ++col) {\n            int visitors;\n            if (scanf(\"%d\", &visitors) != 1) return 1;\n            totals[col] += visitors;\n        }\n    }\n    for (int col = 0; col < cols; ++col) {\n        if (col > 0) putchar(' ');\n        printf(\"%d\", totals[col]);\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+  },
+  "gallery-columns-gold": {
+    "main.c": "#include <stdio.h>\n\nint main(void) {\n    int rows, cols;\n    if (scanf(\"%d%d\", &rows, &cols) != 2) return 1;\n    int totals[6] = {0};\n    for (int row = 0; row < rows; ++row) {\n        for (int col = 0; col < cols; ++col) {\n            int visitors;\n            if (scanf(\"%d\", &visitors) != 1) return 1;\n            totals[col] += visitors;\n        }\n    }\n    int winner = 0, tied = 1;\n    for (int col = 1; col < cols; ++col) {\n        if (totals[col] > totals[winner]) {\n            winner = col;\n            tied = 1;\n        } else if (totals[col] == totals[winner]) {\n            ++tied;\n        }\n    }\n    printf(\"%d %d %d\\n\", winner + 1, totals[winner], tied);\n    return 0;\n}\n"
+  },
+  "shelf-labels": {
+    "main.c": "#include <stdio.h>\n\nint main(void) {\n    char left[31], right[31];\n    if (scanf(\"%30s%30s\", left, right) != 2) return 1;\n    int i = 0;\n    while (left[i] != '\\0' && left[i] == right[i]) ++i;\n    puts(left[i] == right[i] ? \"SAME\" : \"DIFFERENT\");\n    return 0;\n}\n"
+  },
+  "shelf-labels-gold": {
+    "main.c": "#include <stdio.h>\n\nint main(void) {\n    char left[31], right[31];\n    if (scanf(\"%30s%30s\", left, right) != 2) return 1;\n    int i = 0, j = 0;\n    for (;;) {\n        while (left[i] == '-') ++i;\n        while (right[j] == '-') ++j;\n        char a = left[i], b = right[j];\n        if (a >= 'A' && a <= 'Z') a = a - 'A' + 'a';\n        if (b >= 'A' && b <= 'Z') b = b - 'A' + 'a';\n        if (a != b) { puts(\"DIFFERENT\"); break; }\n        if (a == '\\0') { puts(\"SAME\"); break; }\n        ++i;\n        ++j;\n    }\n    return 0;\n}\n"
+  },
+  "stock-ledger": {
+    "main.c": "#include <stdio.h>\n\nint main(void) {\n    int wanted;\n    if (scanf(\"%d\", &wanted) != 1) return 1;\n    FILE *ledger = fopen(\"ledger.txt\", \"r\");\n    if (!ledger) return 1;\n    int bin, change, total = 0;\n    while (fscanf(ledger, \"%d%d\", &bin, &change) == 2) {\n        if (bin == wanted) total += change;\n    }\n    fclose(ledger);\n    printf(\"%d\\n\", total);\n    return 0;\n}\n",
+    "ledger.txt": "2 -3\n1 5\n2 1\n3 0\n1 -8\n2 8\n1 1\n4 -2\n4 -3\n5 4\n"
+  },
+  "stock-ledger-gold": {
+    "main.c": "#include <stdio.h>\n\nint main(void) {\n    int wanted;\n    if (scanf(\"%d\", &wanted) != 1) return 1;\n    FILE *ledger = fopen(\"ledger.txt\", \"r\");\n    if (!ledger) return 1;\n    int bin, change, balance = 0, minimum = 0;\n    while (fscanf(ledger, \"%d%d\", &bin, &change) == 2) {\n        if (bin != wanted) continue;\n        balance += change;\n        if (balance < minimum) minimum = balance;\n    }\n    fclose(ledger);\n    printf(\"%d %d\\n\", -minimum, balance - minimum);\n    return 0;\n}\n",
+    "ledger.txt": "2 -3\n1 5\n2 1\n3 0\n1 -8\n2 8\n1 1\n4 -2\n4 -3\n5 4\n"
   }
 }

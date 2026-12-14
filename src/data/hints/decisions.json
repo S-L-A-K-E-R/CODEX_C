@@ -142,5 +142,29 @@
       "```c\nint weekday = day >= 1 && day <= 5;\n```\nAjoute cette condition à celles de l’entrée. Traite d’abord la fermeture pour éviter d’attribuer une catégorie d’âge à un refus.",
       "Choisis CLOSED pour tout refus. Sinon, sépare YOUTH et ADULT à 18 ans."
     ]
+  },
+  "shared-room": {
+    "en": [
+      "Sketch both bookings on one timeline. In what two orders could one booking finish before the other starts?",
+      "```c\nint touches = (b == c);\n```\nWhen touches is true, could either club still be in the room at minute c?",
+      "Swap the two bookings in your example. The verdict should stay the same."
+    ],
+    "fr": [
+      "Trace les réservations sur un axe. Dans quels deux ordres un club peut-il finir avant que l’autre commence ?",
+      "```c\nint touches = (b == c);\n```\nSi touches vaut 1, les deux clubs peuvent-ils encore être dans la salle à la minute c ?",
+      "Inverse les deux réservations dans ton exemple. Le verdict doit rester identique."
+    ]
+  },
+  "shared-room-gold": {
+    "en": [
+      "The shared part can only start once both clubs have arrived. Which arrival is later?",
+      "```c\nint start = a;\nif (c > start) start = c;\n```\nWhich departure plays the opposite role at the other end of the overlap?",
+      "For 10–20 and 15–16, the duration is one minute. Check the duration before printing either number."
+    ],
+    "fr": [
+      "La période commune commence une fois les deux clubs arrivés. Quelle arrivée est la plus tardive ?",
+      "```c\nint start = a;\nif (c > start) start = c;\n```\nQuel départ joue le rôle inverse à l’autre bout de la période commune ?",
+      "Pour 10–20 et 15–16, la durée vaut une minute. Vérifie la durée avant d’afficher les deux nombres."
+    ]
   }
 }
