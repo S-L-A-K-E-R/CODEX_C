@@ -1,3 +1,4 @@
+import { diagnosticLines, editorColumn } from "../runtime/diagnostics.ts";
 import { useEffect, useRef } from "react";
 import { useLanguage } from "../i18n/Language.tsx";
 import { pointAt, spotlightField } from "../editor/spotlight.ts";
@@ -151,24 +152,11 @@ export function compilerDiagnostics(
   filename: string,
   doc: EditorState["doc"],
 ): Diagnostic[] {
-  const result: Diagnostic[] = [];
-  for (const line of text.split("\n")) {
-    const match = line.match(
-      /^\/?([^:]+):(\d+):(\d+):\s+(warning|error|fatal error):\s+(.+)$/,
-    );
-    if (!match || match[1] !== filename) continue;
-    const row = Number(match[2]);
-    if (row < 1 || row > doc.lines) continue;
-    const at = doc.line(row),
-      from = Math.min(at.to, at.from + Number(match[3]) - 1);
-    result.push({
-      from,
-      to: Math.min(at.to, from + 1),
-      severity: match[4] === "warning" ? "warning" : "error",
-      message: match[5],
-    });
-  }
-  return result;
+  return diagnosticLines(text, filename, doc.lines).map(({ line, column, severity, message }) => {
+    const row = doc.line(line);
+    const from = row.from + editorColumn(row.text, column);
+    return { from, to: Math.min(row.to, from + 1), severity, message };
+  });
 }
 export function CodeEditor({
   colors,

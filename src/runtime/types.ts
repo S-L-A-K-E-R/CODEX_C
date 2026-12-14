@@ -39,23 +39,27 @@ export interface RunResponse {
 }
 export const normaliseOutput = (value: string) =>
   value.replace(/\r\n/g, "\n").replace(/\n$/, "");
+export function comparisonLines(
+  value: string,
+  comparison: OutputComparison = "exact",
+) {
+  return normaliseOutput(value)
+    .split("\n")
+    .map((line) => {
+      if (comparison === "exact") return line;
+      const trimmed = line.replace(/^[ \t]+|[ \t]+$/g, "");
+      return comparison === "line-fields"
+        ? trimmed.replace(/[ \t]+/g, " ")
+        : trimmed;
+    });
+}
 export const matchesOutput = (
   actual: string,
   expected: string,
   comparison: OutputComparison = "exact",
 ) => {
-  const normalise = (value: string) => {
-    const text = normaliseOutput(value);
-    if (comparison === "exact") return text;
-    return text
-      .split("\n")
-      .map((line) => {
-        const unpadded = line.replace(/^[ \t]+|[ \t]+$/g, "");
-        return comparison === "line-fields"
-          ? unpadded.replace(/[ \t]+/g, " ")
-          : unpadded;
-      })
-      .join("\n");
-  };
-  return normalise(actual) === normalise(expected);
+  return (
+    comparisonLines(actual, comparison).join("\n") ===
+    comparisonLines(expected, comparison).join("\n")
+  );
 };

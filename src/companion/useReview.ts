@@ -1,52 +1,102 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { inspect, type Finding } from "./inspect.ts";
+import { ReviewCompiler, type ReviewReply } from "../runtime/reviewClient.ts";
 
+type Files = Record<string, string>;
 type Snapshot = {
-  source: string;
+  files: Files;
   filename: string;
+  runDiagnostics?: string;
   diagnostics: string;
   findings: Finding[];
 };
 
-// Schedule one local scan per settled edit, never a periodic compiler or model run.
 export function useReview(
-  source: string,
+  files: Files,
   filename: string,
-  diagnostics: string,
+  runDiagnostics: string | undefined,
   paused: boolean,
 ) {
+  const [compiler] = useState(() => new ReviewCompiler());
+  const [requests, request] = useState(0);
+  const attempted = useRef(0);
+  const [status, setStatus] = useState<ReviewReply["status"] | "checking">(
+    "checking",
+  );
   const [snapshot, setSnapshot] = useState<Snapshot>();
+  useEffect(() => () => compiler.dispose(), [compiler]);
   useEffect(() => {
-    if (paused || !/\.[ch]$/i.test(filename)) return;
-    let timer: number;
+    if (paused || !/\.[ch]$/.test(filename)) {
+      compiler.dispose();
+      return;
+    }
+    let timer: ReturnType<typeof setTimeout>;
+    let controller: AbortController;
     function schedule() {
-      window.clearTimeout(timer);
-      if (!document.hidden)
-        timer = window.setTimeout(
-          () => {
-            setSnapshot({
-              source,
+      clearTimeout(timer);
+      controller?.abort();
+      controller = new AbortController();
+      const { signal } = controller;
+      if (document.hidden) return;
+      const publish = (diagnostics: string) => {
+        if (!signal.aborted)
+          setSnapshot({
+            files,
+            filename,
+            runDiagnostics,
+            diagnostics,
+            findings: inspect(files[filename], filename, diagnostics),
+          });
+      };
+      timer = setTimeout(
+        async () => {
+          publish(runDiagnostics ?? "");
+          if (runDiagnostics !== undefined) {
+            setStatus("ready");
+            return;
+          }
+          try {
+            const download = requests > attempted.current;
+            if (download) attempted.current = requests;
+            const result = await compiler.check(
+              files,
               filename,
-              diagnostics,
-              findings: inspect(source, filename, diagnostics),
-            });
-          },
-          diagnostics ? 0 : 1100,
-        );
+              download,
+              signal,
+            );
+            if (!result || signal.aborted) return;
+            setStatus(result.status);
+            if (result.status === "ready") publish(result.diagnostics);
+          } catch {
+            if (!signal.aborted) setStatus("unavailable");
+          }
+        },
+        runDiagnostics !== undefined ? 0 : 1100,
+      );
     }
     schedule();
     document.addEventListener("visibilitychange", schedule);
     return () => {
-      window.clearTimeout(timer);
+      clearTimeout(timer);
+      controller.abort();
       document.removeEventListener("visibilitychange", schedule);
     };
-  }, [source, filename, diagnostics, paused]);
-  // Reject the previous file's result synchronously, including while debouncing.
-  if (
+  }, [files, filename, runDiagnostics, paused, compiler, requests]);
+  // Any sibling header or source can change the meaning of this file.
+  const current =
     !paused &&
-    snapshot?.source === source &&
+    snapshot?.files === files &&
     snapshot.filename === filename &&
-    snapshot.diagnostics === diagnostics
-  )
-    return snapshot.findings;
+    snapshot.runDiagnostics === runDiagnostics
+      ? snapshot
+      : undefined;
+  return {
+    findings: current?.findings,
+    diagnostics: runDiagnostics ?? current?.diagnostics ?? "",
+    status,
+    enable: () => {
+      setStatus("checking");
+      request((n) => n + 1);
+    },
+  };
 }
