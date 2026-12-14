@@ -11,6 +11,7 @@ import {
   Code2,
   Compass,
   FolderCode,
+  Download,
   GitBranch,
   GraduationCap,
   Leaf,
@@ -797,7 +798,7 @@ function LightBulbIcon() {
 }
 function Practice() {
   const {
-    t,
+    t, language,
     course: { exercises, chapters, getChapter, byChapter },
   } = useLanguage();
   const [search, setSearch] = useState(""),
@@ -827,9 +828,15 @@ function Practice() {
             )}
           </p>
         </div>
-        <span className="pill">
-          {t("{n} challenges to explore", { n: exercises.length })}
-        </span>
+        <div className="catalog-download">
+          <span className="pill">
+            {t("{n} challenges to explore", { n: exercises.length })}
+          </span>
+          <a className="btn" href={import.meta.env.BASE_URL + "catalog/CODEX_C_Exercises_" + language.toUpperCase() + ".pdf"} download>
+            <Download size={16} aria-hidden="true" />
+            {t("Download exercise catalog (PDF)")}
+          </a>
+        </div>
       </div>
       <div className="practice-filters">
         <label className="search-box">
