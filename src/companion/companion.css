@@ -87,3 +87,10 @@
 .coach-findings button:is(:hover, :focus-visible) {
   border-color: #ffca64;
 }
+
+.coach-compiler {
+  display: grid;
+  justify-items: start;
+  gap: .45rem;
+  margin-block: .8rem;
+}

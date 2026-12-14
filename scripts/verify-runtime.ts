@@ -141,3 +141,6 @@ if(prompts.length!==3||prompts[0]!=="A+B? "||prompts[1]!=="A+B? 12 34\nSum=46\n"
  interactive.results[0].stdout!=="A+B? Sum=46\nété\n")
  throw Error("Interactive terminal regression: "+JSON.stringify({prompts,terminalOutput,interactive}));
 console.log("PASS live terminal, UTF-8, EOF, exit status and separate output.");
+
+// Compare live diagnostics with the exact compiler shipped to the classroom.
+await import("./verify-review.ts");

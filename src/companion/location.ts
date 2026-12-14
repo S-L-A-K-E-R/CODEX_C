@@ -69,9 +69,10 @@ export function review(
   failedCase: number | undefined,
   firstHint: string | undefined,
   fr: boolean,
+  caseDetail?: string,
 ) {
   const findings = inspect(source, filename, diagnostics);
-  const ctx = { source, findings, failedCase, brief: "", question: "" };
+  const ctx = { source, findings, failedCase, caseDetail, brief: "", question: "" };
   const finding = findings[0];
   if (
     finding?.topic === "compiler" &&

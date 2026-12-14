@@ -27,6 +27,7 @@ import {
   LoaderCircle,
 } from "lucide-react";
 import { FloatingGuide } from "../companion/FloatingGuide.tsx";
+import { caseClue } from "../companion/coach.ts";
 import { useReview } from "../companion/useReview.ts";
 import { hintSpot, type Spotlight } from "../companion/location.ts";
 import { review } from "../companion/location.ts";
@@ -158,9 +159,11 @@ export function Workspace({ id }: { id: string }) {
   const [spotlight, point] = useState<Spotlight>();
   const source = files[filename] ?? "";
   const currentRun = testedFiles.current === files;
-  const diagnostics = currentRun ? response?.diagnostics || "" : "";
-  const findings = useReview(source, filename, diagnostics, busy || parked);
+  const runDiagnostics = currentRun && (response?.diagnostics || response?.results.length) ? response.diagnostics : undefined;
+  const { diagnostics, findings, status: reviewStatus, enable: enableReview } =
+    useReview(files, filename, runDiagnostics, busy || parked);
   const failedCase = currentRun && !response?.error ? checks.findIndex(c => !c.passed) + 1 || undefined : undefined;
+  const caseDetail = failedCase ? caseClue(checks[failedCase - 1], exercise?.tests[failedCase - 1]?.comparison, language === "fr") : undefined;
   useEffect(() => { point(undefined); }, [files, filename, language, busy]);
   const seenHints = useRef(0);
   useEffect(() => {
@@ -502,7 +505,8 @@ export function Workspace({ id }: { id: string }) {
                   <Suspense fallback={<p role="status">…</p>}>
                     <Companion key={language} source={source} filename={filename}
                       exercise={exercise} diagnostics={diagnostics} point={point} findings={findings}
-                      failedCase={failedCase}
+                      reviewStatus={reviewStatus} enableReview={enableReview}
+                      failedCase={failedCase} caseDetail={caseDetail}
                       hintCount={hintCount} reveal={()=>setHintCount(n=>n+1)} />
                   </Suspense>
                 ) : briefTab === "brief" ? (
@@ -741,7 +745,7 @@ export function Workspace({ id }: { id: string }) {
             {!parked && <FloatingGuide
               reviewFile={review}
               source={source} filename={filename} diagnostics={diagnostics}
-              firstHint={hints[0]} failedCase={failedCase} point={point}
+              firstHint={hints[0]} failedCase={failedCase} caseDetail={caseDetail} point={point}
               hasFindings={!!findings?.length}
               active={busy} hide={()=>park(true)} showChat={openCoach}
               onHint={exercise ? () => {

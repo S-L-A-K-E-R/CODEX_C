@@ -80,12 +80,60 @@ export function unpackSysroot(compressed: Uint8Array): WASIFS {
   return fs;
 }
 
+const C17_FLAGS = [
+  "clang",
+  "-cc1",
+  "-triple",
+  "wasm32-unknown-wasi",
+  "-std=c17",
+  "-isysroot",
+  "/sys",
+  "-internal-isystem",
+  "/sys/include",
+  "-internal-isystem",
+  "/sys/lib/clang/8.0.1/include",
+  "-I/",
+  "-Wall",
+  "-Wextra",
+  "-ferror-limit",
+  "5",
+  "-O0",
+];
+
+function workspaceFiles(files: Record<string, string>): WASIFS {
+  if (!Object.hasOwn(files, "main.c"))
+    throw new Error("The workspace needs a main.c file.");
+  if (
+    Object.keys(files).length > 20 ||
+    Object.values(files).reduce((n, x) => n + x.length, 0) > 200_000
+  )
+    throw new Error("Workspace is too large (20 files / 200 KB).");
+  const fs: WASIFS = {};
+  for (const [name, content] of Object.entries(files)) {
+    if (
+      !/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,79}$/.test(name) ||
+      name.includes("..")
+    )
+      throw new Error("Use simple filenames without folders.");
+    fs["/" + name] = textFile("/" + name, content);
+  }
+  return fs;
+}
+
+async function frontend(clang: Uint8Array, sysroot: Uint8Array) {
+  return {
+    clang: await WebAssembly.compile(clang as Uint8Array<ArrayBuffer>),
+    fs: unpackSysroot(sysroot),
+  };
+}
+
 export class CEngine {
   private assets?: Promise<{
     clang: WebAssembly.Module;
     linker: WebAssembly.Module;
     fs: WASIFS;
   }>;
+  private reviewAssets?: ReturnType<typeof frontend>;
   private load: AssetLoader;
   constructor(load: AssetLoader) {
     this.load = load;
@@ -127,12 +175,11 @@ export class CEngine {
       )
         .then(async ([c, l, f]) => {
           progress("Preparing C compiler");
-          const [clang, linker, fs] = await Promise.all([
-            WebAssembly.compile(c as Uint8Array<ArrayBuffer>),
+          const [compiler, linker] = await Promise.all([
+            frontend(c, f),
             WebAssembly.compile(l as Uint8Array<ArrayBuffer>),
-            unpackSysroot(f),
           ]);
-          return { clang, linker, fs };
+          return { ...compiler, linker };
         })
         .catch((error) => {
           this.assets = undefined;
@@ -282,30 +329,56 @@ export class CEngine {
     terminal?.write?.(transcript);
     return { ...result, stdout, stderr, durationMs };
   }
+  /** Analyze C with the same target, include paths and warnings as Run. */
+  async diagnose(
+    files: Record<string, string>,
+    filename: string,
+  ): Promise<string> {
+    if (!Object.hasOwn(files, filename) || !/\.[ch]$/.test(filename)) return "";
+    const userFiles = workspaceFiles(files);
+    this.reviewAssets ??= Promise.all([
+      this.load("clang.wasm"),
+      this.load("clang-fs.tar.gz"),
+    ])
+      .then(([clang, sysroot]) => frontend(clang, sysroot))
+      .catch((error) => {
+        this.reviewAssets = undefined;
+        throw error;
+      });
+    const assets = await this.reviewAssets;
+    const fs = Object.assign(structuredClone(assets.fs), userFiles);
+    // A header can depend on macros or types from its includer. Check it in
+    // real translation units; diagnostics are filtered by filename in the UI.
+    const sources = filename.endsWith(".h")
+      ? Object.keys(files).filter((name) => name.endsWith(".c"))
+      : [filename];
+    let diagnostics = "";
+    for (const name of sources) {
+      const result = await this.execute(assets.clang, fs, [
+        ...C17_FLAGS,
+        "-fsyntax-only",
+        "/" + name,
+      ]);
+      if (
+        result.exitCode !== 0 &&
+        !/:\d+:\d+: (?:fatal )?error:/.test(result.stderr)
+      )
+        throw new Error("Clang could not complete its diagnostic pass.");
+      diagnostics += result.stderr;
+    }
+    return diagnostics;
+  }
+
   async run(
     request: Pick<RunRequest, "files" | "inputs">,
     progress: (phase: string) => void = () => {},
     onDownload: (progress: DownloadProgress) => void = () => {},
     terminal?: Terminal,
   ): Promise<RunResponse> {
-    if (!Object.hasOwn(request.files, "main.c"))
-      throw new Error("The workspace needs a main.c file.");
-    if (
-      Object.keys(request.files).length > 20 ||
-      Object.values(request.files).reduce((n, x) => n + x.length, 0) > 200_000
-    )
-      throw new Error("Workspace is too large (20 files / 200 KB).");
+    const userFiles = workspaceFiles(request.files);
     const assets = await this.prepare(progress, onDownload);
-    let fs: WASIFS = structuredClone(assets.fs),
+    let fs = Object.assign(structuredClone(assets.fs), userFiles),
       diagnostics = "";
-    for (const [name, content] of Object.entries(request.files)) {
-      if (
-        !/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,79}$/.test(name) ||
-        name.includes("..")
-      )
-        throw new Error("Use simple filenames without folders.");
-      fs["/" + name] = textFile("/" + name, content);
-    }
     // Flush prompts without requiring students to modify their source.
     const sources = Object.keys(request.files).filter((name) =>
       name.endsWith(".c"),
@@ -323,23 +396,7 @@ export class CEngine {
     for (const name of sources) {
       const object = "/_codex_" + objects.length + ".o";
       const compile = await this.execute(assets.clang, fs, [
-        "clang",
-        "-cc1",
-        "-triple",
-        "wasm32-unknown-wasi",
-        "-std=c17",
-        "-isysroot",
-        "/sys",
-        "-internal-isystem",
-        "/sys/include",
-        "-internal-isystem",
-        "/sys/lib/clang/8.0.1/include",
-        "-I/",
-        "-Wall",
-        "-Wextra",
-        "-ferror-limit",
-        "5",
-        "-O0",
+        ...C17_FLAGS,
         "-emit-obj",
         "-o",
         object,

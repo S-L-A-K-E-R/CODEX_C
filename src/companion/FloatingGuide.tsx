@@ -17,6 +17,7 @@ interface WorkspaceProps {
   filename: string;
   diagnostics: string;
   failedCase?: number;
+  caseDetail?: string;
   firstHint?: string;
   showChat: () => void;
   onHint?: () => void;
@@ -33,6 +34,7 @@ export function FloatingGuide({
   filename = "",
   diagnostics = "",
   failedCase,
+  caseDetail,
   firstHint,
   showChat,
   onHint,
@@ -172,6 +174,7 @@ export function FloatingGuide({
             failedCase,
             firstHint,
             fr,
+            caseDetail,
           );
           show(next);
           point?.(next.spot);

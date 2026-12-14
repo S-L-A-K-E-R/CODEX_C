@@ -153,7 +153,7 @@ test("the pointer example is caught before running and after Clang warns, once a
     "/main.c:9:10: warning: incompatible integer to pointer conversion assigning to 'int *' from 'int'",
   ]) {
     assert.deepEqual(inspect(example, "main.c", diagnostic), [
-      { topic: "pointerValue", line: 9 },
+      { topic: "pointerValue", line: 9, ...(diagnostic ? { diagnostic: diagnostic.split("warning: ")[1] } : {}) },
     ]);
     for (const fr of [true, false]) {
       const tip = review(
@@ -196,10 +196,10 @@ test("respect pointer scope, parameters, dereferences, null constants and commen
 test("warnings belong to the active file and errors still come first", () => {
   const text = "int x;\nint y;";
   const log =
-    "other.c:1:2: error: wrong file\nmain.c:2:4: warning: unused variable\n/main.c:1:4: error: bad token\nmain.c:3:1: warning: stale";
+    "other.c:1:2: error: wrong file\nmain.c:2:4: warning: implicit conversion loses precision\n/main.c:1:4: error: bad token\nmain.c:3:1: warning: stale";
   assert.deepEqual(inspect(text, "main.c", log), [
-    { line: 1, topic: "compiler" },
-    { line: 2, topic: "warning" },
+    { line: 1, topic: "compiler", diagnostic: "bad token" },
+    { line: 2, topic: "warning", diagnostic: "implicit conversion loses precision" },
   ]);
 });
 
@@ -252,4 +252,24 @@ test("check the declared bound instead of guessing the size of a heap allocation
     ),
     [],
   );
+});
+
+import { caseClue } from "../src/companion/coach.ts";
+import { diagnosticLines, editorColumn } from "../src/runtime/diagnostics.ts";
+test("review preserves compiler evidence for local headers, multiple messages and UTF-8 positions", () => {
+  const log = "./types.h:2:7: error: unknown type name 'point'\n./types.h:2:7: error: unknown type name 'point'\nmain.c:2:1: error: other";
+  const [issue] = inspect("/*é*/\npoint p;", "types.h", log);
+  assert.equal(issue.diagnostic, "unknown type name 'point'");
+  assert.equal(diagnosticLines(log, "types.h", 2).length, 1);
+  assert.equal(editorColumn("é😀x", 7), 3);
+});
+test("failed case clues follow the grader's whitespace policy and distinguish missing lines and exits", () => {
+  const result = { stdout: "A  B\n2\n", expected: "A B\n3\n", input: "4\n", label: "Example", exitCode: 0, stderr: "", files: {}, passed: false };
+  assert.match(caseClue(result, "line-fields", false), /output line 2 expected "3", got "2"/);
+  assert.match(caseClue(result, "exact", true), /ligne de sortie 1/);
+  assert.match(caseClue({ ...result, stdout: "A B\n" }, "line-fields", false), /missing line/);
+  const prefix = "A".repeat(120);
+  const clipped = caseClue({ ...result, expected: prefix + "7", stdout: prefix + "3" }, "exact", false);
+  assert.match(clipped, /7", got "…A+3"/);
+  assert.match(caseClue({ ...result, exitCode: 2 }, undefined, true), /code 2/);
 });

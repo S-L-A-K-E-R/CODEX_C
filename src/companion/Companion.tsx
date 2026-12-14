@@ -22,8 +22,11 @@ interface Props {
   filename: string;
   diagnostics: string;
   findings?: Finding[];
+  reviewStatus: "ready" | "uncached" | "unavailable" | "checking";
+  enableReview: () => void;
   exercise?: Pick<Exercise, "brief"> & { hints: string[] };
   failedCase?: number;
+  caseDetail?: string;
   hintCount: number;
   reveal: () => void;
 }
@@ -34,8 +37,11 @@ export default function Companion({
   filename,
   diagnostics,
   findings,
+  reviewStatus,
+  enableReview,
   exercise,
   failedCase,
+  caseDetail,
   hintCount,
   reveal,
 }: Props) {
@@ -96,6 +102,7 @@ export default function Companion({
       brief: exercise?.brief ?? "",
       question: intent === "question" ? message : "",
       failedCase,
+      caseDetail,
       findings: findings ?? inspect(source, filename, diagnostics),
       prior: history.at(-1)?.topic,
     };
@@ -109,7 +116,12 @@ export default function Companion({
       (intent === "question" && /\b(hint|indice)\b/i.test(message));
     let used = false;
     // An explicit review should never lose a concrete line to a generic model suggestion.
-    if (ai && model && !hint && !(intent === "review" && ctx.findings.length)) {
+    if (
+      ai &&
+      model &&
+      !hint &&
+      !(intent === "review" && (ctx.findings.length || ctx.failedCase))
+    ) {
       wait(true);
       try {
         const session = await model.create({
@@ -205,6 +217,36 @@ export default function Companion({
               )}
         </small>
       </div>
+      {/\.[ch]$/.test(filename) && (
+        <div className="coach-compiler">
+          <small role="status">
+            {reviewStatus === "ready"
+              ? label(
+                  "Live C17 checks · Clang",
+                  "Vérifications C17 en direct · Clang",
+                )
+              : reviewStatus === "checking"
+                ? label(
+                    "Checking compiler availability…",
+                    "Vérification du compilateur…",
+                  )
+                : reviewStatus === "unavailable"
+                  ? label(
+                      "Clang could not finish this check. Local hints are available.",
+                      "Clang n’a pas pu terminer. Les indices locaux restent disponibles.",
+                    )
+                  : label(
+                      "Live C17 checks need the compiler and headers (about 12 MB on first use).",
+                      "L’analyse C17 utilise le compilateur et ses en-têtes (environ 12 Mo au premier usage).",
+                    )}
+          </small>
+          {(reviewStatus === "uncached" || reviewStatus === "unavailable") && (
+            <button className="btn" type="button" onClick={enableReview}>
+              {label("Enable Clang checks", "Activer les vérifications Clang")}
+            </button>
+          )}
+        </div>
+      )}
       {!!findings?.length &&
         (findings.length > 1 ||
           history.at(-1)?.topic !== findings[0].topic) && (
@@ -215,10 +257,10 @@ export default function Companion({
                 "Vérifications locales · choisir une ligne",
               )}
             </small>
-            {findings.map(({ topic, line }) => (
+            {findings.map(({ topic, line, diagnostic }) => (
               <button
                 type="button"
-                key={line + topic}
+                key={line + topic + (diagnostic ?? "")}
                 onClick={() =>
                   point({
                     line,
@@ -230,7 +272,7 @@ export default function Companion({
                   source,
                   question: "",
                   brief: "",
-                  findings: [{ line, topic }],
+                  findings: [{ line, topic, diagnostic }],
                 })}
               </button>
             ))}

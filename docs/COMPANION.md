@@ -8,7 +8,11 @@ Choose **Ask me** or open the robot in the activity bar. Review file checks the 
 
 ## Live checks
 
-After a 1.1 second pause in editing, the companion checks the active C source or header locally. It marks the first line without scrolling or taking focus. Select the robot or a suggestion in the companion panel to jump there. The scan pauses while hidden, parked or running. It never downloads a model, starts a compilation, submits work or spends a hint. Current Clang errors take priority, and warnings are matched to the active file.
+After a 1.1-second editing pause, the companion reviews the current source or header. The syntax-tree checks work on a fresh visit. If Clang and its headers are already cached, an additional syntax-only compiler pass starts automatically. On a new device, **Enable Clang checks** in the companion downloads about 12 MB. Run or Check solution also populates the compiler cache. After the workspace is loaded, cached Clang checks work offline wherever the browser permits storage.
+
+The editor shows Clang’s messages at the reported locations. The companion combines actionable compiler findings with its guided questions. It leaves spare-variable warnings in the editor. The compiler worker checks headers through the workspace’s C sources so the includer supplies the appropriate macros and types. Edits to any file invalidate the previous snapshot. An unreferenced header still receives local syntax-tree checks. Hidden tabs pause scheduling, and starting a run or parking the companion releases the review worker.
+
+After a failed example, **Review file** can show its input, the expected line and the line the student produced, or a nonzero exit code. This uses the same output comparison policy as grading. A background check does not execute the program, award XP or spend a hint. [Technology comparison and benchmark](COMPANION-AUDIT.md)
 
 Try declaring a pointer to a local integer and assigning the literal 4 to the pointer. The guide asks which value changed and what address would be dereferenced. Writing 4 through the pointer or assigning a null pointer constant should clear the alert.
 
@@ -22,7 +26,7 @@ Try declaring a pointer to a local integer and assigning the literal 4 to the po
 
 A compatible browser may expose the [Prompt API](https://developer.chrome.com/docs/ai/prompt-api). The checkbox is off by default. An explicit review or question after opt-in can trigger a large browser-managed download. The three roles share one on-device model to limit resource usage. Availability depends on device, browser, language and storage. Unsupported devices, inference failures and invalid model output fall back to local rules.
 
-The model receives the exercise brief, question, previous topic, up to 6,000 characters from the current file, finding labels and failing case number. No reference solution or private test data is supplied. Its structured output is checked against allowed decisions. Arbitrary generated text is never rendered. Each turn destroys its session. Cancel or edit to abort. There is no app network endpoint, key or stored conversation.
+The model receives the exercise brief, question, previous topic, up to 6,000 characters from the current file, finding labels, compiler messages and a short excerpt from the first failed published case. No reference solution or private test data is supplied. Its structured output is checked against allowed decisions. Arbitrary generated text is never rendered. Each turn destroys its session. Cancel or edit to abort. There is no app network endpoint, key or stored conversation.
 
 ## Verification
 

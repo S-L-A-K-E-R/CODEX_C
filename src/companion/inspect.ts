@@ -1,3 +1,4 @@
+import { diagnosticLines } from "../runtime/diagnostics.ts";
 import { cppLanguage } from "@codemirror/lang-cpp";
 
 export type Finding = {
@@ -14,9 +15,13 @@ export type Finding = {
     | "loopDirection"
     | "contradiction"
     | "terminator"
+    | "format"
+    | "uninitialized"
+    | "missingReturn"
     | "warning"
     | "compiler";
   line: number;
+  diagnostic?: string;
 };
 
 type Node = ReturnType<typeof cppLanguage.parser.parse>["topNode"];
@@ -36,31 +41,15 @@ function nonzeroInteger(value: string) {
   return !!match && Number(match[1]) !== 0;
 }
 
-function compilerFindings(
-  diagnostics: string,
-  filename: string,
-  lines: number,
-) {
-  const errors: Finding[] = [],
-    warnings: Finding[] = [];
-  for (const raw of diagnostics.split("\n")) {
-    const m = raw.match(
-      /^\/?([^:]+):(\d+):\d+:\s+(warning|(?:fatal )?error):\s*(.*)$/,
-    );
-    if (!m || m[1] !== filename || +m[2] < 1 || +m[2] > lines) continue;
-    const line = +m[2];
-    if (m[3] !== "warning") errors.push({ topic: "compiler", line });
-    else
-      warnings.push({
-        line,
-        topic: /integer to pointer conversion|makes pointer from integer/i.test(
-          m[4],
-        )
-          ? "pointerValue"
-          : "warning",
-      });
-  }
-  return { errors, warnings };
+function warningTopic(message: string): Finding["topic"] {
+  if (/integer to pointer conversion|makes pointer from integer/i.test(message))
+    return "pointerValue";
+  if (/format specifies|format string|format argument/.test(message))
+    return "format";
+  if (/uninitialized/.test(message)) return "uninitialized";
+  if (/non-void function.*return|control reaches end/.test(message))
+    return "missingReturn";
+  return "warning";
 }
 
 // These are teaching prompts, never grades. Parse real syntax nodes so examples
@@ -74,11 +63,7 @@ export function inspect(
   const starts = [0];
   for (let i = 0; i < source.length; i++)
     if (source[i] === "\n") starts.push(i + 1);
-  const { errors, warnings } = compilerFindings(
-    diagnostics,
-    filename,
-    starts.length,
-  );
+  const compiler = diagnosticLines(diagnostics, filename, starts.length);
   const findings: Finding[] = [];
   function add(f: Finding) {
     if (
@@ -87,7 +72,7 @@ export function inspect(
     )
       findings.push(f);
   }
-  errors.forEach(add);
+
   const scopes = [new Map<string, Binding>()];
   function lookup(id: string) {
     for (let i = scopes.length - 1; i >= 0; i--) {
@@ -252,9 +237,37 @@ export function inspect(
       if (opensScope(cursor.name)) scopes.pop();
     },
   });
-  // Keep the specific local explanation when Clang reports the same line.
-  for (const warning of warnings) {
-    if (!findings.some((f) => f.line === warning.line)) add(warning);
+  // Prefer confirmed compiler errors, then its warnings, then additional local clues.
+  const combined: Finding[] = [];
+  for (const severity of ["error", "warning"] as const) {
+    for (const d of compiler.filter((entry) => entry.severity === severity)) {
+      let topic =
+        severity === "error" ? ("compiler" as const) : warningTopic(d.message);
+      if (severity === "warning") {
+        // Drafts and four verified course solutions intentionally have spare locals.
+        // Leave these underlined in the editor without interrupting the student.
+        if (/^unused (variable|parameter) '/.test(d.message)) continue;
+        if (
+          topic === "format" &&
+          /argument has type '.*'/.test(d.message) &&
+          findings.some((f) => f.line === d.line && f.topic === "readAddress")
+        )
+          topic = "readAddress";
+      }
+      if (
+        !combined.some((f) => f.line === d.line && f.diagnostic === d.message)
+      )
+        combined.push({ line: d.line, topic, diagnostic: d.message });
+    }
   }
-  return findings;
+  for (const local of findings)
+    if (
+      !combined.some(
+        (f) =>
+          f.line === local.line &&
+          (f.topic === local.topic || f.topic === "compiler"),
+      )
+    )
+      combined.push(local);
+  return combined.slice(0, limit);
 }

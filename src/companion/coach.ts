@@ -1,3 +1,8 @@
+import {
+  comparisonLines,
+  type CheckResult,
+  type OutputComparison,
+} from "../runtime/types.ts";
 import type { Finding } from "./inspect.ts";
 
 type Pair = [string, string];
@@ -34,9 +39,21 @@ export const topics = {
     "This statement looks unfinished. Check its last token, especially the semicolon and closing brackets.",
     "Cette instruction semble incomplète. Vérifie sa fin, notamment le point-virgule et les parenthèses.",
   ],
+  format: [
+    "Match each conversion in the format string with the type and position of its argument.",
+    "Associe chaque conversion du format au type et à la position de son argument.",
+  ],
+  uninitialized: [
+    "Trace the path to this read. Where does this variable first receive a value on that path?",
+    "Suis le chemin jusqu’à cette lecture. Où la variable reçoit-elle sa première valeur sur ce chemin ?",
+  ],
+  missingReturn: [
+    "Follow each branch to the end of the function. What value does the caller receive on each path?",
+    "Suis chaque branche jusqu’à la fin de la fonction. Quelle valeur l’appelant reçoit-il sur chaque chemin ?",
+  ],
   warning: [
-    "Clang flagged this line even though compilation may succeed. Read the warning in the console. Which assumption does it question?",
-    "Clang signale cette ligne même si la compilation peut réussir. Lis l’avertissement dans la console. Quelle hypothèse remet-il en cause ?",
+    "Clang flagged this line even though compilation may succeed. Which assumption does it question?",
+    "Clang signale cette ligne même si la compilation peut réussir. Quelle hypothèse remet-il en cause ?",
   ],
   assignment: [
     "Does this condition change a value or compare it? Predict the value immediately after the test.",
@@ -99,8 +116,47 @@ export interface Context {
   brief: string;
   findings: Finding[];
   failedCase?: number;
+  caseDetail?: string;
   prior?: Topic;
 }
+// A failed published example supplies evidence for a valid but incorrect algorithm.
+export function caseClue(
+  check: CheckResult,
+  comparison: OutputComparison | undefined,
+  fr: boolean,
+) {
+  function sample(value: string | undefined, start = 0) {
+    if (value === undefined) return fr ? "(ligne absente)" : "(missing line)";
+    const excerpt =
+      (start ? "…" : "") +
+      value.slice(start, start + 80) +
+      (value.length > start + 80 ? "…" : "");
+    return JSON.stringify(excerpt);
+  }
+  const input = sample(check.input.replace(/\\r?\\n$/, ""));
+  if (check.exitCode !== 0)
+    return fr
+      ? `Avec l’entrée ${input}, le programme se termine avec le code ${check.exitCode}.`
+      : `With input ${input}, the program exits with code ${check.exitCode}.`;
+  const expected = comparisonLines(check.expected, comparison);
+  const actual = comparisonLines(check.stdout, comparison);
+  const count = Math.max(expected.length, actual.length);
+  let row = 0;
+  while (row < count && expected[row] === actual[row]) row++;
+  if (row === count) return "";
+  const left = expected[row],
+    right = actual[row];
+  let column = 0;
+  while (left?.[column] !== undefined && left[column] === right?.[column])
+    column++;
+  const start = column >= 80 ? column - 24 : 0;
+  const wanted = sample(left, start),
+    got = sample(right, start);
+  return fr
+    ? `Entrée ${input} · ligne de sortie ${row + 1} : attendu ${wanted}, obtenu ${got}.`
+    : `Input ${input} · output line ${row + 1} expected ${wanted}, got ${got}.`;
+}
+
 export function localTopic({
   question,
   findings,
@@ -137,7 +193,20 @@ export function coachText(
       ? (fr ? "Cas " : "Case ") + context.failedCase + " · "
       : "";
   const question = topics[topic][fr ? 1 : 0];
-  if (!followUp) return where + question;
+  if (topic === "output" && context.caseDetail && !followUp)
+    return (
+      where +
+      context.caseDetail +
+      (fr
+        ? " Déroule cette entrée : quelle valeur change en premier ?"
+        : " Trace this input. Which value first differs from your prediction?")
+    );
+  if (!followUp)
+    return (
+      where +
+      (finding?.diagnostic ? "Clang · " + finding.diagnostic + "\n" : "") +
+      question
+    );
   const trace: Partial<Record<Topic, Pair>> = {
     pointerValue: [
       "Draw two boxes, one for the pointer and one for the object. Which box changes here? What will the next dereference read?",
